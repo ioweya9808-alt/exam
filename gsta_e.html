@@ -1,0 +1,2937 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>106–115 年學測英文高頻片語字卡｜自主複習與實戰測驗</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --control-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-tint: #e8f0f2;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --error-tint: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-tint: #e6f2ec;
+      --warning: #b37400;
+      --warning-tint: #fdf3dc;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', 'Noto Serif TC', serif;
+      --font-body: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-rule: 1px solid var(--control-border);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier Header */
+    .dossier-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 68ch;
+      line-height: 1.5;
+    }
+
+    /* Progress Dashboard Strip */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .figure-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+    }
+    .progress-seg-mastered {
+      background: var(--positive);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-seg-review {
+      background: var(--data-2);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Toolbar: Mode switcher & Export/Reset */
+    .workspace-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: var(--control-rule);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary-active:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--tag-bg);
+    }
+    .btn-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .btn-positive.is-active,
+    .btn-positive:hover:not(:disabled) {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .btn-warning {
+      background: var(--warning-tint);
+      color: var(--tertiary);
+      border-color: var(--warning);
+    }
+    .btn-warning.is-active,
+    .btn-warning:hover:not(:disabled) {
+      background: var(--warning);
+      color: var(--on-primary);
+    }
+    .btn-danger-outline {
+      color: var(--error);
+      border-color: var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+    .btn-danger-outline.is-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .btn-compact {
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* Filter Panel */
+    .filter-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .category-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--control-rule);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .chip-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .chip-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      opacity: 0.85;
+    }
+    .filter-controls-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--control-rule);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+
+    /* Inline Notification Banner */
+    .status-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--secondary-tint);
+      color: var(--secondary);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .status-banner.is-visible {
+      display: flex;
+    }
+
+    /* Single Flashcard Deck Workspace */
+    .deck-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .deck-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .flashcard-scene {
+      perspective: 1200px;
+      width: 100%;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 410px;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+      cursor: pointer;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      min-height: 410px;
+    }
+    .flashcard-front {
+      position: relative;
+      z-index: 2;
+    }
+    .flashcard-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      overflow-y: auto;
+      z-index: 1;
+      border-top-color: var(--secondary);
+    }
+    .flashcard-inner.is-flipped .flashcard-front {
+      pointer-events: none;
+    }
+    .flashcard-inner.is-flipped .flashcard-back {
+      z-index: 3;
+    }
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 2px 8px;
+      border-radius: var(--badge-radius);
+    }
+    .tag-chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      background: var(--tag-bg);
+      color: var(--tertiary);
+    }
+    .tag-exam {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .status-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+    }
+    .status-pill--mastered {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+    .status-pill--review {
+      background: var(--warning-tint);
+      color: var(--tertiary);
+    }
+    .status-pill--unmarked {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .card-front-center {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-lg) 0;
+    }
+    .phrase-hero {
+      font-family: var(--font-headline);
+      font-size: clamp(2rem, 1.5rem + 1.8vw, 2.85rem);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+      word-break: break-word;
+    }
+    .pos-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .front-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Back face typography */
+    .meaning-block {
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-md);
+    }
+    .meaning-zh {
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .phrase-back-small {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .example-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .example-en {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.55;
+    }
+    .example-en mark {
+      background: var(--tag-bg);
+      color: var(--on-surface);
+      font-weight: 700;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+    .example-zh {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .note-box {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--card-border);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .note-box strong {
+      color: var(--secondary);
+    }
+
+    /* Deck Action Controls */
+    .deck-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .deck-nav-group, .deck-mark-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .deck-scrubber {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .scrubber-bar {
+      flex: 1;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .scrubber-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Sidebar in Deck Mode */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .aside-title {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .quick-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .quick-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      width: 100%;
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.8125rem;
+      min-height: 38px;
+    }
+    .quick-item:hover {
+      background: var(--surface-container-high);
+    }
+    .quick-item.is-current {
+      border-color: var(--secondary);
+      background: var(--secondary-tint);
+      font-weight: 700;
+    }
+    .quick-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .quick-dot--mastered { background: var(--positive); }
+    .quick-dot--review { background: var(--data-2); }
+    .quick-dot--unmarked { background: var(--data-context); }
+
+    .kbd-hints {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+    }
+    .kbd {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      padding: 1px 5px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--badge-radius);
+      color: var(--on-surface);
+    }
+
+    /* Grid Overview Mode */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .grid-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .grid-card.is-mastered {
+      border-left: 4px solid var(--positive);
+    }
+    .grid-card.is-review {
+      border-left: 4px solid var(--data-2);
+    }
+    .grid-card-body {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .grid-phrase {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .grid-back-detail {
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .grid-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+    }
+
+    /* Quiz Mode */
+    .quiz-container {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-stem {
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.65;
+      margin: 0;
+    }
+    .quiz-blank {
+      display: inline-block;
+      min-width: 90px;
+      border-bottom: 2px solid var(--secondary);
+      text-align: center;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--secondary);
+      padding: 0 var(--space-xs);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--control-rule);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .quiz-option-btn.is-correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-option-btn.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-option-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.is-correct {
+      border-left-color: var(--positive);
+      background: var(--positive-tint);
+    }
+    .quiz-feedback.is-wrong {
+      border-left-color: var(--error);
+      background: var(--error-tint);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    /* Footer Sources Note */
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .filter-controls-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .deck-workspace, .quiz-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-controls-row {
+        grid-template-columns: 1fr;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .flashcard-face {
+        padding: var(--space-lg);
+        min-height: 360px;
+      }
+      .flashcard-inner {
+        min-height: 360px;
+      }
+      .deck-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .deck-nav-group, .deck-mark-group {
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .flashcard-inner.is-flipped {
+        transform: none;
+      }
+      .flashcard-inner.is-flipped .flashcard-front {
+        display: none;
+      }
+      .flashcard-inner:not(.is-flipped) .flashcard-back {
+        display: none;
+      }
+      .flashcard-back {
+        position: relative;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Header -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">GSAT 106–115</span>
+          <span class="dossier-meta">學測英文高頻片語字卡｜自主複習與實戰測驗</span>
+        </div>
+        <span class="dossier-meta" id="header-dataset-meta">收錄 54 組核心片語 · 16 題大考實戰題</span>
+      </div>
+      <h1 class="title">106–115 年學測英文高頻片語字卡</h1>
+      <p class="standfirst">涵蓋片語動詞、轉折語與固定用語、動詞／形容詞固定介系詞搭配，以及高頻搭配詞與慣用語；支援翻卡記憶、分類篩選、學習進度標記與複習單匯出。</p>
+    </header>
+
+    <!-- Progress Summary Strip -->
+    <section class="summary-grid" aria-label="學習進度統計">
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>整體精熟進度</span>
+          <span id="stat-percent">0%</span>
+        </div>
+        <div class="figure-value" id="stat-mastered-ratio">0 / 54</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-seg-mastered" id="bar-mastered" style="width: 0%;"></div>
+          <div class="progress-seg-review" id="bar-review" style="width: 0%;"></div>
+        </div>
+        <div class="figure-sub" id="stat-progress-hint">點擊字卡標記「已精熟」或「需複習」，系統會自動儲存進度。</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-label"><span>已精熟字卡</span></div>
+        <div class="figure-value" id="stat-mastered">0</div>
+        <div class="figure-sub">可隨時透過狀態篩選複習</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-label"><span>標記「需複習」</span></div>
+        <div class="figure-value" id="stat-review">0</div>
+        <div class="figure-sub">考前優先衝刺與匯出清單</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-label"><span>實戰測驗正確率</span></div>
+        <div class="figure-value" id="stat-quiz-acc">--</div>
+        <div class="figure-sub" id="stat-quiz-count">尚未進行隨堂測驗</div>
+      </div>
+    </section>
+
+    <!-- Workspace Mode & Export Toolbar -->
+    <section class="workspace-toolbar" aria-label="模式切換與功能列">
+      <div class="mode-tabs" role="tablist" aria-label="練習模式">
+        <button type="button" class="btn btn-secondary-active" id="tab-deck" role="tab" aria-selected="true" onclick="switchMode('deck')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M7 15h10M7 11h6"></path></svg>
+          單張翻卡複習
+        </button>
+        <button type="button" class="btn" id="tab-grid" role="tab" aria-selected="false" onclick="switchMode('grid')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
+          全部字卡總覽
+        </button>
+        <button type="button" class="btn" id="tab-quiz" role="tab" aria-selected="false" onclick="switchMode('quiz')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          大考實戰測驗
+        </button>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" class="btn" id="btn-export-txt" onclick="exportReviewTxt()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          匯出複習單 (.txt)
+        </button>
+        <button type="button" class="btn" id="btn-export-csv" onclick="exportFilteredCsv()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          匯出目前字卡 (.csv)
+        </button>
+        <button type="button" class="btn btn-danger-outline" id="btn-reset-progress" onclick="handleResetProgress(this)">
+          重設學習進度
+        </button>
+      </div>
+    </section>
+
+    <!-- Inline Status Feedback Banner -->
+    <div class="status-banner" id="status-banner" role="status" aria-live="polite">
+      <span id="status-banner-text"></span>
+      <button type="button" class="btn btn-compact" onclick="dismissBanner()">關閉</button>
+    </div>
+
+    <!-- Filter Panel (hidden in Quiz mode or adapted) -->
+    <section class="filter-panel" id="filter-panel" aria-label="字卡分類與條件篩選">
+      <div class="category-chips" id="category-chips" role="group" aria-label="片語分類"></div>
+      <div class="filter-controls-row">
+        <div class="field-group">
+          <label class="field-label" for="search-input">搜尋英文片語、中文釋義或例句</label>
+          <input type="search" id="search-input" class="text-input" placeholder="輸入關鍵字，例如：as such、dread、115" oninput="onSearchInput(this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="status-select">學習進度狀態</label>
+          <select id="status-select" class="select-input" onchange="onStatusFilterChange(this.value)">
+            <option value="all">全部狀態</option>
+            <option value="unmarked">未標記</option>
+            <option value="review">需複習</option>
+            <option value="mastered">已精熟</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="source-select">考題來源篩選</label>
+          <select id="source-select" class="select-input" onchange="onSourceFilterChange(this.value)">
+            <option value="all">全部來源</option>
+            <option value="115">115 學測焦點</option>
+            <option value="classic">106–114 歷屆經典</option>
+            <option value="unit">高頻動詞單元精選</option>
+          </select>
+        </div>
+        <button type="button" class="btn" onclick="clearAllFilters()">重設篩選</button>
+      </div>
+    </section>
+
+    <!-- Main Workspace Area -->
+    <section id="workspace-main" aria-live="polite"></section>
+
+    <!-- Sources Footer -->
+    <footer class="sources-footer">
+      <strong>資料彙整來源</strong>
+      <span>大考中心 106–115 學年度學科能力測驗英文考科試題與參考答案、經國英文《115 年學測英文試題解析與必背單字》、翰林出版《115 學測英文考科精彩解析》與《高中贏家升大學英文應考好幫手－片語篇》、高中英文自學題庫《1,086 條歷屆片語與大考中心答對率統計》。</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const CATEGORY_META = [
+      { id: `all`, label: `全部片語` },
+      { id: `phrasal`, label: `片語動詞` },
+      { id: `transition`, label: `轉折語與固定用語` },
+      { id: `prep`, label: `動詞／形容詞＋介系詞` },
+      { id: `collocation`, label: `高頻搭配詞與慣用語` }
+    ];
+
+    const CARDS = [
+      {
+        id: `p01`,
+        category: `phrasal`,
+        sourceGroup: `115`,
+        phrase: `it turns out`,
+        pos: `phr. / v. phr.`,
+        meaning: `結果發現；原來是`,
+        examTag: `115 學測第 11 題 · 題庫答對率 29%`,
+        note: `常作為插入語置於主詞與動詞之間，或引導 that 子句，用來揭露令人驚訝的新發現。易混辨析：what is more（同方向補充）、in other words（換句話說）。`,
+        exampleEn: `Humans gather to share news, and it turns out that white rhinos do something surprisingly similar.`,
+        exampleZh: `人類會聚集分享消息，結果發現白犀牛也會做極為相似的事。`
+      },
+      {
+        id: `p02`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `bring about`,
+        pos: `v. phr.`,
+        meaning: `使⋯發生；引發`,
+        examTag: `高頻動詞 Unit 3 · 1–5 試題第 7 題`,
+        note: `常搭配 social changes, reform 等名詞。辨析：bring forth（提出想法）、bring out（發表、顯現）、bring in（賺進利潤）。`,
+        exampleEn: `Many changes in our lives have been brought about by science and new technology.`,
+        exampleZh: `我們生活中的許多變遷是由科學與新科技所引發的。`
+      },
+      {
+        id: `p03`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `bring sth. off`,
+        pos: `v. phr.`,
+        meaning: `把困難的事做成功`,
+        examTag: `高頻動詞 Unit 3 · 選填第 4 題`,
+        note: `可分離片語，代名詞受詞須置於中間（bring it off）。`,
+        exampleEn: `To win the relay race is not an easy task; however, our team brought it off.`,
+        exampleZh: `贏得接力賽並非易事；然而，我們隊伍成功做到了。`
+      },
+      {
+        id: `p04`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `come across`,
+        pos: `v. phr.`,
+        meaning: `偶遇；無意間發現`,
+        examTag: `高頻動詞 Unit 4 · 試題第 8 題`,
+        note: `不可分離片語，同義於 come upon 或 run into。`,
+        exampleEn: `She came across her ex-boyfriend, but he could not recognize her right away.`,
+        exampleZh: `她偶遇了前男友，但他沒能立刻認出她。`
+      },
+      {
+        id: `p05`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `come up with`,
+        pos: `v. phr.`,
+        meaning: `想出（辦法、計畫、點子）`,
+        examTag: `高頻動詞 Unit 4 · 選填第 9 題`,
+        note: `常接 solution, idea, plan 等名詞；注意區別 come up to（達到標準）、come up against（遭遇困難）。`,
+        exampleEn: `If you don't come up with any solution soon, you will be in serious trouble.`,
+        exampleZh: `如果你沒有盡快想出任何解決辦法，就會陷入大麻煩。`
+      },
+      {
+        id: `p06`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `come out against`,
+        pos: `v. phr.`,
+        meaning: `公開反對`,
+        examTag: `高頻動詞 Unit 4 · 選填第 8 題`,
+        note: `表示公開表態反對某政策、戰爭或歧視現象。`,
+        exampleEn: `Sophia has come out against racial discrimination for more than 20 years.`,
+        exampleZh: `Sophia 二十多年來一直公開反對種族歧視。`
+      },
+      {
+        id: `p07`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `call off`,
+        pos: `v. phr.`,
+        meaning: `取消（活動、約會）`,
+        examTag: `高頻動詞 Unit 5 · 試題第 13 題`,
+        note: `同義於 cancel。辨析：call on（拜訪人）、call at（拜訪某地）、call in（延請警方或專家）。`,
+        exampleEn: `Miranda called off the date because of the worsening weather.`,
+        exampleZh: `Miranda 因為天氣惡化而取消了約會。`
+      },
+      {
+        id: `p08`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `blow over`,
+        pos: `v. phr.`,
+        meaning: `（風波、麻煩）平息；消除`,
+        examTag: `高頻動詞 Unit 1 · 試題第 1 題`,
+        note: `不及物片語動詞。辨析：blow up（爆發、使爆炸）、blow out（吹熄）、blow away（吹散）。`,
+        exampleEn: `The artist's troubles finally blew over after all the lawsuits.`,
+        exampleZh: `在一連串的官司後，這個藝術家的麻煩終於平息了。`
+      },
+      {
+        id: `p09`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `break away (from)`,
+        pos: `v. phr.`,
+        meaning: `掙脫；脫離`,
+        examTag: `高頻動詞 Unit 2 · 試題第 3 題`,
+        note: `常搭配介系詞 from，表示脫離組織、政黨或原生束縛。`,
+        exampleEn: `The social worker helped the abused child break away from his family.`,
+        exampleZh: `社工幫助受虐兒童脫離了原生的受虐家庭。`
+      },
+      {
+        id: `p10`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `break down`,
+        pos: `v. phr.`,
+        meaning: `（機器）故障；（情緒）崩潰；分解`,
+        examTag: `高頻動詞 Unit 2 · 試題第 4 題`,
+        note: `常見一字多義片語。辨析：break out（戰爭、火災或疫病突然爆發）、break in（強行闖入）。`,
+        exampleEn: `He had such bad luck that his car broke down miles away from his house.`,
+        exampleZh: `他運氣真差，車子在離家幾英里外故障了。`
+      },
+      {
+        id: `p11`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `carry out`,
+        pos: `v. phr.`,
+        meaning: `實行；執行（任務、實驗）`,
+        examTag: `高頻動詞 Unit 7`,
+        note: `常見搭配：carry out a plan / research。辨析：carry away（使忘形著迷）、carry on（繼續做）。`,
+        exampleEn: `The first nuclear explosion was carried out on August 29, 1949.`,
+        exampleZh: `第一次核爆在一九四九年八月二十九日執行。`
+      },
+      {
+        id: `p12`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `catch on`,
+        pos: `v. phr.`,
+        meaning: `流行起來；受歡迎；理解`,
+        examTag: `高頻動詞 Unit 8`,
+        note: `不及物片語，作「流行」解時常與 among + 族群 連用。`,
+        exampleEn: `Low-waist jeans quickly caught on among young people across the city.`,
+        exampleZh: `低腰牛仔褲很快在城市裡的年輕族群間流行起來。`
+      },
+      {
+        id: `p13`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `cut back (on)`,
+        pos: `v. phr.`,
+        meaning: `削減；縮減（預算、開支）`,
+        examTag: `高頻動詞 Unit 9`,
+        note: `常搭配 budget, spending；辨析：cut in line（插隊）、cut sb. short（打斷某人說話）。`,
+        exampleEn: `The demonstration is against the plan to cut back the budget in education.`,
+        exampleZh: `這場示威反對削減教育預算的計畫。`
+      },
+      {
+        id: `p14`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `get over`,
+        pos: `v. phr.`,
+        meaning: `克服（困難）；從（驚嚇、病痛）復原`,
+        examTag: `高頻動詞 Unit 16 · 選填第 2 題`,
+        note: `後接 obstacles, illness, scare；辨析：get rid of（去除、擺脫）、get the better of（勝過）。`,
+        exampleEn: `Diana got over many obstacles to be what she is now.`,
+        exampleZh: `Diana 克服重重阻礙才有今日的成就。`
+      },
+      {
+        id: `p15`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `give in (to)`,
+        pos: `v. phr.`,
+        meaning: `屈服；讓步`,
+        examTag: `高頻動詞 Unit 17 · 試題第 7 題`,
+        note: `不可與 give up（放棄）混淆；give in to + N 表示向壓力或困難妥協。`,
+        exampleEn: `Once you set the goal, just pursue it and don't give in to the difficulties.`,
+        exampleZh: `一旦設定目標，就努力追求，千萬別向困難屈服。`
+      },
+      {
+        id: `p16`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `go back on`,
+        pos: `v. phr.`,
+        meaning: `違背（承諾、約定）`,
+        examTag: `高頻動詞 Unit 15 · 試題第 10 題`,
+        note: `固定搭配：go back on one's word / promise（食言）。`,
+        exampleEn: `He is the last one to go back on his promises in the world.`,
+        exampleZh: `他是世界上最不可能違背承諾的人。`
+      },
+      {
+        id: `p17`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `look into`,
+        pos: `v. phr.`,
+        meaning: `調查；深入探討`,
+        examTag: `高頻動詞 Unit 26 · 試題第 6 題`,
+        note: `相當於 investigate。辨析：look over（檢查、審閱）、look upon ... as（視⋯為）、look up to（敬仰）。`,
+        exampleEn: `It is a challenge to look into this crucial case; thus, you cannot screw it up.`,
+        exampleZh: `調查這個關鍵案件是一項挑戰；因此你絕不能搞砸。`
+      },
+      {
+        id: `p18`,
+        category: `phrasal`,
+        sourceGroup: `unit`,
+        phrase: `put off`,
+        pos: `v. phr.`,
+        meaning: `延期；推遲`,
+        examTag: `高頻動詞 Unit 29 · 試題第 5 題`,
+        note: `後面須接名詞或動名詞 V-ing；辨析：put out（撲滅）、put up with（忍受）。`,
+        exampleEn: `The convention is put off; thus, let's find something fun to do.`,
+        exampleZh: `大會延期了；因此我們找點有趣的事做吧。`
+      },
+      {
+        id: `p19`,
+        category: `phrasal`,
+        sourceGroup: `classic`,
+        phrase: `turn out`,
+        pos: `v. phr.`,
+        meaning: `結果是；證明是`,
+        examTag: `Unit 41 試題第 7 題 · 歷屆高頻`,
+        note: `常用句型 turn out to be + N/adj.，是學測綜合測驗與文意選填最常考的核心動詞片語之一。`,
+        exampleEn: `The weather forecast turned out to be wrong, so we stayed indoors.`,
+        exampleZh: `天氣預報結果證明是錯的，所以我們留在了室內。`
+      },
+      {
+        id: `p20`,
+        category: `phrasal`,
+        sourceGroup: `115`,
+        phrase: `point to`,
+        pos: `v. phr.`,
+        meaning: `指向；顯示；建議`,
+        examTag: `115 學測文意選填第 26 題`,
+        note: `115 學測考同詞性動詞片語二選一：depend on（取決於個人狀況）vs. point to（研究指向／建議較短的午睡）。`,
+        exampleEn: `While some studies recommend longer rest, others point to shorter naps for daily alertness.`,
+        exampleZh: `雖然有些研究建議較長的休息，但其他研究則指向較短的午睡以維持日常警覺。`
+      },
+      {
+        id: `t01`,
+        category: `transition`,
+        sourceGroup: `115`,
+        phrase: `as such`,
+        pos: `phr. / adv.`,
+        meaning: `正因如此；就其本身而言`,
+        examTag: `115 學測第 19 題 · 題庫答對率 31%`,
+        note: `副詞片語，可獨立修飾整句；最大誘答選項為 in that（連接詞，後面必須接完整子句，表「因為」）。`,
+        exampleEn: `Tea and food were not initially paired. As such, dim sum took centuries to become a dining custom.`,
+        exampleZh: `茶與食物最初並不搭配。正因如此，點心歷經數世紀才成為一種飲食習俗。`
+      },
+      {
+        id: `t02`,
+        category: `transition`,
+        sourceGroup: `115`,
+        phrase: `by no means`,
+        pos: `phr.`,
+        meaning: `絕不；一點也不`,
+        examTag: `115 學測文意選填第 21 題`,
+        note: `115 學測考 be by no means + adj.（絕非沒有生產力）；若放句首須採否定副詞倒裝。`,
+        exampleEn: `Taking a brief nap in the afternoon is by no means unproductive.`,
+        exampleZh: `下午小睡片刻絕非沒有生產力。`
+      },
+      {
+        id: `t03`,
+        category: `transition`,
+        sourceGroup: `115`,
+        phrase: `have / had yet to V`,
+        pos: `phr.`,
+        meaning: `尚未⋯；還沒有⋯`,
+        examTag: `115 學測綜合測驗第 17 題`,
+        note: `115 學測非考死硬文法，而是由上下文「早期飲茶配食物不被認可」推論出「尚未發展」的過去時態 had yet to develop。`,
+        exampleEn: `Since pairing tea with food was discouraged, the dim sum culture had yet to develop at that time.`,
+        exampleZh: `由於當時不鼓勵飲茶配食物，點心文化在那個時期尚未發展。`
+      },
+      {
+        id: `t04`,
+        category: `transition`,
+        sourceGroup: `115`,
+        phrase: `be meant to be`,
+        pos: `phr.`,
+        meaning: `旨在；本意是；註定成為`,
+        examTag: `115 學測綜合測驗第 18 題`,
+        note: `強調某事物原本的本質或設計目的，後接名詞或原形動詞。`,
+        exampleEn: `At its heart, dim sum was meant to be a shared social experience rather than a solo meal.`,
+        exampleZh: `就本質而言，點心本意就是一場共享的社交體驗，而非獨自用餐。`
+      },
+      {
+        id: `t05`,
+        category: `transition`,
+        sourceGroup: `classic`,
+        phrase: `let alone`,
+        pos: `phr.`,
+        meaning: `更不用說；遑論`,
+        examTag: `歷屆固定用語 · 題庫答對率 24%`,
+        note: `通常用於否定句後半段（由重到輕或由基本到進階的對比），前後詞性須對稱。`,
+        exampleEn: `Candy has no time for three meals, let alone recreation.`,
+        exampleZh: `Candy 連吃三餐的時間都沒有，更不用說娛樂了。`
+      },
+      {
+        id: `t06`,
+        category: `transition`,
+        sourceGroup: `115`,
+        phrase: `It is customary for sb. to V`,
+        pos: `pattern`,
+        meaning: `某人做某事是慣例／習俗`,
+        examTag: `115 學測第 20 題核心句型`,
+        note: `虛主詞 It 句型，形容詞 customary（習慣的、依慣例的）固定搭配 for sb.。`,
+        exampleEn: `It is customary for families to gather over tea and dim sum during weekend mornings.`,
+        exampleZh: `對許多家庭而言，週末早晨聚在一起喝茶吃點心是常見的習俗。`
+      },
+      {
+        id: `t07`,
+        category: `transition`,
+        sourceGroup: `classic`,
+        phrase: `result in`,
+        pos: `v. phr.`,
+        meaning: `導致；造成（某結果）`,
+        examTag: `106–115 歷屆高頻片語`,
+        note: `因果方向：原因 result in 結果；若「結果起因於原因」則用 result from，兩者極易混淆。`,
+        exampleEn: `A lack of sleep over several days can result in poor concentration and higher stress.`,
+        exampleZh: `連續數日睡眠不足會導致專注力下降與壓力升高。`
+      },
+      {
+        id: `t08`,
+        category: `transition`,
+        sourceGroup: `115`,
+        phrase: `in other words`,
+        pos: `phr.`,
+        meaning: `換句話說`,
+        examTag: `115 學測第 11 題易混淆對照`,
+        note: `用於用更白話的方式重述前文概念；不可與揭露新事實的 it turns out 混淆。`,
+        exampleEn: `The survey revealed minimal side effects; in other words, almost no participants felt discomfort.`,
+        exampleZh: `調查顯示副作用極少；換句話說，幾乎沒有參與者感到不適。`
+      },
+      {
+        id: `t09`,
+        category: `transition`,
+        sourceGroup: `115`,
+        phrase: `all in all`,
+        pos: `phr.`,
+        meaning: `總而言之；大體來說`,
+        examTag: `115 翰林解析核心轉承詞`,
+        note: `常出現於篇章結構或閱讀測驗總結句，相當於 overall 或 on the whole。`,
+        exampleEn: `All in all, regular short naps may help delay brain shrinkage and retain memory.`,
+        exampleZh: `總而言之，規律的短暫午睡有助於延緩大腦萎縮並保留記憶。`
+      },
+      {
+        id: `t10`,
+        category: `transition`,
+        sourceGroup: `unit`,
+        phrase: `it goes without saying (that)`,
+        pos: `phr.`,
+        meaning: `不言而喻；理所當然`,
+        examTag: `高頻動詞 Unit 15 No. 29`,
+        note: `適合用於英文作文第二段開頭或論述共識前提，後接 that 子句。`,
+        exampleEn: `It goes without saying that electronic communication is fast and cheap.`,
+        exampleZh: `電子通訊又快又便宜是不言而喻的事。`
+      },
+      {
+        id: `r01`,
+        category: `prep`,
+        sourceGroup: `115`,
+        phrase: `depend on`,
+        pos: `v. + prep.`,
+        meaning: `取決於；視⋯而定`,
+        examTag: `115 學測文意選填第 27 題`,
+        note: `動詞固定搭配介系詞 on（或 upon），不可誤用 in。115 學測文意選填中與 point to 成對比較。`,
+        exampleEn: `The benefits of napping may depend on a person's age and daily routine.`,
+        exampleZh: `午睡的益處可能取決於個人的年齡與日常作息。`
+      },
+      {
+        id: `r02`,
+        category: `prep`,
+        sourceGroup: `115`,
+        phrase: `be responsive to`,
+        pos: `adj. + prep.`,
+        meaning: `對⋯有反應；反應敏銳的`,
+        examTag: `115 學測綜合測驗第 15 題`,
+        note: `形容詞 responsive 後固定接介系詞 to + 名詞／動名詞。`,
+        exampleEn: `White rhinos are highly responsive to chemical clues left by other individuals.`,
+        exampleZh: `白犀牛對其他個體留下的化學線索有高度反應。`
+      },
+      {
+        id: `r03`,
+        category: `prep`,
+        sourceGroup: `115`,
+        phrase: `prevent A from V-ing`,
+        pos: `v. + prep.`,
+        meaning: `阻止 A 做某事`,
+        examTag: `115 學測第 10 題句型`,
+        note: `同義結構：keep / stop A from V-ing。介系詞 from 後須接 V-ing。`,
+        exampleEn: `Campus leaders are discussing how to prevent such tragic incidents from happening again.`,
+        exampleZh: `校園負責人正討論如何防止這類悲劇事件再次發生。`
+      },
+      {
+        id: `r04`,
+        category: `prep`,
+        sourceGroup: `classic`,
+        phrase: `be accustomed to`,
+        pos: `adj. + prep.`,
+        meaning: `習慣於⋯`,
+        examTag: `歷屆學測用法代表（83 學測）`,
+        note: `此處 to 為介系詞而非不定詞記號，後方須接名詞或動名詞 V-ing。`,
+        exampleEn: `After living in Taipei for two years, I'm quite accustomed to the weather in Taiwan.`,
+        exampleZh: `在台北住了兩年後，我已相當習慣台灣的天氣。`
+      },
+      {
+        id: `r05`,
+        category: `prep`,
+        sourceGroup: `classic`,
+        phrase: `participate in`,
+        pos: `v. + prep.`,
+        meaning: `參與；參加`,
+        examTag: `歷屆動詞＋介系詞高頻`,
+        note: `固定搭配介系詞 in（不可寫成 participate on），同義於 take part in。`,
+        exampleEn: `Students are divided into groups so everyone can participate in speaking activities.`,
+        exampleZh: `學生被分成不同組別，讓每個人都能參與口說活動。`
+      },
+      {
+        id: `r06`,
+        category: `prep`,
+        sourceGroup: `115`,
+        phrase: `be based on`,
+        pos: `v. + prep.`,
+        meaning: `根據；基於⋯`,
+        examTag: `115 學測中譯英第 2 題高頻結構`,
+        note: `被動或分詞構句（based on ...）皆固定搭配 on。115 中譯英「依英語能力分組」即可用 based on their English proficiency。`,
+        exampleEn: `Teachers divide students into different groups based on their English proficiency.`,
+        exampleZh: `老師們將學生依英語能力分成不同的組別。`
+      },
+      {
+        id: `r07`,
+        category: `prep`,
+        sourceGroup: `classic`,
+        phrase: `be different from`,
+        pos: `adj. + prep.`,
+        meaning: `與⋯不同`,
+        examTag: `歷屆形容詞＋介系詞 32 條代表`,
+        note: `學測克漏字與作文常見固定搭配，避免受中文影響誤用成 different with。`,
+        exampleEn: `Early maps placing east at the top were quite different from modern north-up maps.`,
+        exampleZh: `早期將東方置於頂端的地圖與現代北方朝上的地圖截然不同。`
+      },
+      {
+        id: `r08`,
+        category: `prep`,
+        sourceGroup: `classic`,
+        phrase: `be familiar with`,
+        pos: `adj. + prep.`,
+        meaning: `熟悉（某事物）`,
+        examTag: `歷屆形容詞＋介系詞代表`,
+        note: `人作主詞用 be familiar with + 物；若物作主詞對某人熟悉，則改用 be familiar to + 人。`,
+        exampleEn: `Students who are familiar with common collocations perform better on the cloze test.`,
+        exampleZh: `熟悉常見搭配詞的學生在綜合測驗表現得更好。`
+      },
+      {
+        id: `r09`,
+        category: `prep`,
+        sourceGroup: `classic`,
+        phrase: `be aware of`,
+        pos: `adj. + prep.`,
+        meaning: `意識到；察覺到`,
+        examTag: `106 學測詞彙第 14 題`,
+        note: `後方接名詞或 V-ing，也可接 that 子句（不加 of）。106 學測誘答：ashamed of, doubtful of, guilty of。`,
+        exampleEn: `Players were advised to be aware of possible dangers in the environment.`,
+        exampleZh: `玩家被建議要意識到環境中潛在的危險。`
+      },
+      {
+        id: `r10`,
+        category: `prep`,
+        sourceGroup: `classic`,
+        phrase: `be compulsory for`,
+        pos: `adj. + prep.`,
+        meaning: `對⋯而言是強制／義務的`,
+        examTag: `113 學測詞彙搭配考點`,
+        note: `compulsory（強制的、必修的）固定搭配介系詞 for + 對象。`,
+        exampleEn: `In some countries, military service is compulsory for men only.`,
+        exampleZh: `在部分國家，兵役僅對男性是義務性的。`
+      },
+      {
+        id: `r11`,
+        category: `prep`,
+        sourceGroup: `classic`,
+        phrase: `disguise oneself as`,
+        pos: `v. + prep.`,
+        meaning: `把自己偽裝成⋯`,
+        examTag: `106 學測詞彙第 13 題`,
+        note: `動詞 disguise 後接反身代名詞，再用 as 引出偽裝的身分。`,
+        exampleEn: `The thief then disguised himself as a security guard and walked out the front gate.`,
+        exampleZh: `竊賊隨後偽裝成保全人員，從大門走了出去。`
+      },
+      {
+        id: `r12`,
+        category: `prep`,
+        sourceGroup: `115`,
+        phrase: `coexist with`,
+        pos: `v. + prep.`,
+        meaning: `與⋯共存`,
+        examTag: `115 學測混合題第 47 題`,
+        note: `115 混合題關鍵考點：coexists harmoniously with ___ 介系詞後須把原文形容詞 innovative 轉換為名詞 innovation。`,
+        exampleEn: `In Wonder Village, traditional craftsmanship coexists harmoniously with innovation.`,
+        exampleZh: `在 Wonder Village，傳統工藝與創新和諧共存。`
+      },
+      {
+        id: `c01`,
+        category: `collocation`,
+        sourceGroup: `115`,
+        phrase: `tight schedule`,
+        pos: `collocation`,
+        meaning: `緊湊的行程`,
+        examTag: `115 學測詞彙第 1 題`,
+        note: `搭配詞考法：hasty 指「人或決定草率」、routine 指「例行公事」，唯有 tight 能與 schedule 搭配表行程滿檔。`,
+        exampleEn: `She had such a tight schedule that she could hardly spare ten minutes for lunch.`,
+        exampleZh: `她的行程如此緊湊，以致於幾乎抽不出十分鐘吃午餐。`
+      },
+      {
+        id: `c02`,
+        category: `collocation`,
+        sourceGroup: `115`,
+        phrase: `raise grave concerns`,
+        pos: `collocation`,
+        meaning: `引發嚴重關切`,
+        examTag: `115 學測詞彙第 10 題 · 難度：難`,
+        note: `grave 作形容詞意為「嚴重的、重大的」，為新聞英文高頻搭配。誘答 brutal（殘忍的）少與 concerns 連用。`,
+        exampleEn: `Deadly shootings on US campuses have raised grave concerns about public safety.`,
+        exampleZh: `美國校園致命槍擊案已引發對公共安全的嚴重關切。`
+      },
+      {
+        id: `c03`,
+        category: `collocation`,
+        sourceGroup: `115`,
+        phrase: `dread the thought of`,
+        pos: `collocation`,
+        meaning: `一想到⋯就感到恐懼`,
+        examTag: `115 學測詞彙第 6 題`,
+        note: `固定搭配 dread the thought of + V-ing。誘答 escape（逃避）與「害羞且感到害怕」的文意相悖。`,
+        exampleEn: `As a shy boy, Timmy dreads the thought of speaking before large audiences.`,
+        exampleZh: `身為一個害羞的男孩，Timmy 一想到要在眾多觀眾面前演講就感到恐懼。`
+      },
+      {
+        id: `c04`,
+        category: `collocation`,
+        sourceGroup: `115`,
+        phrase: `elbow one's way through`,
+        pos: `phr. / collocation`,
+        meaning: `用手肘推開擠過（人群）`,
+        examTag: `115 學測詞彙第 9 題`,
+        note: `固定結構 V + one's way + 介系詞。誘答 struggle 須直接寫 struggle through N，不可加上 my way。`,
+        exampleEn: `I had to elbow my way through the crowd to board the bus in time.`,
+        exampleZh: `我只好用手肘擠過人群，才能及時搭上公車。`
+      },
+      {
+        id: `c05`,
+        category: `collocation`,
+        sourceGroup: `115`,
+        phrase: `balanced consumption`,
+        pos: `collocation`,
+        meaning: `均衡的攝取（量）`,
+        examTag: `115 學測詞彙第 5 題`,
+        note: `飲食攝取固定搭配 consumption（食用、消耗），區別 provision（供應）與 integration（整合）。`,
+        exampleEn: `It has been confirmed that a balanced consumption of fruit and vegetables is key to good health.`,
+        exampleZh: `研究已證實均衡攝取蔬果是維持健康的關鍵。`
+      },
+      {
+        id: `c06`,
+        category: `collocation`,
+        sourceGroup: `115`,
+        phrase: `one of a kind`,
+        pos: `phr.`,
+        meaning: `獨一無二`,
+        examTag: `115 學測必背片語精選`,
+        note: `形容詞片語，用來形容商品、風格或人物具有不可替代的獨特性。`,
+        exampleEn: `The six featured shops in the village offer gifts that are truly one of a kind.`,
+        exampleZh: `村落裡這六家特色店鋪提供的禮品真正獨一無二。`
+      },
+      {
+        id: `c07`,
+        category: `collocation`,
+        sourceGroup: `115`,
+        phrase: `add fuel to the fire`,
+        pos: `idiom`,
+        meaning: `火上加油；使情況更惡化`,
+        examTag: `115 學測必背片語精選`,
+        note: `可替換動詞 exacerbate（使惡化），為作文與閱讀常見成語。`,
+        exampleEn: `Posting angry replies online will only add fuel to the fire during a dispute.`,
+        exampleZh: `在爭執期間在網路上張貼憤怒的回覆只會火上加油。`
+      },
+      {
+        id: `c08`,
+        category: `collocation`,
+        sourceGroup: `classic`,
+        phrase: `without a trace`,
+        pos: `phr.`,
+        meaning: `無影無蹤；毫無蹤影`,
+        examTag: `106 學測詞彙第 7 題`,
+        note: `固定介系詞片語，常與 disappear 或 vanish 連用；誘答 guide, code, print。`,
+        exampleEn: `In the Bermuda Triangle, some airplanes and ships mysteriously disappeared without a trace.`,
+        exampleZh: `在百慕達三角洲，有些飛機與船隻神祕地消失得無影無蹤。`
+      },
+      {
+        id: `c09`,
+        category: `collocation`,
+        sourceGroup: `classic`,
+        phrase: `take the credit for`,
+        pos: `collocation`,
+        meaning: `把⋯功勞歸於自己；攬功`,
+        examTag: `113 學測詞彙搭配考點`,
+        note: `credit 作「功勞、榮譽」解為不可數名詞，固定搭配動詞 take。`,
+        exampleEn: `The team complained that its leader always took the credit for all their hard work.`,
+        exampleZh: `團隊抱怨領導者總是把大家辛勤努力的功勞攬在自己身上。`
+      },
+      {
+        id: `c10`,
+        category: `collocation`,
+        sourceGroup: `classic`,
+        phrase: `make hollow promises`,
+        pos: `collocation`,
+        meaning: `做出空洞的承諾`,
+        examTag: `107 學測詞彙第 4 題 · 答對率 44%`,
+        note: `高難度搭配題：簡單名詞 promises 搭配進階形容詞 hollow（空洞、不切實際的）。`,
+        exampleEn: `Citizens quickly lose trust in officials who only make hollow promises.`,
+        exampleZh: `市民很快會對只會做出空洞承諾的官員失去信任。`
+      },
+      {
+        id: `c11`,
+        category: `collocation`,
+        sourceGroup: `classic`,
+        phrase: `provide prompt service`,
+        pos: `collocation`,
+        meaning: `提供迅速／即時的服務`,
+        examTag: `102 學測詞彙第 6 題 · 答對率 32%`,
+        note: `prompt 意為「迅速的、即時的」，常搭配 service, response, action。`,
+        exampleEn: `Customers rely on clinics that can provide prompt service during emergencies.`,
+        exampleZh: `顧客仰賴能在緊急狀況下提供迅速服務的診所。`
+      },
+      {
+        id: `c12`,
+        category: `collocation`,
+        sourceGroup: `unit`,
+        phrase: `blow one's top`,
+        pos: `idiom`,
+        meaning: `大發雷霆；暴跳如雷`,
+        examTag: `高頻動詞 Unit 1 · 選填第 1 題`,
+        note: `口語與寫作生動慣用語，同義於 lose one's temper。`,
+        exampleEn: `The director blew his top when half of the performers were late for the rehearsal.`,
+        exampleZh: `一半的表演者排演遲到，導演頓時大發雷霆。`
+      }
+    ];
+
+    const QUIZ_BANK = [
+      {
+        id: `q01`,
+        cardId: `c01`,
+        exam: `115 學測詞彙第 1 題`,
+        sourceGroup: `115`,
+        stem: `Because she had such a ______ schedule during the conference week, she barely had time to eat lunch.`,
+        zhPrompt: `由於她在研討會當週行程如此緊湊，幾乎沒時間吃午餐。`,
+        options: [`tight`, `hasty`, `routine`, `hollow`],
+        answerIndex: 0,
+        explanation: `正解為 tight（緊湊的），tight schedule 為固定搭配詞。hasty（草率的）多修飾人或決定；routine 指「例行性的」；hollow 指「空洞的」。`
+      },
+      {
+        id: `q02`,
+        cardId: `c05`,
+        exam: `115 學測詞彙第 5 題`,
+        sourceGroup: `115`,
+        stem: `It has been confirmed that a balanced ______ of fruit and vegetables is a key element to good health.`,
+        zhPrompt: `研究已證實均衡攝取蔬果是維持健康的關鍵要素。`,
+        options: [`dimension`, `integration`, `provision`, `consumption`],
+        answerIndex: 3,
+        explanation: `正解為 consumption（攝取、食用）。飲食攝取量固定搭配 consumption；provision（供應）、integration（整合）、dimension（維度）均不符語境。`
+      },
+      {
+        id: `q03`,
+        cardId: `c03`,
+        exam: `115 學測詞彙第 6 題`,
+        sourceGroup: `115`,
+        stem: `As a shy boy afraid of making public appearances, Timmy ______ the thought of speaking before large audiences.`,
+        zhPrompt: `由於個性害羞、害怕公開露面，Timmy 一想到要在眾多觀眾面前演講就感到恐懼。`,
+        options: [`dreads`, `stresses`, `wanders`, `escapes`],
+        answerIndex: 0,
+        explanation: `正解為 dreads（畏懼），dread the thought of + V-ing 為固定搭配。escape（逃避）表示已成功避開，與感到緊張害羞的心情相反。`
+      },
+      {
+        id: `q04`,
+        cardId: `c04`,
+        exam: `115 學測詞彙第 9 題`,
+        sourceGroup: `115`,
+        stem: `There were so many people at the bus station that I had to ______ my way through the crowd to board the bus in time.`,
+        zhPrompt: `公車站人潮擁擠，我只好一路用手肘擠過人群，才能及時上車。`,
+        options: [`crash`, `tumble`, `elbow`, `struggle`],
+        answerIndex: 2,
+        explanation: `正解為 elbow，elbow one's way through N 表「用手肘擠過⋯」。最大誘答 struggle 須直接寫 struggle through N，不能接 my way。`
+      },
+      {
+        id: `q05`,
+        cardId: `c02`,
+        exam: `115 學測詞彙第 10 題`,
+        sourceGroup: `115`,
+        stem: `Deadly shootings on US campuses have raised ______ concerns about how to prevent such tragic incidents from happening again.`,
+        zhPrompt: `美國校園致命槍擊案已引發對如何防止此類悲劇重演的嚴重關切。`,
+        options: [`brutal`, `grave`, `minimal`, `amateur`],
+        answerIndex: 1,
+        explanation: `正解為 grave（嚴重的、重大的），raise grave concerns 為新聞英文高頻搭配。brutal（殘忍的）雖符合氣氛，但少用來修飾 concerns。`
+      },
+      {
+        id: `q06`,
+        cardId: `p01`,
+        exam: `115 學測綜合測驗第 11 題`,
+        sourceGroup: `115`,
+        stem: `Humans gather in public places to exchange news. White rhinos, ______, do something quite similar at shared dung piles.`,
+        zhPrompt: `人類會聚集交換消息。結果發現，白犀牛也會在共同糞堆做出極為相似的行為。`,
+        options: [`it turns out`, `what is more`, `in other words`, `by no means`],
+        answerIndex: 0,
+        explanation: `正解為 it turns out（結果發現），作插入語置於主詞與動詞之間，帶出令人驚訝的科學發現。what is more 為同方向補充，in other words 為換句話說。`
+      },
+      {
+        id: `q07`,
+        cardId: `r02`,
+        exam: `115 學測綜合測驗第 15 題`,
+        sourceGroup: `115`,
+        stem: `Researchers found that white rhinos are highly ______ chemical messages left in those shared piles.`,
+        zhPrompt: `研究人員發現白犀牛對留在那些共同糞堆裡的化學訊息有高度反應。`,
+        options: [`accustomed to`, `responsive to`, `different from`, `familiar with`],
+        answerIndex: 1,
+        explanation: `正解為 responsive to（對⋯有反應）。雖然 accustomed to 介系詞也是 to，但語意「對新訊息做出反應」以 responsive to 最精確。`
+      },
+      {
+        id: `q08`,
+        cardId: `t03`,
+        exam: `115 學測綜合測驗第 17 題`,
+        sourceGroup: `115`,
+        stem: `In earlier times, tea and food were considered incompatible; therefore, the dim sum tradition ______ develop.`,
+        zhPrompt: `早期認為茶與食物不適合搭配；因此，點心傳統當時尚未發展起來。`,
+        options: [`had yet to`, `was meant to`, `came across`, `pointed to`],
+        answerIndex: 0,
+        explanation: `正解為 had yet to（尚未⋯），配合前文過去時態背景與「當時不被允許搭配」的邏輯推論。`
+      },
+      {
+        id: `q09`,
+        cardId: `t01`,
+        exam: `115 學測綜合測驗第 19 題`,
+        sourceGroup: `115`,
+        stem: `Sharing tea and snacks helped travelers relax and connect. ______, dim sum evolved into a distinctly social dining activity.`,
+        zhPrompt: `分享茶點讓旅人放鬆並交流。正因如此，點心演變成鮮明的社交飲食活動。`,
+        options: [`In that`, `As such`, `Let alone`, `After all`],
+        answerIndex: 1,
+        explanation: `正解為 As such（正因如此），為副詞片語。in that 是連接詞（意為「因為」），後方須直接接子句，不能單獨用逗號隔開。`
+      },
+      {
+        id: `q10`,
+        cardId: `t02`,
+        exam: `115 學測文意選填第 21 題`,
+        sourceGroup: `115`,
+        stem: `Recent brain imaging studies show that taking a short afternoon nap is ______ unproductive.`,
+        zhPrompt: `近期的腦部影像研究顯示，下午短暫小睡絕非沒有生產力。`,
+        options: [`by no means`, `let alone`, `all in all`, `as such`],
+        answerIndex: 0,
+        explanation: `正解為 by no means（絕不），置於 be 動詞與形容詞 unproductive 之間，強調「絕非如此」。`
+      },
+      {
+        id: `q11`,
+        cardId: `r01`,
+        exam: `115 學測文意選填第 27 題`,
+        sourceGroup: `115`,
+        stem: `While some guidelines suggest 20 minutes, the ideal nap duration may ______ a person's age and health condition.`,
+        zhPrompt: `雖然部分建議為二十分鐘，但理想的午睡長度可能取決於個人的年齡與健康狀況。`,
+        options: [`depend on`, `point to`, `result in`, `break down`],
+        answerIndex: 0,
+        explanation: `正解為 depend on（取決於）。115 學測文意選填第 26、27 題即考 point to 與 depend on 兩組動詞片語的語意區辨。`
+      },
+      {
+        id: `q12`,
+        cardId: `c08`,
+        exam: `106 學測詞彙第 7 題`,
+        sourceGroup: `classic`,
+        stem: `In the Bermuda Triangle, some airplanes and ships were reported to have mysteriously disappeared without a ______.`,
+        zhPrompt: `據報導，在百慕達三角洲有些飛機與船隻神祕地消失得無影無蹤。`,
+        options: [`guide`, `trace`, `code`, `print`],
+        answerIndex: 1,
+        explanation: `正解為 trace，without a trace（無影無蹤）為固定介系詞片語，常搭配 disappear 或 vanish。`
+      },
+      {
+        id: `q13`,
+        cardId: `r11`,
+        exam: `106 學測詞彙第 13 題`,
+        sourceGroup: `classic`,
+        stem: `The thief stole some jewelry. He then ______ himself as a security guard and walked out the front gate.`,
+        zhPrompt: `竊賊偷了珠寶，接著把自己偽裝成保全人員從大門走出去。`,
+        options: [`balanced`, `calculated`, `disguised`, `registered`],
+        answerIndex: 2,
+        explanation: `正解為 disguised，disguise oneself as + 身分 表示「偽裝成⋯」。`
+      },
+      {
+        id: `q14`,
+        cardId: `r09`,
+        exam: `106 學測詞彙第 14 題`,
+        sourceGroup: `classic`,
+        stem: `Due to numerous accidents while playing Pokémon GO, players were advised to be ______ of possible dangers in the environment.`,
+        zhPrompt: `由於遊玩 Pokémon GO 發生多起意外，玩家被建議要意識到環境中的潛在危險。`,
+        options: [`aware`, `ashamed`, `doubtful`, `guilty`],
+        answerIndex: 0,
+        explanation: `正解為 aware，be aware of（意識到、察覺到）符合警告安全之語境；ashamed（羞愧）、doubtful（懷疑）、guilty（內疚）皆不合文意。`
+      },
+      {
+        id: `q15`,
+        cardId: `p08`,
+        exam: `高頻動詞 Unit 1–5 試題第 1 題`,
+        sourceGroup: `unit`,
+        stem: `Helen's suffering finally blew ______ as this challenging semester came to an end.`,
+        zhPrompt: `隨著這個充滿挑戰的學期結束，Helen 的苦惱終於平息了。`,
+        options: [`with`, `over`, `against`, `in`],
+        answerIndex: 1,
+        explanation: `正解為 over，blow over 表示「（麻煩、風波）平息、消散」。`
+      },
+      {
+        id: `q16`,
+        cardId: `p09`,
+        exam: `高頻動詞 Unit 1–5 試題第 3 題`,
+        sourceGroup: `unit`,
+        stem: `The social worker helped the abused child break ______ from his violent family.`,
+        zhPrompt: `社工協助這名受虐兒童脫離了充滿暴力的家庭。`,
+        options: [`about`, `over`, `away`, `upon`],
+        answerIndex: 2,
+        explanation: `正解為 away，break away from 表示「掙脫、脫離（團體或關係）」。`
+      }
+    ];
+
+    /* Persistent application state */
+    let appState = {
+      mastery: {},       /* { [cardId]: 'mastered' | 'review' } */
+      mode: `deck`,      /* 'deck' | 'grid' | 'quiz' */
+      category: `all`,
+      statusFilter: `all`,
+      sourceFilter: `all`,
+      search: ``,
+      deckIndex: 0,
+      isFlipped: false,
+      gridFlipped: {},
+      quizScope: `all`,  /* 'all' | '115' | 'wrong' */
+      quizIndex: 0,
+      quizAnswered: null, /* selected option index for current question */
+      quizCorrectCount: 0,
+      quizTotalAnswered: 0,
+      quizWrongIds: []
+    };
+
+    let bannerTimer = null;
+
+    function getFilteredCards() {
+      const q = (appState.search || ``).trim().toLowerCase();
+      return CARDS.filter((c) => {
+        if (appState.category !== `all` && c.category !== appState.category) return false;
+        if (appState.sourceFilter !== `all` && c.sourceGroup !== appState.sourceFilter) return false;
+        const st = appState.mastery[c.id] || `unmarked`;
+        if (appState.statusFilter !== `all` && st !== appState.statusFilter) return false;
+        if (q) {
+          const haystack = `${c.phrase} ${c.meaning} ${c.examTag} ${c.note} ${c.exampleEn} ${c.exampleZh}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getCategoryLabel(catId) {
+      const found = CATEGORY_META.find((m) => m.id === catId);
+      return found ? found.label : `片語`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function highlightPhraseInSentence(sentence, phrase) {
+      const safeSentence = escapeHtml(sentence);
+      const cleanPhrase = phrase
+        .replace(/\s*\(.*?\)/g, ``)
+        .replace(/sth\.|sb\.|one's|A|V-ing|V|\//g, ` `)
+        .trim();
+      const firstToken = cleanPhrase.split(/\s+/).slice(0, 2).join(` `);
+      if (!firstToken || firstToken.length < 3) return safeSentence;
+      try {
+        const escaped = firstToken.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+        const re = new RegExp(`(${escaped}[\\w'\\s]{0,18})`, `i`);
+        return safeSentence.replace(re, `<mark>$1</mark>`);
+      } catch (e) {
+        return safeSentence;
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* ignore transient persistence error */
+        }
+      }
+    }
+
+    function showBanner(msg) {
+      const banner = document.getElementById(`status-banner`);
+      const text = document.getElementById(`status-banner-text`);
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.add(`is-visible`);
+      if (bannerTimer) clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(() => {
+        banner.classList.remove(`is-visible`);
+      }, 4500);
+    }
+
+    function dismissBanner() {
+      const banner = document.getElementById(`status-banner`);
+      if (banner) banner.classList.remove(`is-visible`);
+    }
+
+    function renderStats() {
+      const total = CARDS.length;
+      let masteredCount = 0;
+      let reviewCount = 0;
+      CARDS.forEach((c) => {
+        const s = appState.mastery[c.id];
+        if (s === `mastered`) masteredCount++;
+        else if (s === `review`) reviewCount++;
+      });
+
+      const pct = total > 0 ? Math.round((masteredCount / total) * 100) : 0;
+      const reviewPct = total > 0 ? Math.round((reviewCount / total) * 100) : 0;
+
+      const elPct = document.getElementById(`stat-percent`);
+      const elRatio = document.getElementById(`stat-mastered-ratio`);
+      const elMastered = document.getElementById(`stat-mastered`);
+      const elReview = document.getElementById(`stat-review`);
+      const elBarM = document.getElementById(`bar-mastered`);
+      const elBarR = document.getElementById(`bar-review`);
+      const elHint = document.getElementById(`stat-progress-hint`);
+      const elQuizAcc = document.getElementById(`stat-quiz-acc`);
+      const elQuizCount = document.getElementById(`stat-quiz-count`);
+
+      if (elPct) elPct.textContent = `${pct}%`;
+      if (elRatio) elRatio.textContent = `${masteredCount} / ${total}`;
+      if (elMastered) elMastered.textContent = String(masteredCount);
+      if (elReview) elReview.textContent = String(reviewCount);
+      if (elBarM) elBarM.style.width = `${pct}%`;
+      if (elBarR) elBarR.style.width = `${Math.min(reviewPct, 100 - pct)}%`;
+
+      if (elHint) {
+        if (masteredCount === 0 && reviewCount === 0) {
+          elHint.textContent = `點擊字卡標記「已精熟」或「需複習」，進度將自動保存。`;
+        } else {
+          const unmarked = total - masteredCount - reviewCount;
+          elHint.textContent = `尚有 ${unmarked} 張未標記字卡，建議優先複習「需複習」清單。`;
+        }
+      }
+
+      if (elQuizAcc && elQuizCount) {
+        if (appState.quizTotalAnswered > 0) {
+          const qPct = Math.round((appState.quizCorrectCount / appState.quizTotalAnswered) * 100);
+          elQuizAcc.textContent = `${qPct}%`;
+          elQuizCount.textContent = `已作答 ${appState.quizTotalAnswered} 題 · 答對 ${appState.quizCorrectCount} 題`;
+        } else {
+          elQuizAcc.textContent = `--`;
+          elQuizCount.textContent = `尚未進行隨堂測驗`;
+        }
+      }
+    }
+
+    function renderCategoryChips() {
+      const container = document.getElementById(`category-chips`);
+      if (!container) return;
+      container.innerHTML = CATEGORY_META.map((cat) => {
+        const count = cat.id === `all`
+          ? CARDS.length
+          : CARDS.filter((c) => c.category === cat.id).length;
+        const activeClass = appState.category === cat.id ? `is-active` : ``;
+        return `<button type="button" class="chip-btn ${activeClass}" onclick="onCategorySelect('${cat.id}')">
+          <span>${escapeHtml(cat.label)}</span>
+          <span class="chip-count">(${count})</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function syncFilterInputs() {
+      const searchEl = document.getElementById(`search-input`);
+      const statusEl = document.getElementById(`status-select`);
+      const sourceEl = document.getElementById(`source-select`);
+      if (searchEl && searchEl.value !== appState.search) searchEl.value = appState.search;
+      if (statusEl) statusEl.value = appState.statusFilter;
+      if (sourceEl) sourceEl.value = appState.sourceFilter;
+
+      const filterPanel = document.getElementById(`filter-panel`);
+      if (filterPanel) {
+        filterPanel.style.display = appState.mode === `quiz` ? `none` : `flex`;
+      }
+
+      const tabs = [`deck`, `grid`, `quiz`];
+      tabs.forEach((t) => {
+        const tabEl = document.getElementById(`tab-${t}`);
+        if (!tabEl) return;
+        const active = appState.mode === t;
+        tabEl.classList.toggle(`btn-secondary-active`, active);
+        tabEl.setAttribute(`aria-selected`, active ? `true` : `false`);
+      });
+    }
+
+    function renderStatusPill(status) {
+      if (status === `mastered`) return `<span class="status-pill status-pill--mastered">已精熟</span>`;
+      if (status === `review`) return `<span class="status-pill status-pill--review">需複習</span>`;
+      return `<span class="status-pill status-pill--unmarked">未標記</span>`;
+    }
+
+    function renderEmptyState(filteredMsg) {
+      return `
+        <div class="empty-state">
+          <span class="dossier-pill">沒有符合條件的字卡</span>
+          <h2 class="title" style="font-size: var(--headline-size); margin: 0;">找不到符合目前篩選條件的片語字卡</h2>
+          <p style="margin: 0; color: var(--on-surface-variant);">${escapeHtml(filteredMsg)}</p>
+          <button type="button" class="btn btn-primary" onclick="clearAllFilters()">清除所有篩選條件</button>
+        </div>
+      `;
+    }
+
+    function renderDeckMode(cards) {
+      if (cards.length === 0) {
+        return renderEmptyState(`請試著放寬搜尋關鍵字、學習狀態或考題來源的篩選。`);
+      }
+
+      if (appState.deckIndex >= cards.length) appState.deckIndex = cards.length - 1;
+      if (appState.deckIndex < 0) appState.deckIndex = 0;
+
+      const card = cards[appState.deckIndex];
+      const status = appState.mastery[card.id] || `unmarked`;
+      const idxStr = String(appState.deckIndex + 1).padStart(2, `0`);
+      const totalStr = String(cards.length).padStart(2, `0`);
+      const progressPct = Math.round(((appState.deckIndex + 1) / cards.length) * 100);
+      const flippedClass = appState.isFlipped ? `is-flipped` : ``;
+
+      const quickListHtml = cards.map((c, idx) => {
+        const st = appState.mastery[c.id] || `unmarked`;
+        const currentClass = idx === appState.deckIndex ? `is-current` : ``;
+        return `
+          <button type="button" class="quick-item ${currentClass}" onclick="jumpToDeckIndex(${idx})">
+            <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+              <span class="index-num" style="margin-right: 4px;">${String(idx + 1).padStart(2, `0`)}</span>
+              ${escapeHtml(c.phrase)}
+            </span>
+            <span class="quick-dot quick-dot--${st}" title="${st === `mastered` ? `已精熟` : st === `review` ? `需複習` : `未標記`}"></span>
+          </button>
+        `;
+      }).join(``);
+
+      return `
+        <div class="deck-workspace">
+          <div class="deck-stage">
+            <div class="flashcard-scene">
+              <div class="flashcard-inner ${flippedClass}" id="active-flashcard" onclick="handleCardClick(event)" role="button" tabindex="0" aria-label="片語字卡，點擊或按空白鍵翻面" onkeydown="handleCardKeydown(event)">
+                <!-- Front -->
+                <div class="flashcard-face flashcard-front">
+                  <div class="card-meta-row">
+                    <div class="card-tags">
+                      <span class="index-num">${idxStr} / ${totalStr}</span>
+                      <span class="tag-chip">${escapeHtml(getCategoryLabel(card.category))}</span>
+                      <span class="tag-chip tag-exam">${escapeHtml(card.examTag)}</span>
+                    </div>
+                    ${renderStatusPill(status)}
+                  </div>
+
+                  <div class="card-front-center">
+                    <h2 class="phrase-hero">${escapeHtml(card.phrase)}</h2>
+                    <div class="pos-line">
+                      <span>${escapeHtml(card.pos)}</span>
+                      <button type="button" class="btn btn-compact" onclick="speakPhrase(event, '${card.id}')" aria-label="朗讀英文片語">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                        發音
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="card-meta-row">
+                    <span class="front-hint">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                      點擊字卡或按空白鍵翻面查看釋義與大考原句
+                    </span>
+                    <button type="button" class="btn btn-compact" onclick="toggleFlip(event)">立即翻面</button>
+                  </div>
+                </div>
+
+                <!-- Back -->
+                <div class="flashcard-face flashcard-back">
+                  <div class="card-meta-row">
+                    <div class="card-tags">
+                      <span class="index-num">${idxStr} / ${totalStr}</span>
+                      <span class="phrase-back-small">${escapeHtml(card.phrase)}</span>
+                      <span class="dossier-meta">(${escapeHtml(card.pos)})</span>
+                    </div>
+                    <button type="button" class="btn btn-compact" onclick="toggleFlip(event)">翻回正面</button>
+                  </div>
+
+                  <div class="meaning-block">
+                    <div class="dossier-meta">繁體中文釋義</div>
+                    <p class="meaning-zh">${escapeHtml(card.meaning)}</p>
+                  </div>
+
+                  <div class="example-box">
+                    <div class="dossier-meta">${escapeHtml(card.examTag)} · 實戰原句</div>
+                    <p class="example-en">${highlightPhraseInSentence(card.exampleEn, card.phrase)}</p>
+                    <p class="example-zh">${escapeHtml(card.exampleZh)}</p>
+                  </div>
+
+                  <div class="note-box">
+                    <strong>考點與辨析：</strong>${escapeHtml(card.note)}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="deck-scrubber">
+              <span>進度 ${idxStr} / ${totalStr}</span>
+              <div class="scrubber-bar" aria-hidden="true">
+                <div class="scrubber-fill" style="width: ${progressPct}%;"></div>
+              </div>
+              <span>${progressPct}%</span>
+            </div>
+
+            <div class="deck-controls">
+              <div class="deck-nav-group">
+                <button type="button" class="btn" onclick="prevCard()" ${appState.deckIndex === 0 ? `disabled` : ``}>
+                  ← 上一張
+                </button>
+                <button type="button" class="btn btn-primary" id="deck-flip-btn" onclick="toggleFlip(event)">
+                  ${appState.isFlipped ? `翻回英文正面` : `翻看中文與原句`}
+                </button>
+                <button type="button" class="btn" onclick="nextCard()" ${appState.deckIndex >= cards.length - 1 ? `disabled` : ``}>
+                  下一張 →
+                </button>
+                <button type="button" class="btn" onclick="randomCard()" title="隨機跳轉至另一張字卡">
+                  隨機抽卡
+                </button>
+              </div>
+
+              <div class="deck-mark-group">
+                <button type="button" class="btn btn-warning ${status === `review` ? `is-active` : ``}" onclick="markCard('${card.id}', 'review')">
+                  ${status === `review` ? `✓ 已標記需複習` : `標記需複習`}
+                </button>
+                <button type="button" class="btn btn-positive ${status === `mastered` ? `is-active` : ``}" onclick="markCard('${card.id}', 'mastered')">
+                  ${status === `mastered` ? `✓ 已精熟` : `標記已精熟`}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="aside-box" aria-label="本組字卡目錄">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+              <h3 class="aside-title">目前篩選目錄 (${cards.length})</h3>
+              <button type="button" class="btn btn-compact" onclick="jumpToNextReview()">跳至下張需複習</button>
+            </div>
+            <div class="quick-list">
+              ${quickListHtml}
+            </div>
+            <div class="kbd-hints">
+              <div><span class="kbd">Space</span> 翻轉字卡正反面</div>
+              <div><span class="kbd">←</span> <span class="kbd">→</span> 切換上一張／下一張</div>
+              <div><span class="kbd">1</span> 標記需複習 · <span class="kbd">2</span> 標記已精熟</div>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function renderGridMode(cards) {
+      if (cards.length === 0) {
+        return renderEmptyState(`請試著放寬搜尋關鍵字、學習狀態或考題來源的篩選。`);
+      }
+
+      const cardsHtml = cards.map((card, idx) => {
+        const st = appState.mastery[card.id] || `unmarked`;
+        const isExpanded = !!appState.gridFlipped[card.id];
+        const statusCls = st === `mastered` ? `is-mastered` : st === `review` ? `is-review` : ``;
+        return `
+          <article class="grid-card ${statusCls}">
+            <div class="grid-card-body" onclick="toggleGridCard('${card.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleGridCard('${card.id}');}">
+              <div class="card-meta-row">
+                <div class="card-tags">
+                  <span class="index-num">${String(idx + 1).padStart(2, `0`)}</span>
+                  <span class="tag-chip">${escapeHtml(getCategoryLabel(card.category))}</span>
+                </div>
+                ${renderStatusPill(st)}
+              </div>
+
+              <div>
+                <h3 class="grid-phrase">${escapeHtml(card.phrase)}</h3>
+                <div class="dossier-meta" style="margin-top: 2px;">${escapeHtml(card.pos)} · ${escapeHtml(card.examTag)}</div>
+              </div>
+
+              ${isExpanded ? `
+                <div class="grid-back-detail">
+                  <div style="font-weight: 700; color: var(--on-surface); font-size: 1rem;">${escapeHtml(card.meaning)}</div>
+                  <p class="example-en" style="font-size: 0.875rem;">${highlightPhraseInSentence(card.exampleEn, card.phrase)}</p>
+                  <p class="example-zh" style="font-size: 0.8125rem;">${escapeHtml(card.exampleZh)}</p>
+                  <div style="font-size: 0.8125rem; color: var(--secondary);">${escapeHtml(card.note)}</div>
+                </div>
+              ` : `
+                <div class="dossier-meta" style="color: var(--secondary);">點擊卡片展開中文釋義與大考例句 ▾</div>
+              `}
+            </div>
+
+            <div class="grid-card-footer">
+              <button type="button" class="btn btn-compact" onclick="openInDeck('${card.id}')">在單卡模式練習</button>
+              <div style="display: flex; gap: var(--space-xs);">
+                <button type="button" class="btn btn-compact btn-warning ${st === `review` ? `is-active` : ``}" onclick="markCard('${card.id}', 'review')">需複習</button>
+                <button type="button" class="btn btn-compact btn-positive ${st === `mastered` ? `is-active` : ``}" onclick="markCard('${card.id}', 'mastered')">已精熟</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      return `<div class="card-grid">${cardsHtml}</div>`;
+    }
+
+    function getScopedQuizQuestions() {
+      if (appState.quizScope === `115`) {
+        return QUIZ_BANK.filter((q) => q.sourceGroup === `115`);
+      }
+      if (appState.quizScope === `wrong`) {
+        const wrongSet = new Set(appState.quizWrongIds || []);
+        return QUIZ_BANK.filter((q) => wrongSet.has(q.id));
+      }
+      return QUIZ_BANK;
+    }
+
+    function renderQuizMode() {
+      const questions = getScopedQuizQuestions();
+      const letters = [`A`, `B`, `C`, `D`];
+
+      const scopeControlsHtml = `
+        <aside class="aside-box" aria-label="測驗設定與成績">
+          <h3 class="aside-title">測驗範圍與記錄</h3>
+          <div class="field-group">
+            <label class="field-label" for="quiz-scope-select">選擇題庫範圍</label>
+            <select id="quiz-scope-select" class="select-input" onchange="changeQuizScope(this.value)">
+              <option value="all" ${appState.quizScope === `all` ? `selected` : ``}>全部大考實戰題 (${QUIZ_BANK.length} 題)</option>
+              <option value="115" ${appState.quizScope === `115` ? `selected` : ``}>115 學測最新試題精選 (${QUIZ_BANK.filter((q) => q.sourceGroup === `115`).length} 題)</option>
+              <option value="wrong" ${appState.quizScope === `wrong` ? `selected` : ``}>曾答錯題重練 (${(appState.quizWrongIds || []).length} 題)</option>
+            </select>
+          </div>
+          <div class="note-box">
+            <strong>累計戰績：</strong><br>
+            已作答 ${appState.quizTotalAnswered} 題，答對 ${appState.quizCorrectCount} 題。答錯的題目會自動記錄至錯題本，方便考前重練。
+          </div>
+          <button type="button" class="btn" onclick="resetQuizSession()">重新開始本輪測驗</button>
+        </aside>
+      `;
+
+      if (questions.length === 0) {
+        return `
+          <div class="quiz-container">
+            <div class="empty-state">
+              <span class="dossier-pill">錯題本為空</span>
+              <h2 class="title" style="font-size: var(--headline-size); margin: 0;">目前沒有答錯的測驗題目</h2>
+              <p style="margin: 0; color: var(--on-surface-variant);">太棒了！你可以切換回「全部大考實戰題」或「115 學測最新試題精選」繼續挑戰。</p>
+              <button type="button" class="btn btn-primary" onclick="changeQuizScope('all')">練習全部實戰題</button>
+            </div>
+            ${scopeControlsHtml}
+          </div>
+        `;
+      }
+
+      if (appState.quizIndex >= questions.length) appState.quizIndex = 0;
+      const q = questions[appState.quizIndex];
+      const answered = appState.quizAnswered !== null;
+      const isCorrect = answered && appState.quizAnswered === q.answerIndex;
+
+      const stemDisplay = answered
+        ? escapeHtml(q.stem).replace(`______`, `<span class="quiz-blank">${escapeHtml(q.options[q.answerIndex])}</span>`)
+        : escapeHtml(q.stem).replace(`______`, `<span class="quiz-blank">______</span>`);
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        let cls = ``;
+        if (answered) {
+          if (idx === q.answerIndex) cls = `is-correct`;
+          else if (idx === appState.quizAnswered) cls = `is-wrong`;
+        }
+        return `
+          <button type="button" class="quiz-option-btn ${cls}" onclick="submitQuizAnswer(${idx})" ${answered ? `disabled` : ``}>
+            <span class="quiz-option-letter">${letters[idx]}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const feedbackHtml = answered ? `
+        <div class="quiz-feedback ${isCorrect ? `is-correct` : `is-wrong`}">
+          <div style="font-weight: 700;">
+            ${isCorrect ? `✓ 答對了！正確選項為 (${letters[q.answerIndex]}) ${escapeHtml(q.options[q.answerIndex])}` : `✗ 答錯了，正解為 (${letters[q.answerIndex]}) ${escapeHtml(q.options[q.answerIndex])}`}
+          </div>
+          <p style="margin: 0; font-size: 0.9rem;">${escapeHtml(q.explanation)}</p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs);">
+            <button type="button" class="btn btn-compact btn-warning" onclick="markCard('${q.cardId}', 'review')">將此片語標記為「需複習」</button>
+            <button type="button" class="btn btn-compact" onclick="openInDeck('${q.cardId}')">前往對應字卡</button>
+          </div>
+        </div>
+      ` : ``;
+
+      return `
+        <div class="quiz-container">
+          <div class="quiz-card">
+            <div class="card-meta-row">
+              <div class="card-tags">
+                <span class="index-num">第 ${appState.quizIndex + 1} / ${questions.length} 題</span>
+                <span class="tag-chip tag-exam">${escapeHtml(q.exam)}</span>
+              </div>
+              <span class="dossier-meta">克漏字與搭配詞實戰</span>
+            </div>
+
+            <div>
+              <p class="quiz-stem">${stemDisplay}</p>
+              <p class="example-zh" style="margin-top: var(--space-xs);">${escapeHtml(q.zhPrompt)}</p>
+            </div>
+
+            <div class="quiz-options">
+              ${optionsHtml}
+            </div>
+
+            ${feedbackHtml}
+
+            <div class="deck-controls">
+              <button type="button" class="btn" onclick="prevQuizQuestion()" ${appState.quizIndex === 0 ? `disabled` : ``}>← 上一題</button>
+              <button type="button" class="btn btn-primary" onclick="nextQuizQuestion()">
+                ${appState.quizIndex >= questions.length - 1 ? `回到第 1 題` : `下一題 →`}
+              </button>
+            </div>
+          </div>
+
+          ${scopeControlsHtml}
+        </div>
+      `;
+    }
+
+    function renderWorkspace() {
+      syncFilterInputs();
+      renderCategoryChips();
+      renderStats();
+
+      const main = document.getElementById(`workspace-main`);
+      if (!main) return;
+
+      if (appState.mode === `quiz`) {
+        main.innerHTML = renderQuizMode();
+        return;
+      }
+
+      const cards = getFilteredCards();
+      if (appState.mode === `grid`) {
+        main.innerHTML = renderGridMode(cards);
+      } else {
+        main.innerHTML = renderDeckMode(cards);
+      }
+    }
+
+    /* Interactive Handlers (all hoisted function declarations) */
+    function switchMode(mode) {
+      appState.mode = mode;
+      renderWorkspace();
+      persistState();
+    }
+
+    function onCategorySelect(catId) {
+      appState.category = catId;
+      appState.deckIndex = 0;
+      appState.isFlipped = false;
+      renderWorkspace();
+      persistState();
+    }
+
+    function onStatusFilterChange(val) {
+      appState.statusFilter = val;
+      appState.deckIndex = 0;
+      appState.isFlipped = false;
+      renderWorkspace();
+      persistState();
+    }
+
+    function onSourceFilterChange(val) {
+      appState.sourceFilter = val;
+      appState.deckIndex = 0;
+      appState.isFlipped = false;
+      renderWorkspace();
+      persistState();
+    }
+
+    function onSearchInput(val) {
+      appState.search = val;
+      appState.deckIndex = 0;
+      appState.isFlipped = false;
+      renderWorkspace();
+      persistState();
+    }
+
+    function clearAllFilters() {
+      appState.category = `all`;
+      appState.statusFilter = `all`;
+      appState.sourceFilter = `all`;
+      appState.search = ``;
+      appState.deckIndex = 0;
+      appState.isFlipped = false;
+      renderWorkspace();
+      persistState();
+    }
+
+    function handleCardClick(ev) {
+      if (ev.target && ev.target.closest(`button`)) return;
+      toggleFlip(ev);
+    }
+
+    function handleCardKeydown(ev) {
+      if (ev.key === `Enter` || ev.key === ` `) {
+        ev.preventDefault();
+        toggleFlip(ev);
+      }
+    }
+
+    function toggleFlip(ev) {
+      if (ev) ev.stopPropagation();
+      appState.isFlipped = !appState.isFlipped;
+      const cardEl = document.getElementById(`active-flashcard`);
+      const flipBtn = document.getElementById(`deck-flip-btn`);
+      if (cardEl) {
+        cardEl.classList.toggle(`is-flipped`, appState.isFlipped);
+        if (flipBtn) {
+          flipBtn.textContent = appState.isFlipped ? `翻回英文正面` : `翻看中文與原句`;
+        }
+      } else {
+        renderWorkspace();
+      }
+      persistState();
+    }
+
+    function prevCard() {
+      if (appState.deckIndex > 0) {
+        appState.deckIndex--;
+        appState.isFlipped = false;
+        renderWorkspace();
+        persistState();
+      }
+    }
+
+    function nextCard() {
+      const cards = getFilteredCards();
+      if (appState.deckIndex < cards.length - 1) {
+        appState.deckIndex++;
+        appState.isFlipped = false;
+        renderWorkspace();
+        persistState();
+      }
+    }
+
+    function randomCard() {
+      const cards = getFilteredCards();
+      if (cards.length <= 1) return;
+      let next = appState.deckIndex;
+      while (next === appState.deckIndex) {
+        next = Math.floor(Math.random() * cards.length);
+      }
+      appState.deckIndex = next;
+      appState.isFlipped = false;
+      renderWorkspace();
+      persistState();
+    }
+
+    function jumpToDeckIndex(idx) {
+      appState.deckIndex = idx;
+      appState.isFlipped = false;
+      renderWorkspace();
+      persistState();
+    }
+
+    function jumpToNextReview() {
+      const cards = getFilteredCards();
+      if (cards.length === 0) return;
+      for (let offset = 1; offset <= cards.length; offset++) {
+        const idx = (appState.deckIndex + offset) % cards.length;
+        if (appState.mastery[cards[idx].id] === `review`) {
+          appState.deckIndex = idx;
+          appState.isFlipped = false;
+          renderWorkspace();
+          persistState();
+          return;
+        }
+      }
+      showBanner(`目前篩選範圍內沒有標記為「需複習」的字卡。`);
+    }
+
+    function markCard(cardId, targetStatus) {
+      const current = appState.mastery[cardId] || `unmarked`;
+      if (current === targetStatus) {
+        delete appState.mastery[cardId];
+      } else {
+        appState.mastery[cardId] = targetStatus;
+      }
+      renderWorkspace();
+      persistState();
+    }
+
+    function toggleGridCard(cardId) {
+      appState.gridFlipped[cardId] = !appState.gridFlipped[cardId];
+      renderWorkspace();
+      persistState();
+    }
+
+    function openInDeck(cardId) {
+      appState.mode = `deck`;
+      appState.category = `all`;
+      appState.statusFilter = `all`;
+      appState.sourceFilter = `all`;
+      appState.search = ``;
+      const idx = CARDS.findIndex((c) => c.id === cardId);
+      appState.deckIndex = idx >= 0 ? idx : 0;
+      appState.isFlipped = false;
+      renderWorkspace();
+      persistState();
+    }
+
+    function speakPhrase(ev, cardId) {
+      if (ev) ev.stopPropagation();
+      const card = CARDS.find((c) => c.id === cardId);
+      if (!card) return;
+      const cleanText = card.phrase
+        .replace(/sth\./g, `something`)
+        .replace(/sb\./g, `somebody`)
+        .replace(/one's/g, `one's`)
+        .replace(/V-ing/g, `doing`)
+        .replace(/\//g, ` or `);
+      try {
+        if (`speechSynthesis` in window && typeof SpeechSynthesisUtterance !== `undefined`) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          utter.lang = `en-US`;
+          utter.rate = 0.92;
+          window.speechSynthesis.speak(utter);
+        } else {
+          showBanner(`目前瀏覽環境未支援語音合成朗讀，請參考字卡英文與例句自學。`);
+        }
+      } catch (e) {
+        showBanner(`目前瀏覽環境無法播放語音朗讀。`);
+      }
+    }
+
+    /* Quiz Handlers */
+    function changeQuizScope(scope) {
+      appState.quizScope = scope;
+      appState.quizIndex = 0;
+      appState.quizAnswered = null;
+      renderWorkspace();
+      persistState();
+    }
+
+    function submitQuizAnswer(optionIdx) {
+      const questions = getScopedQuizQuestions();
+      const q = questions[appState.quizIndex];
+      if (!q || appState.quizAnswered !== null) return;
+      appState.quizAnswered = optionIdx;
+      appState.quizTotalAnswered++;
+      if (optionIdx === q.answerIndex) {
+        appState.quizCorrectCount++;
+      } else {
+        if (!Array.isArray(appState.quizWrongIds)) appState.quizWrongIds = [];
+        if (!appState.quizWrongIds.includes(q.id)) {
+          appState.quizWrongIds.push(q.id);
+        }
+      }
+      renderWorkspace();
+      persistState();
+    }
+
+    function prevQuizQuestion() {
+      if (appState.quizIndex > 0) {
+        appState.quizIndex--;
+        appState.quizAnswered = null;
+        renderWorkspace();
+        persistState();
+      }
+    }
+
+    function nextQuizQuestion() {
+      const questions = getScopedQuizQuestions();
+      if (questions.length === 0) return;
+      appState.quizIndex = (appState.quizIndex + 1) % questions.length;
+      appState.quizAnswered = null;
+      renderWorkspace();
+      persistState();
+    }
+
+    function resetQuizSession() {
+      appState.quizIndex = 0;
+      appState.quizAnswered = null;
+      appState.quizCorrectCount = 0;
+      appState.quizTotalAnswered = 0;
+      appState.quizWrongIds = [];
+      renderWorkspace();
+      persistState();
+      showBanner(`已重設測驗紀錄，可重新開始作答。`);
+    }
+
+    /* Export & Reset */
+    function downloadWithFallback(content, contentType, filename, successMsg) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: contentType,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        showBanner(successMsg);
+        return;
+      }
+      try {
+        const blob = new Blob([content], { type: `${contentType};charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showBanner(successMsg);
+      } catch (e) {
+        showBanner(`目前環境無法自動下載檔案。`);
+      }
+    }
+
+    function exportReviewTxt() {
+      const reviewCards = CARDS.filter((c) => appState.mastery[c.id] === `review`);
+      const targetCards = reviewCards.length > 0 ? reviewCards : getFilteredCards();
+      const headerTitle = reviewCards.length > 0
+        ? `106-115 學測英文「需複習」高頻片語衝刺清單（共 ${targetCards.length} 條）`
+        : `106-115 學測英文篩選片語複習清單（共 ${targetCards.length} 條）`;
+
+      const lines = [
+        headerTitle,
+        `============================================================`,
+        ``
+      ];
+      targetCards.forEach((c, idx) => {
+        lines.push(`${idx + 1}. ${c.phrase} (${c.pos}) — ${c.meaning}`);
+        lines.push(`   【出處】${c.examTag}`);
+        lines.push(`   【例句】${c.exampleEn}`);
+        lines.push(`   【中譯】${c.exampleZh}`);
+        lines.push(`   【考點】${c.note}`);
+        lines.push(``);
+      });
+
+      const content = lines.join(`\n`);
+      downloadWithFallback(
+        content,
+        `text/plain`,
+        `gsat-english-phrases-review.txt`,
+        `已匯出「${reviewCards.length > 0 ? `需複習` : `目前篩選`}」文字講義（共 ${targetCards.length} 條）。`
+      );
+    }
+
+    function exportFilteredCsv() {
+      const cards = getFilteredCards();
+      if (cards.length === 0) {
+        showBanner(`目前篩選範圍沒有字卡可匯出，請先調整篩選條件。`);
+        return;
+      }
+      const csvCell = (val) => `"${String(val).replace(/"/g, `""`)}"`;
+      const rows = [
+        [`編號`, `分類`, `英文片語`, `詞性`, `繁體中文釋義`, `考題出處`, `學習狀態`, `大考實戰例句`, `中譯`, `考點與辨析`].map(csvCell).join(`,`)
+      ];
+      cards.forEach((c, idx) => {
+        const st = appState.mastery[c.id] === `mastered` ? `已精熟` : appState.mastery[c.id] === `review` ? `需複習` : `未標記`;
+        rows.push([
+          idx + 1,
+          getCategoryLabel(c.category),
+          c.phrase,
+          c.pos,
+          c.meaning,
+          c.examTag,
+          st,
+          c.exampleEn,
+          c.exampleZh,
+          c.note
+        ].map(csvCell).join(`,`));
+      });
+
+      const bom = `\uFEFF`;
+      const content = bom + rows.join(`\n`);
+      downloadWithFallback(
+        content,
+        `text/csv`,
+        `gsat-106-115-phrases.csv`,
+        `已匯出目前篩選的 ${cards.length} 筆字卡為 CSV 檔案。`
+      );
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        btn.textContent = `確定重設？再按一次`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`is-armed`);
+            btn.textContent = `重設學習進度`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`is-armed`);
+      btn.textContent = `重設學習進度`;
+
+      appState.mastery = {};
+      appState.gridFlipped = {};
+      appState.quizCorrectCount = 0;
+      appState.quizTotalAnswered = 0;
+      appState.quizWrongIds = [];
+      appState.quizAnswered = null;
+      appState.quizIndex = 0;
+      renderWorkspace();
+      persistState();
+      showBanner(`已清除所有字卡標記與測驗進度。`);
+    }
+
+    /* Global Keyboard Shortcuts for Deck Mode */
+    document.addEventListener(`keydown`, function (ev) {
+      if (appState.mode !== `deck`) return;
+      const tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : ``;
+      if (tag === `input` || tag === `select` || tag === `textarea`) return;
+
+      const cards = getFilteredCards();
+      if (cards.length === 0) return;
+      const currentCard = cards[appState.deckIndex];
+
+      if (ev.key === ` `) {
+        if (ev.target && ev.target.id === `active-flashcard`) return;
+        ev.preventDefault();
+        toggleFlip();
+      } else if (ev.key === `ArrowLeft`) {
+        ev.preventDefault();
+        prevCard();
+      } else if (ev.key === `ArrowRight`) {
+        ev.preventDefault();
+        nextCard();
+      } else if (ev.key === `1` && currentCard) {
+        markCard(currentCard.id, `review`);
+      } else if (ev.key === `2` && currentCard) {
+        markCard(currentCard.id, `mastered`);
+      }
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (e) {
+          /* fallback to default state */
+        }
+      }
+
+      renderWorkspace();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
