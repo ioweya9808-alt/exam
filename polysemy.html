@@ -1,0 +1,3111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>學測英文一字多義｜通勤背誦字卡與實戰測驗（50字）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Haven: Page and surfaces */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      /* Haven: Ink */
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      /* Haven: Rules */
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      /* Haven: Accents */
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+
+      /* Haven: Data series */
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      /* Shared Semantic Tokens */
+      --positive: #3b6946;
+      --positive-container: #e3ebe2;
+      --warning: #8f5624;
+      --warning-container: #f5ebe1;
+      --error-container: #f7e6e4;
+      --focus: #3c5a6e;
+
+      /* Typography (Non-Latin primary + Haven display/body) */
+      --font-headline: 'Noto Sans TC', 'Outfit', sans-serif;
+      --font-body: 'Noto Sans TC', 'Hanken Grotesk', sans-serif;
+      --font-label: 'Noto Sans TC', 'Outfit', sans-serif;
+      --font-latin: 'Outfit', 'Hanken Grotesk', 'Noto Sans TC', sans-serif;
+
+      /* Tool Type Scale */
+      --display-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --word-size: clamp(1.875rem, 1.5rem + 1.5vw, 2.5rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --hairline-accent: 3px solid var(--primary);
+      --hairline-sage: 3px solid var(--secondary);
+      --hairline-clay: 3px solid var(--data-3);
+      --elevation: none;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus Accessibility */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Haven Treatment 1: Light Headline, One Weighted Phrase */
+    .app-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .headline {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .headline strong {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .caption-sage {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 500;
+      color: var(--secondary);
+      max-width: 65ch;
+    }
+
+    /* Haven Treatment 2: Hairline Panel */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Haven Treatment 3: Quiet Label */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+
+    /* Progress Summary Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .stat-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .stat-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+    .stat-value {
+      font-family: var(--font-latin);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .stat-unit {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Navigation & Filter Controls */
+    .control-bar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .mode-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .mode-btn {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .mode-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 -2px 0 var(--primary);
+      font-weight: 700;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .chip-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .chip-count {
+      font-family: var(--font-latin);
+      font-variant-numeric: tabular-nums;
+      font-size: var(--label-size);
+      opacity: 0.85;
+    }
+
+    /* Tags & Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .tag-part1 {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .tag-part2 {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .tag-source {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-mastered {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Workspace Container */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Card Top Meta & Quick Selector */
+    .card-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .select-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 180px;
+    }
+    .select-control {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 240px;
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      width: 100%;
+    }
+
+    /* Flashcard Surface */
+    .flashcard-stage {
+      container-type: inline-size;
+    }
+    .flashcard {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      cursor: pointer;
+      user-select: text;
+      transition: background-color var(--dur-micro) var(--ease-out);
+      min-height: 340px;
+      justify-content: space-between;
+    }
+    .flashcard-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .flashcard-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .word-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+    }
+    .word-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .vocab-word {
+      font-family: var(--font-latin);
+      font-size: var(--word-size);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .pos-shift {
+      font-family: var(--font-latin);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+    .audio-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .audio-btn:hover {
+      background: var(--primary-container);
+    }
+
+    /* Comparison Boxes inside Flashcard & Browser */
+    .meaning-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+    @container (max-width: 520px) {
+      .meaning-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .meaning-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .meaning-box.is-extended {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .meaning-text {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .meaning-box.is-extended .meaning-text {
+      color: var(--on-primary-container);
+    }
+
+    .trap-alert {
+      border-left: var(--hairline-clay);
+      background: var(--warning-container);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      color: var(--on-surface);
+    }
+    .trap-alert strong {
+      color: var(--warning);
+    }
+
+    .example-callout {
+      border-left: var(--hairline-accent);
+      background: var(--background);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .example-en {
+      font-family: var(--font-latin);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .example-en mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 0.25rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+    .example-zh {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .clue-note {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .collocation-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .colloc-pill {
+      font-family: var(--font-latin);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .flip-hint-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Thumb-Zone Action Dock (One-Handed Commuting) */
+    .thumb-dock {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+    .thumb-row-main {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1fr;
+      gap: var(--space-sm);
+    }
+    .thumb-row-sub {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+    .btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-sage-active {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--secondary);
+      font-weight: 700;
+    }
+    .btn-warn-active {
+      background: var(--warning-container);
+      color: var(--warning);
+      border-color: var(--data-3);
+      font-weight: 700;
+    }
+    .btn-danger-outline {
+      color: var(--error);
+      border-color: var(--outline);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-container);
+    }
+
+    /* Quiz Mode */
+    .quiz-stem {
+      font-family: var(--font-latin);
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-latin);
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline-control);
+      font-size: 0.875rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-correct .quiz-opt-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-opt-btn.is-wrong .quiz-opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .feedback-panel {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .feedback-panel.is-right {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .feedback-panel.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .feedback-title {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .feedback-panel.is-right .feedback-title { color: var(--positive); }
+    .feedback-panel.is-wrong .feedback-title { color: var(--error); }
+
+    /* Browser / List Mode */
+    .browser-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .section-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      color: var(--on-surface);
+    }
+    .section-heading strong {
+      font-weight: 700;
+    }
+    .browser-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    .entry-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      container-type: inline-size;
+    }
+    .entry-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .entry-word-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .entry-word {
+      font-family: var(--font-latin);
+      font-size: 1.375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .entry-actions {
+      display: flex;
+      gap: var(--space-xs);
+    }
+    .icon-action-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .icon-action-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .icon-action-btn.is-saved {
+      background: var(--warning-container);
+      color: var(--warning);
+      border-color: var(--data-3);
+    }
+    .icon-action-btn.is-done {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--secondary);
+    }
+
+    /* Empty State & Inline Status */
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .inline-toast {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+      min-height: 1.4em;
+    }
+
+    /* Footer */
+    .app-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .source-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .is-hidden { display: none !important; }
+
+    /* Responsive Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .stats-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+      .stats-strip .stat-tile:first-child {
+        grid-column: 1 / -1;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .flashcard {
+        padding: var(--space-md);
+        min-height: 300px;
+      }
+      .entry-card {
+        padding: var(--space-md);
+      }
+      .mode-btn {
+        font-size: 0.875rem;
+        padding: var(--space-xs) var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="app-header">
+      <div class="label">101–115 學年度大考中心試題與一字多義資料庫</div>
+      <h1 class="headline">學測英文 <strong>一字多義</strong> 通勤背誦與實戰測驗</h1>
+      <p class="caption-sage">精選 50 個不重複高頻與低答對率熟字新義｜單手點擊翻卡、滑動切換、即測即評</p>
+    </header>
+
+    <!-- Progress Dashboard Strip -->
+    <section class="stats-strip" aria-label="學習進度統計">
+      <div class="stat-tile">
+        <div class="label">熟記掌握進度（共 50 字）</div>
+        <div class="stat-value-row">
+          <span class="stat-value" id="stat-mastered">0</span>
+          <span class="stat-unit">/ 50 字已熟記</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+      <div class="stat-tile">
+        <div class="label">實戰測驗正確率</div>
+        <div class="stat-value-row">
+          <span class="stat-value" id="stat-accuracy">—</span>
+          <span class="stat-unit" id="stat-quiz-count">尚未作答</span>
+        </div>
+        <div class="label" id="stat-part-split">第一部分 0 / 25・魔王級 0 / 25</div>
+      </div>
+      <div class="stat-tile">
+        <div class="label">待複習收藏與錯題</div>
+        <div class="stat-value-row">
+          <span class="stat-value" id="stat-bookmarked">0</span>
+          <span class="stat-unit">字待加強</span>
+        </div>
+        <div class="label">答錯題目將自動標註提醒</div>
+      </div>
+    </section>
+
+    <!-- Primary Controls -->
+    <nav class="control-bar" aria-label="模式與範圍切換">
+      <div class="mode-nav" role="tablist" aria-label="學習模式">
+        <button type="button" role="tab" id="tab-flashcard" class="mode-btn is-active" aria-selected="true" onclick="setMode('flashcard')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>背誦字卡</span>
+        </button>
+        <button type="button" role="tab" id="tab-quiz" class="mode-btn" aria-selected="false" onclick="setMode('quiz')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>線上測驗</span>
+        </button>
+        <button type="button" role="tab" id="tab-browse" class="mode-btn" aria-selected="false" onclick="setMode('browse')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>例句總覽</span>
+        </button>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="單元篩選">
+        <button type="button" id="filter-all" class="chip-btn is-active" onclick="setPartFilter('all')">
+          <span>全部收錄</span><span class="chip-count">50</span>
+        </button>
+        <button type="button" id="filter-part1" class="chip-btn" onclick="setPartFilter('part1')">
+          <span>第一部分：高頻常考</span><span class="chip-count">25</span>
+        </button>
+        <button type="button" id="filter-part2" class="chip-btn" onclick="setPartFilter('part2')">
+          <span>第二部分：冷僻魔王級</span><span class="chip-count">25</span>
+        </button>
+        <button type="button" id="filter-review" class="chip-btn" onclick="setPartFilter('review')">
+          <span>收藏／錯題</span><span class="chip-count" id="chip-review-count">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="workspace" id="main-workspace">
+
+      <!-- MODE 1: FLASHCARD -->
+      <section id="view-flashcard" aria-label="通勤背誦字卡">
+        <div class="card-toolbar">
+          <div class="select-group">
+            <label for="flashcard-jump" class="label">快速跳至單字</label>
+            <select id="flashcard-jump" class="select-control" onchange="jumpToCard(this.value)"></select>
+          </div>
+          <div class="label" id="flashcard-swipe-hint">點擊卡片翻面｜左右滑動切換前後字</div>
+        </div>
+
+        <div id="flashcard-empty" class="empty-state is-hidden">
+          <div class="meaning-text">目前「收藏／錯題」清單是空的</div>
+          <p class="example-zh">在字卡中點擊「收藏待複習」，或在測驗中答錯題目後，該字就會自動收錄到這裡供通勤複習。</p>
+          <button type="button" class="btn btn-primary" onclick="setPartFilter('all')">切回全部 50 字</button>
+        </div>
+
+        <div id="flashcard-stage" class="flashcard-stage">
+          <article class="flashcard" id="flashcard-box" tabindex="0" onclick="handleCardTap(event)" onkeydown="handleCardKey(event)">
+            <div>
+              <div class="flashcard-head">
+                <div class="flashcard-badges" id="fc-badges"></div>
+                <div class="label" id="fc-counter">1 / 50</div>
+              </div>
+
+              <div class="word-hero">
+                <div class="word-title-wrap">
+                  <h2 class="vocab-word" id="fc-word">grave</h2>
+                  <div class="pos-shift" id="fc-pos">n. → adj.</div>
+                </div>
+                <button type="button" class="audio-btn" id="fc-audio-btn" onclick="speakCurrentWord(event)" aria-label="朗讀單字發音">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  <span>發音</span>
+                </button>
+              </div>
+
+              <!-- Front Face -->
+              <div id="fc-front">
+                <div class="meaning-box">
+                  <div class="label">一般直覺常見字義</div>
+                  <div class="meaning-text" id="fc-common-front"></div>
+                </div>
+                <div class="trap-alert" style="margin-top: var(--space-md);">
+                  <div class="label">大考考場警訊</div>
+                  <div id="fc-prompt-front"></div>
+                </div>
+              </div>
+
+              <!-- Back Face -->
+              <div id="fc-back" class="is-hidden">
+                <div class="meaning-grid">
+                  <div class="meaning-box">
+                    <div class="label">一般常見字義</div>
+                    <div class="meaning-text" id="fc-common-back"></div>
+                  </div>
+                  <div class="meaning-box is-extended">
+                    <div class="label">大考必背延伸字義</div>
+                    <div class="meaning-text" id="fc-ext-back"></div>
+                  </div>
+                </div>
+
+                <div style="margin-top: var(--space-md);">
+                  <div class="label" style="margin-bottom: var(--space-xs);">高頻片語與固定搭配</div>
+                  <div class="collocation-list" id="fc-collocations"></div>
+                </div>
+
+                <div class="example-callout" style="margin-top: var(--space-md);">
+                  <div class="label">實戰例句與語境判讀</div>
+                  <p class="example-en" id="fc-ex-en"></p>
+                  <p class="example-zh" id="fc-ex-zh"></p>
+                  <p class="clue-note" id="fc-clue"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-hint-bar">
+              <span id="fc-flip-status">目前：正面（先想一想延伸義）</span>
+              <span>點擊卡片任意處可翻面</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- One-Handed Thumb Dock -->
+        <div class="thumb-dock" id="flashcard-dock" aria-label="字卡單手操作列">
+          <div class="thumb-row-main">
+            <button type="button" class="btn" id="btn-fc-prev" onclick="prevCard()">← 上一字</button>
+            <button type="button" class="btn btn-primary" id="btn-fc-flip" onclick="flipCard()">翻面看延伸義</button>
+            <button type="button" class="btn" id="btn-fc-next" onclick="nextCard()">下一字 →</button>
+          </div>
+          <div class="thumb-row-sub">
+            <button type="button" class="btn" id="btn-fc-bookmark" onclick="toggleCurrentBookmark()">☆ 收藏待複習</button>
+            <button type="button" class="btn" id="btn-fc-master" onclick="toggleCurrentMastered()">✓ 標記已熟記</button>
+          </div>
+          <button type="button" class="btn" id="btn-fc-to-quiz" onclick="jumpToCurrentWordQuiz()">立即做此字實戰測驗 →</button>
+        </div>
+      </section>
+
+      <!-- MODE 2: ONLINE QUIZ -->
+      <section id="view-quiz" class="is-hidden" aria-label="線上實戰測驗">
+        <div class="card-toolbar">
+          <div class="select-group">
+            <label for="quiz-jump" class="label">選擇題號</label>
+            <select id="quiz-jump" class="select-control" onchange="jumpToQuiz(this.value)"></select>
+          </div>
+          <button type="button" class="chip-btn" id="btn-quiz-shuffle" onclick="toggleQuizOrder()">依順序出題</button>
+        </div>
+
+        <div id="quiz-empty" class="empty-state is-hidden">
+          <div class="meaning-text">目前沒有可練習的收藏／錯題</div>
+          <p class="example-zh">您可以先在「全部收錄」或「冷僻魔王級」進行測驗，系統會即時回饋並記錄需要加強的字彙。</p>
+          <button type="button" class="btn btn-primary" onclick="setPartFilter('all')">開始 50 題全卷練習</button>
+        </div>
+
+        <article class="panel" id="quiz-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="flashcard-head">
+            <div class="flashcard-badges" id="qz-badges"></div>
+            <div class="label" id="qz-counter">第 1 / 50 題</div>
+          </div>
+
+          <div class="quiz-stem" id="qz-stem"></div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="chip-btn" id="btn-qz-hint" onclick="toggleQuizHint()">顯示詞性與搭配提示</button>
+            <span class="label" id="qz-hint-text"></span>
+          </div>
+
+          <div class="quiz-options" id="qz-options" role="group" aria-label="測驗選項"></div>
+
+          <div class="feedback-panel is-hidden" id="qz-feedback" aria-live="polite">
+            <h3 class="feedback-title" id="qz-fb-title"></h3>
+            <p class="example-zh" id="qz-fb-trans"></p>
+            <div class="example-callout" style="margin-top: var(--space-xs);">
+              <div class="label">誘答陷阱與選項解析</div>
+              <p class="example-zh" id="qz-fb-explain" style="color: var(--on-surface);"></p>
+              <p class="clue-note" id="qz-fb-colloc"></p>
+            </div>
+          </div>
+        </article>
+
+        <div class="thumb-dock" id="quiz-dock" aria-label="測驗單手操作列">
+          <div class="thumb-row-main">
+            <button type="button" class="btn" id="btn-qz-prev" onclick="prevQuiz()">← 上一題</button>
+            <button type="button" class="btn" id="btn-qz-bookmark" onclick="toggleQuizBookmark()">☆ 收藏此題</button>
+            <button type="button" class="btn btn-primary" id="btn-qz-next" onclick="nextQuiz()">下一題 →</button>
+          </div>
+          <button type="button" class="btn" id="btn-qz-to-card" onclick="jumpToCurrentWordCard()">回此字背誦字卡 →</button>
+        </div>
+      </section>
+
+      <!-- MODE 3: SENTENCE & ANALYSIS BROWSER -->
+      <section id="view-browse" class="is-hidden" aria-label="例句解析總覽">
+        <div class="panel">
+          <div class="card-toolbar">
+            <div class="input-group">
+              <label for="browse-search" class="label">搜尋英文單字、中文義或搭配片語</label>
+              <input type="search" id="browse-search" class="text-input" oninput="handleSearchInput(this.value)" placeholder="輸入例如 grave、市占率、account for">
+            </div>
+            <div class="select-group">
+              <label for="browse-sort" class="label">顯示順序</label>
+              <select id="browse-sort" class="select-control" onchange="handleSortChange(this.value)">
+                <option value="default">依單元分類（高頻 → 魔王級）</option>
+                <option value="unmastered">未熟記單字優先</option>
+                <option value="alpha">依英文字母 A–Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="browse-empty" class="empty-state is-hidden">
+          <div class="meaning-text">找不到符合條件的單字</div>
+          <p class="example-zh">請嘗試清除搜尋關鍵字，或切換回「全部收錄」瀏覽所有 50 個一字多義單字。</p>
+          <button type="button" class="btn btn-primary" onclick="clearBrowseFilters()">重設篩選條件</button>
+        </div>
+
+        <div id="browse-container"></div>
+      </section>
+
+    </main>
+
+    <div class="inline-toast" id="status-toast" aria-live="polite"></div>
+
+    <footer class="app-footer">
+      <p class="source-note">
+        資料來源：彙整大學入學考試中心（CEEC）101–115 學年度學測英文歷屆試題與公布答對率，並參照明慧教育、菁英國際、翰林出版、龍騰文化、雪薇英文及高中英文題庫等一字多義考點整理。
+      </p>
+      <div class="footer-actions">
+        <button type="button" class="btn" onclick="exportReviewSheet()">匯出收藏與錯題筆記 (.txt)</button>
+        <button type="button" class="btn btn-danger-outline" id="btn-reset-all" onclick="resetAllProgress(this)">重置學習紀錄</button>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const VOCAB_DATA = [
+      // ==================== 第一部分：高頻常考一字多義 (25 字) ====================
+      {
+        id: 1,
+        part: 1,
+        word: `suggest`,
+        posShift: `v. → v.（語意轉移）`,
+        sourceTag: `111–115 學測出現 9 次`,
+        commonMeaning: `建議、提議（suggest + V-ing / that...）`,
+        extendedMeaning: `顯示、指出、暗示（主詞常為研究、數據）`,
+        trapPrompt: `當主詞是 studies、data 或 evidence 時，絕對不會「建議」人做事，這時考的是哪個意思？`,
+        collocations: [`research suggests that...`, `evidence suggests`, `suggest a link between`],
+        exampleEn: `Recent neurological studies <mark>suggest</mark> that a 20-minute afternoon nap can boost memory retention.`,
+        exampleZh: `近期的神經學研究「顯示」，二十分鐘的午睡能提升記憶保存力。`,
+        clueNote: `判讀線索：看到主詞為無生命的研究或證據（studies / data），且後面沒有「should 原形動詞」的假設語氣，即譯為「顯示、指出」。`,
+        quiz: {
+          stem: `Recent medical studies ______ that regular afternoon naps may slow down age-related brain shrinkage.`,
+          hint: `動詞，主詞為 studies（研究），後接陳述事實的 that 子句。`,
+          options: [`command`, `suggest`, `persuade`, `complain`],
+          answer: 1,
+          explain: `正解為 (B) suggest「顯示、指出」。許多考生只背「建議」，看到研究當主詞就猶豫；(A) 命令、(C) 說服、(D) 抱怨皆不符合研究報告的客觀語氣。`
+        }
+      },
+      {
+        id: 2,
+        part: 1,
+        word: `feature`,
+        posShift: `n. → v.`,
+        sourceTag: `111–115 學測出現 10 次`,
+        commonMeaning: `n. 特色、特徵、五官`,
+        extendedMeaning: `v. 以…為特色、由…主演；n. 專題報導`,
+        trapPrompt: `當 feature 後面直接接名詞受詞時，它變成了什麼詞性與意思？`,
+        collocations: [`feature A in B`, `a key feature of`, `feature-length film`],
+        exampleEn: `The newly renovated museum <mark>features</mark> an interactive gallery dedicated to Taiwan's railway history.`,
+        exampleZh: `這座剛整修完畢的博物館「以」專門介紹台灣鐵道史的互動展區「為特色」。`,
+        clueNote: `判讀線索：主詞（博物館／手機／雜誌）＋ features ＋ 名詞受詞，必為及物動詞「以…為特色」或「收錄／刊登」。`,
+        quiz: {
+          stem: `The newly launched smartphone ______ a longer battery life and a water-resistant screen.`,
+          hint: `動詞，主詞為 smartphone，空格後直接接名詞片語作為特色賣點。`,
+          options: [`features`, `insists`, `behaves`, `consists`],
+          answer: 0,
+          explain: `正解為 (A) features「以…為特色」。(D) consists 必須搭配介系詞 of 才能接名詞（consist of），是常見文法誘答。`
+        }
+      },
+      {
+        id: 3,
+        part: 1,
+        word: `develop`,
+        posShift: `v. → v.（搭配受詞轉義）`,
+        sourceTag: `111–115 學測出現 11 次`,
+        commonMeaning: `發展、開發、進步`,
+        extendedMeaning: `罹患（疾病）、養成（習慣）、沖洗（照片）`,
+        trapPrompt: `115 學測出現率最高的核心動詞之一！在健康醫療文章裡 develop a disease 是什麼意思？`,
+        collocations: [`develop a disease / dementia`, `develop a habit`, `develop an interest in`],
+        exampleEn: `People who maintain a balanced diet are less likely to <mark>develop</mark> chronic heart diseases later in life.`,
+        exampleZh: `維持均衡飲食的人，晚年較不容易「罹患」慢性心臟病。`,
+        clueNote: `判讀線索：動詞的意義由後方的受詞決定——接國家／科技為「發展」，接病名（dementia / cancer）為「罹患」，接習慣為「養成」。`,
+        quiz: {
+          stem: `Lack of deep sleep over a long period can increase the risk of ______ serious health problems later in life.`,
+          hint: `動名詞，與後方的 serious health problems（健康問題）形成固定醫療搭配。`,
+          options: [`inventing`, `developing`, `repairing`, `graduating`],
+          answer: 1,
+          explain: `正解為 (B) developing「罹患、產生（疾病或問題）」。健康醫療類閱讀與克漏字極少用 invent 或 create 搭配疾病，固定用 develop。`
+        }
+      },
+      {
+        id: 4,
+        part: 1,
+        word: `share`,
+        posShift: `v. → n.`,
+        sourceTag: `111–115 學測出現 9 次`,
+        commonMeaning: `v. 分享、共同承擔`,
+        extendedMeaning: `n. 份額、市占率、股份`,
+        trapPrompt: `在商業經濟或統計圖表文章中，market share 絕對不是「市場分享」？`,
+        collocations: [`market share`, `the lion's share`, `a fair share of`],
+        exampleEn: `Through aggressive marketing, the local beverage brand captured a 30% <mark>share</mark> of the summer tea market.`,
+        exampleZh: `透過積極行銷，這家本土飲料品牌拿下了夏季茶飲市場百分之三十的「市占率（份額）」。`,
+        clueNote: `判讀線索：前面有冠詞 a、百分比或形容詞 market / lion's 時，share 為名詞「份額、比例」。`,
+        quiz: {
+          stem: `Thanks to its competitive pricing, the local electric scooter brand has gained a larger market ______ this year.`,
+          hint: `名詞，搭配 market 組成商業與經濟類閱讀高頻名詞組。`,
+          options: [`portion`, `share`, `division`, `slice`],
+          answer: 1,
+          explain: `正解為 (B) share，market share 為固定商業搭配詞「市占率」。雖然 portion 與 slice 也有「部分」之意，但不與 market 構成標準術語。`
+        }
+      },
+      {
+        id: 5,
+        part: 1,
+        word: `state`,
+        posShift: `n. → v. / n.`,
+        sourceTag: `111–115 學測出現 12 次`,
+        commonMeaning: `n. 州、國家、政府`,
+        extendedMeaning: `v. 陳述、明確說明；n. 狀態、情況`,
+        trapPrompt: `五年學測出現 12 次的冠軍字！除了「美國的州」，在實驗報告與心境描寫中還有哪兩種意思？`,
+        collocations: [`state of mind`, `clearly state that`, `in a critical state`],
+        exampleEn: `The official guidelines clearly <mark>state</mark> that all electronic devices must be turned off during the test.`,
+        exampleZh: `官方簡章明確「陳述／規定」，測驗期間所有電子裝置必須關機。`,
+        clueNote: `判讀線索：前面有副詞（clearly）或後接 that 子句時為動詞「陳述」；出現於 in a ... state 或 state of mind 時為名詞「狀態」。`,
+        quiz: {
+          stem: `The privacy policy clearly ______ that all personal data collected online will be kept strictly confidential.`,
+          hint: `動詞，位於副詞 clearly 之後，後接 that 引導的條文內容。`,
+          options: [`states`, `locates`, `travels`, `settles`],
+          answer: 0,
+          explain: `正解為 (A) states「陳述、載明」。法律文件、規章或研究報告常以 The report / policy states that... 開頭。`
+        }
+      },
+      {
+        id: 6,
+        part: 1,
+        word: `mean`,
+        posShift: `v. → n. / adj.`,
+        sourceTag: `115 學測第 21 題｜出現 12 次`,
+        commonMeaning: `v. 意思是、代表`,
+        extendedMeaning: `n. 方法（means）／平均數；v. 打算（mean to V）；adj. 刻薄的`,
+        trapPrompt: `115 學測文意選填出現 by no means！這裡的 means 跟「意思」毫無關係？`,
+        collocations: [`by no means`, `mean to V`, `a means of transport`],
+        exampleEn: `Taking a nap in the middle of the day is by no <mark>means</mark> a waste of time.`,
+        exampleZh: `在中午小睡片刻「絕非（絕不是）」浪費時間。`,
+        clueNote: `判讀線索：means 單複數同形，作名詞意為「方法、手段」，固定片語 by no means 等於 not at all（絕不）；形容人時作「刻薄的、吝嗇的」。`,
+        quiz: {
+          stem: `Taking a short nap at noon is by no ______ a sign of laziness; rather, it helps refresh the brain.`,
+          hint: `115 學測第 21 題原句語境！與 by no 組成固定否定片語「絕不」。`,
+          options: [`way`, `means`, `method`, `route`],
+          answer: 1,
+          explain: `正解為 (B) means。by no means（絕不）為學測歷屆出現頻率極高的固定片語；若要用 way，介系詞片語應為 in no way，不能用 by。`
+        }
+      },
+      {
+        id: 7,
+        part: 1,
+        word: `serve`,
+        posShift: `v. → v.`,
+        sourceTag: `111–115 學測出現 8 次`,
+        commonMeaning: `端上（餐點）、為顧客服務`,
+        extendedMeaning: `充當、作為（serve as）；服役；發球`,
+        trapPrompt: `當「建築物、故事或經驗」當主詞時，serve 後面接 as 是什麼意思？`,
+        collocations: [`serve as`, `serve a purpose`, `serve one's community`],
+        exampleEn: `In the Middle Ages, narrow spiral staircases <mark>served</mark> as a clever defense against castle invaders.`,
+        exampleZh: `在中世紀，狹窄的螺旋梯「充當」抵禦城堡入侵者的巧妙防線。`,
+        clueNote: `判讀線索：看到 serve as ＋ 名詞，或 serve a ... purpose（達到某目的），即可確定不是餐廳服務生用法。`,
+        quiz: {
+          stem: `In ancient times, tall stone towers along the coast ______ as warning stations to alert villagers of approaching ships.`,
+          hint: `動詞，與後方的介系詞 as 連用，表示「作為、充當」。`,
+          options: [`served`, `treated`, `applied`, `waited`],
+          answer: 0,
+          explain: `正解為 (A) served。serve as N 表示「充當、擔任…角色」，等於 act as；(B) treat 常搭配 as 表「把…視為」，為及物動詞需加受詞。`
+        }
+      },
+      {
+        id: 8,
+        part: 1,
+        word: `function`,
+        posShift: `n. → v.`,
+        sourceTag: `111–115 學測出現 4 次`,
+        commonMeaning: `n. 功能、作用`,
+        extendedMeaning: `v. 運作、發揮作用；n. 正式集會／典禮`,
+        trapPrompt: `放在助動詞 can / cannot 後面時，function 搖身一變成了哪種詞性？`,
+        collocations: [`function properly`, `function as`, `bodily functions`],
+        exampleEn: `Without regular maintenance, the old subway signaling system might fail to <mark>function</mark> smoothly.`,
+        exampleZh: `若沒有定期保養，老舊的地鐵號誌系統可能無法順暢「運作」。`,
+        clueNote: `判讀線索：在 can / may / to 後面出現且後接副詞（well / smoothly / properly）時，為不及物動詞「運作」。`,
+        quiz: {
+          stem: `Without enough sleep, the human immune system cannot ______ efficiently against seasonal viruses.`,
+          hint: `原形動詞，置於助動詞 cannot 之後，副詞 efficiently 之前。`,
+          options: [`design`, `function`, `invent`, `locate`],
+          answer: 1,
+          explain: `正解為 (B) function「運作、正常發揮功能」。只有 function 是自然描述系統或器官運作的不及物動詞。`
+        }
+      },
+      {
+        id: 9,
+        part: 1,
+        word: `issue`,
+        posShift: `n. → v. / n.`,
+        sourceTag: `111–115 學測出現 4 次`,
+        commonMeaning: `n. 議題、社會問題`,
+        extendedMeaning: `v. 發布、發行、核發；n. （報刊）期號`,
+        trapPrompt: `政府或銀行對民眾 issue 某樣東西時，不是「討論議題」而是什麼動作？`,
+        collocations: [`issue a warning`, `issue a passport`, `the latest issue`],
+        exampleEn: `The central bank decided to <mark>issue</mark> a commemorative coin to mark the city's centennial anniversary.`,
+        exampleZh: `中央銀行決定「發行」一枚紀念幣，以慶祝這座城市的百週年紀念。`,
+        clueNote: `判讀線索：issue ＋ 警告／護照／貨幣／聲明，作及物動詞「發布、發行」；搭配 magazine / latest 則指「期數、期號」。`,
+        quiz: {
+          stem: `Before the typhoon hits the east coast, the weather bureau will ______ a heavy rain warning for mountainous areas.`,
+          hint: `動詞，與後方 a heavy rain warning（豪雨特報）搭配。`,
+          options: [`issue`, `argue`, `debate`, `solve`],
+          answer: 0,
+          explain: `正解為 (A) issue「發布、發出（警報／命令）」。氣象局發布警報固定使用 issue a warning。`
+        }
+      },
+      {
+        id: 10,
+        part: 1,
+        word: `present`,
+        posShift: `n. → adj. / v.`,
+        sourceTag: `111–115 學測出現 6 次`,
+        commonMeaning: `n. 禮物`,
+        extendedMeaning: `adj. 出席的、在場的、現在的；v. 呈現、提出`,
+        trapPrompt: `be present at 絕對不是「在某處當禮物」！小心這三個最愛考的詞性轉換。`,
+        collocations: [`be present at`, `at present`, `present an argument`],
+        exampleEn: `Over two hundred students were <mark>present</mark> at the auditorium to listen to the novelist's talk.`,
+        exampleZh: `超過兩百名學生「出席」在禮堂聆聽那位小說家的演講。`,
+        clueNote: `判讀線索：be present at ＋ 地點／活動，作形容詞「出席的」；present ＋ 報告／證據／問題，作動詞「呈現、提出」。`,
+        quiz: {
+          stem: `All team members are required to be ______ at Friday's meeting to review the final budget.`,
+          hint: `形容詞，置於 be 動詞之後與介系詞 at 連用。`,
+          options: [`gifted`, `present`, `absently`, `wrapped`],
+          answer: 1,
+          explain: `正解為 (B) present「出席的、在場的」。(A) gifted 為「有天賦的」，是利用「禮物 gift」概念設計的誘答。`
+        }
+      },
+      {
+        id: 11,
+        part: 1,
+        word: `address`,
+        posShift: `n. → v.`,
+        sourceTag: `114 學測第 9 題誘答關鍵字`,
+        commonMeaning: `n. 地址、住址`,
+        extendedMeaning: `v. 處理、著手解決（問題）；v. 對（聽眾）發表演說`,
+        trapPrompt: `114 學測第 9 題陷阱！address 後面只能接「聽眾」或「問題」，不能接「場合」？`,
+        collocations: [`address an issue`, `address the audience`, `address one's concerns`],
+        exampleEn: `The city government launched a housing program to <mark>address</mark> the rising cost of living for young couples.`,
+        exampleZh: `市政府推出住宅方案，以「處理／解決」年輕夫妻面臨的高生活成本問題。`,
+        clueNote: `判讀線索：address ＋ 問題／危機 ＝「著手處理」；address ＋ 學生／聽眾 ＝「對…演講」。若受詞是「畢業典禮」這類場合，則不可選 address！`,
+        quiz: {
+          stem: `To reduce traffic accidents near school zones, the city council must ______ the lack of clear crosswalks immediately.`,
+          hint: `動詞，受詞為 the lack of clear crosswalks（缺乏明確斑馬線的問題）。`,
+          options: [`grace`, `address`, `greet`, `mail`],
+          answer: 1,
+          explain: `正解為 (B) address「處理、解決（問題或缺失）」。(D) mail（寄信）是故意誤導「地址」聯想的誘答選項。`
+        }
+      },
+      {
+        id: 12,
+        part: 1,
+        word: `account`,
+        posShift: `n. → v. / n.`,
+        sourceTag: `雪薇／歷屆閱讀高頻詞組`,
+        commonMeaning: `n. 銀行帳戶、社群帳號`,
+        extendedMeaning: `v. 占（比例）、解釋（原因）（account for）；n. 報導、敘述`,
+        trapPrompt: `在閱讀圖表或數據段落看到 account for 35% 時，代表什麼意思？`,
+        collocations: [`account for`, `take ... into account`, `on account of`],
+        exampleEn: `Renewable sources currently <mark>account</mark> for nearly one-fifth of the island's total electricity supply.`,
+        exampleZh: `再生能源目前「占」這座島嶼總電力供應將近五分之一。`,
+        clueNote: `判讀線索：account for ＋ 百分比／數字 ＝「占…比例」；account for ＋ 現象／原因 ＝「解釋…原因」；take A into account ＝「將 A 納入考量」。`,
+        quiz: {
+          stem: `Online purchases now ______ for nearly half of the bookstore's annual revenue.`,
+          hint: `動詞，與介系詞 for 連用，後方接比例數字 nearly half。`,
+          options: [`count`, `account`, `explain`, `deposit`],
+          answer: 1,
+          explain: `正解為 (B) account，account for 表「占（某比例）」。(A) count for 意為「有價值、重要」，不接比例數字；(C) explain 不接 for。`
+        }
+      },
+      {
+        id: 13,
+        part: 1,
+        word: `run`,
+        posShift: `v. → v.`,
+        sourceTag: `ELITE 十大多義整理`,
+        commonMeaning: `跑、奔跑`,
+        extendedMeaning: `經營、管理（公司／組織）；運轉；流逝；競選`,
+        trapPrompt: `當受詞是一間咖啡廳、非營利組織或專案計畫時，run 的意思是？`,
+        collocations: [`run a non-profit`, `in the long run`, `run out of`],
+        exampleEn: `She <mark>runs</mark> a non-profit organization that focuses on providing free tutoring for rural students.`,
+        exampleZh: `她「經營」一個專注於為偏鄉學生提供免費課輔的非營利組織。`,
+        clueNote: `判讀線索：run ＋ 組織／店面／機器 ＝「經營、管理／操作運轉」；常見片語 in the long run 為「從長遠來看」。`,
+        quiz: {
+          stem: `After retiring from teaching, Ms. Lin decided to ______ a small community library for neighborhood children.`,
+          hint: `動詞，受詞為 a small community library（一間小型社區圖書館）。`,
+          options: [`race`, `run`, `jog`, `rush`],
+          answer: 1,
+          explain: `正解為 (B) run「經營、管理」。其餘三個移動動詞 race / jog / rush 皆無法搭配機構或圖書館。`
+        }
+      },
+      {
+        id: 14,
+        part: 1,
+        word: `figure`,
+        posShift: `n. → v. / n.`,
+        sourceTag: `ELITE 十大多義整理`,
+        commonMeaning: `n. 數字、圖形`,
+        extendedMeaning: `v. 認為、推測；n. 人物、身材；片語 figure out（弄清楚）`,
+        trapPrompt: `當 figure 後面直接接 that 子句時，它的意思相當於 think 或 guess？`,
+        collocations: [`figure out`, `a historical figure`, `keep one's figure`],
+        exampleEn: `Looking at the dark clouds gathering overhead, Mia <mark>figured</mark> that the outdoor concert would be canceled.`,
+        exampleZh: `看著頭頂聚集的烏雲，米亞「推測／認為」這場戶外音樂會將會取消。`,
+        clueNote: `判讀線索：figure ＋ that 子句 ＝「認為、推想」；figure out ＝「想出、理解」；a public figure ＝「公眾人物」。`,
+        quiz: {
+          stem: `Since the train was delayed by heavy rain, Kevin ______ that he would miss the first ten minutes of the lecture.`,
+          hint: `動詞，後方接 that 子句表示心裡的推測與判斷。`,
+          options: [`counted`, `figured`, `drew`, `shaped`],
+          answer: 1,
+          explain: `正解為 (B) figured「認為、料想」。(A) count（數數）與 (C) draw（畫圖／拉）不接 that 子句表示推論。`
+        }
+      },
+      {
+        id: 15,
+        part: 1,
+        word: `conduct`,
+        posShift: `n. → v.`,
+        sourceTag: `107 學測第 14 題真題`,
+        commonMeaning: `n. 行為、品行（重音在前）`,
+        extendedMeaning: `v. 進行、執行（研究／調查）；指揮（樂團）；傳導（熱／電）`,
+        trapPrompt: `中文說「做研究」絕對不能用 make research！學測標準搭配動詞是？`,
+        collocations: [`conduct a study`, `conduct a survey`, `code of conduct`],
+        exampleEn: `Scientists at the marine institute <mark>conducted</mark> a three-year survey on coral bleaching.`,
+        exampleZh: `海洋研究所的科學家針對珊瑚白化「進行」了為期三年的調查。`,
+        clueNote: `判讀線索：在研究（study / research / survey / experiment）前出現被動或過去式，固定搭配 conduct「執行、進行」。`,
+        quiz: {
+          stem: `Various studies have been ______ in this hospital to explore the link between a high-fat diet and cancer.`,
+          hint: `107 學測詞彙第 14 題原題！與主詞 studies（研究）形成固定動賓搭配。`,
+          options: [`conducted`, `confirmed`, `implied`, `improved`],
+          answer: 0,
+          explain: `正解為 (A) conducted「進行、執行」。conduct studies / research 是學術英語與學測最高頻搭配之一。`
+        }
+      },
+      {
+        id: 16,
+        part: 1,
+        word: `adopt`,
+        posShift: `v. → v.`,
+        sourceTag: `114 學測第 43 題出現`,
+        commonMeaning: `領養、收養（小孩或寵物）`,
+        extendedMeaning: `採納、採用（制度、方法、宗教信仰、態度）`,
+        trapPrompt: `拼字只差一個母音！adopt（領養／採納）與 adapt（適應／改編）是學測萬年必考混淆組！`,
+        collocations: [`adopt a policy`, `adopt an approach`, `adopt a pet`],
+        exampleEn: `Several European countries have <mark>adopted</mark> stricter rules to cut down on single-use plastic packaging.`,
+        exampleZh: `數個歐洲國家已「採納」更嚴格的規定，以減少一次性塑膠包裝。`,
+        clueNote: `判讀線索：記憶口訣——adopt 有 o（option 選擇 → 採納／領養）；adapt 有 a（alter 改變 → 適應／改編）。`,
+        quiz: {
+          stem: `To cut down on plastic waste, many coffee shops have ______ a policy offering discounts to customers who bring reusable cups.`,
+          hint: `動詞，受詞為 a policy（一項政策），注意區分 adopt 與 adapt。`,
+          options: [`adapted`, `adopted`, `adjusted`, `adored`],
+          answer: 1,
+          explain: `正解為 (B) adopted「採納、實施（政策）」。(A) adapted 表「適應」時常作不及物動詞加 to（adapt to），或表「改編」，不搭配「採納政策」。`
+        }
+      },
+      {
+        id: 17,
+        part: 1,
+        word: `engage`,
+        posShift: `v. → v.`,
+        sourceTag: `Staresto 大考一字多義`,
+        commonMeaning: `訂婚（be engaged to）`,
+        extendedMeaning: `參與、從事（engage in）；吸引（注意力）；雇用`,
+        trapPrompt: `學校或老師希望學生 engage in 某活動，可不是要學生去訂婚？`,
+        collocations: [`engage in`, `engage the audience`, `be engaged in`],
+        exampleEn: `Interactive storytelling helps <mark>engage</mark> young readers and sparks their curiosity about science.`,
+        exampleZh: `互動式說故事能「吸引」年輕讀者的注意力，並激發他們對科學的好奇心。`,
+        clueNote: `判讀線索：engage in ＋ 活動 ＝「參與、從事」；engage ＋ 觀眾／讀者 ＝「吸引…投入」。`,
+        quiz: {
+          stem: `Students who actively ______ in class discussions tend to retain new concepts much better than passive listeners.`,
+          hint: `動詞，與後方介系詞 in 連用，表示「積極參與」。`,
+          options: [`marry`, `engage`, `promise`, `tie`],
+          answer: 1,
+          explain: `正解為 (B) engage，engage in 等於 participate in（參與）。(A) marry 為利用「訂婚」常見義設計的干擾選項。`
+        }
+      },
+      {
+        id: 18,
+        part: 1,
+        word: `credit`,
+        posShift: `n. → n. / v.`,
+        sourceTag: `113 學測詞彙真題`,
+        commonMeaning: `n. 信用、信用卡；學分`,
+        extendedMeaning: `n. 功勞、讚揚（take credit for）；v. 把…歸功於`,
+        trapPrompt: `團隊抱怨主管把大家的辛苦都據為己有，在學測要用 take the ______ for！`,
+        collocations: [`take the credit for`, `give credit to`, `credit A with B`],
+        exampleEn: `The researchers <mark>credited</mark> the breakthrough to years of international collaboration.`,
+        exampleZh: `研究人員將這項突破「歸功於」多年的國際合作。`,
+        clueNote: `判讀線索：take the credit for 表「攬功、把功勞歸給自己」；credit A with B 或 credit B to A 表「把 B 歸功於 A」。`,
+        quiz: {
+          stem: `The team complained that its leader always took the ______ for all the hard work done by the team members.`,
+          hint: `113 學測詞彙原題！搭配 took the ______ for，指「把功勞佔為己有」。`,
+          options: [`debt`, `credit`, `loan`, `grade`],
+          answer: 1,
+          explain: `正解為 (B) credit「功勞、榮譽」。take the credit for 為學測高頻固定搭配。`
+        }
+      },
+      {
+        id: 19,
+        part: 1,
+        word: `firm`,
+        posShift: `n. → adj. / adv.`,
+        sourceTag: `Staresto 大考一字多義`,
+        commonMeaning: `n. 公司、事務所（a law firm）`,
+        extendedMeaning: `adj. 堅定的、穩固的、結實的；adv. 堅定地`,
+        trapPrompt: `在 remain ______ 之後，它不是「公司」，而是形容一個人的立場或態度？`,
+        collocations: [`stand firm`, `a firm belief`, `firm control`],
+        exampleEn: `With a <mark>firm</mark> determination to master English, Leo practiced reading one news article every morning.`,
+        exampleZh: `懷著精進英文的「堅定」決心，里歐每天早上都練習閱讀一篇新聞。`,
+        clueNote: `判讀線索：出現在連綴動詞（remain / stand）後或名詞（belief / grip / ground）前，即為形容詞「堅定的、穩固的」。`,
+        quiz: {
+          stem: `Despite pressure from investors, the founder remained ______ in her decision to keep the company eco-friendly.`,
+          hint: `形容詞，置於連綴動詞 remained 之後，表示「堅定不動搖的」。`,
+          options: [`corporate`, `firm`, `wealthy`, `fragile`],
+          answer: 1,
+          explain: `正解為 (B) firm「堅定的、不屈的」。(A) corporate（企業的）是從名詞「公司」衍生出的誘答詞。`
+        }
+      },
+      {
+        id: 20,
+        part: 1,
+        word: `challenge`,
+        posShift: `n. → v.`,
+        sourceTag: `Staresto 大考一字多義`,
+        commonMeaning: `n. 挑戰、難題`,
+        extendedMeaning: `v. 質疑、反駁（理論／權威）；向…挑戰`,
+        trapPrompt: `科學研究或新證據 challenge 一個傳統觀念時，意思是「質疑並動搖」它！`,
+        collocations: [`challenge a belief`, `rise to the challenge`, `pose a challenge`],
+        exampleEn: `The discovery of ancient tools <mark>challenged</mark> earlier theories about when humans first settled on the island.`,
+        exampleZh: `古老工具的發現「質疑／動搖」了過去關於人類何時首次定居該島的理論。`,
+        clueNote: `判讀線索：當受詞是 belief / theory / authority / assumption 時，動詞 challenge 常譯為「質疑、提出異議」。`,
+        quiz: {
+          stem: `New archaeological evidence has ______ the long-held belief that early humans never crossed the ocean.`,
+          hint: `動詞，受詞為 the long-held belief（長期以來的觀念）。`,
+          options: [`challenged`, `obeyed`, `agreed`, `comforted`],
+          answer: 0,
+          explain: `正解為 (A) challenged「質疑、挑戰（既有論點）」。閱讀測驗常以此字作為科學典範轉移的關鍵轉折動詞。`
+        }
+      },
+      {
+        id: 21,
+        part: 1,
+        word: `attend`,
+        posShift: `v. → v.`,
+        sourceTag: `歷屆綜合測驗高頻字`,
+        commonMeaning: `出席、參加（會議／課程）`,
+        extendedMeaning: `照顧、處理、照料（attend to）；專心`,
+        trapPrompt: `attend 是及物動詞，出席會議直接寫 attend the meeting；那加上介系詞 to 變成 attend to 後是什麼意思？`,
+        collocations: [`attend to`, `attend a ceremony`, `pay close attention to`],
+        exampleEn: `The store clerk apologized for the wait and quickly came over to <mark>attend</mark> to the customer's request.`,
+        exampleZh: `店員為久候致歉，並迅速上前「處理／照料」顧客的需求。`,
+        clueNote: `判讀線索：attend ＋ 活動（及物）＝「出席」；attend to ＋ 人／事務（不及物）＝「照顧、處理」。`,
+        quiz: {
+          stem: `During peak hours, nurses in the emergency room have to ______ to dozens of patients with patience and precision.`,
+          hint: `動詞，搭配介系詞 to 與受詞 patients（病人）。`,
+          options: [`join`, `attend`, `visit`, `arrive`],
+          answer: 1,
+          explain: `正解為 (B) attend，attend to sb. 意為「照料、處理某人（的需求）」。join 與 visit 皆不接 to。`
+        }
+      },
+      {
+        id: 22,
+        part: 1,
+        word: `observe`,
+        posShift: `v. → v.`,
+        sourceTag: `歷屆文化／社會議題高頻`,
+        commonMeaning: `觀察、注意到`,
+        extendedMeaning: `遵守（法規／禮俗）；慶祝、紀念（節日）`,
+        trapPrompt: `除了「觀察實驗」，在法律或文化閱讀裡 observe the law / observe a festival 是什麼意思？`,
+        collocations: [`observe the law`, `observe a tradition`, `observe silence`],
+        exampleEn: `Many families across East Asia gather to <mark>observe</mark> the Mid-Autumn Festival with mooncakes and tea.`,
+        exampleZh: `東亞各地許多家庭聚在一起吃月餅喝茶，藉此「慶祝／過」中秋節。`,
+        clueNote: `判讀線索：observe ＋ 規則／交通號誌 ＝「遵守」；observe ＋ 節日／默哀 ＝「慶祝、遵循儀式」。`,
+        quiz: {
+          stem: `All drivers are required to ______ the speed limit strictly when passing through residential neighborhoods.`,
+          hint: `動詞，受詞為 the speed limit（速限）。`,
+          options: [`watch`, `observe`, `stare`, `celebrate`],
+          answer: 1,
+          explain: `正解為 (B) observe「遵守（法規、限速）」。(A) watch 與 (C) stare 僅表「觀看、盯著看」，不能搭配速限。`
+        }
+      },
+      {
+        id: 23,
+        part: 1,
+        word: `project`,
+        posShift: `n. → v.`,
+        sourceTag: `經濟／環境趨勢閱讀高頻`,
+        commonMeaning: `n. 專題計畫、工程（重音在前）`,
+        extendedMeaning: `v. 預測、推估（未來趨勢）；投射（光影）；規劃`,
+        trapPrompt: `當人口學家或經濟學家作主詞，後面出現 is projected to V 時，不要翻成「做專題」？`,
+        collocations: [`be projected to`, `project growth`, `project an image`],
+        exampleEn: `The aging population is <mark>projected</mark> to surpass 20% of the nation's total residents within a decade.`,
+        exampleZh: `高齡人口「預計／推估」將在十年內超過全國總人口的百分之二十。`,
+        clueNote: `判讀線索：be projected to V ＝「預計將…」（近義於 be expected / estimated to V），重音在第二音節 /prəˈdʒekt/。`,
+        quiz: {
+          stem: `Economists ______ that global demand for renewable energy will double over the next two decades.`,
+          hint: `動詞，主詞為經濟學家，後接關於未來二十年趨勢的 that 子句。`,
+          options: [`assign`, `project`, `memorize`, `construct`],
+          answer: 1,
+          explain: `正解為 (B) project「預測、推估」。(A) assign（指派）與 (D) construct（建造）皆不接未來預測子句。`
+        }
+      },
+      {
+        id: 24,
+        part: 1,
+        word: `accommodate`,
+        posShift: `v. → v.`,
+        sourceTag: `115 學測綜合測驗第 16 題`,
+        commonMeaning: `為…提供住宿、接待旅客`,
+        extendedMeaning: `容納（空間／人數）；配合、遷就（需求／改變）`,
+        trapPrompt: `115 學測港式點心題組出現！除了提供旅人歇腳住宿，它更常考「場地容納」與「配合需求」？`,
+        collocations: [`accommodate weary travelers`, `accommodate diverse needs`, `accommodate 300 guests`],
+        exampleEn: `The library extended its opening hours to <mark>accommodate</mark> students preparing for the national exams.`,
+        exampleZh: `圖書館延長開放時間，以「配合／滿足」準備全國大考的學生需求。`,
+        clueNote: `判讀線索：主詞為空間（hall / bus）時譯為「容納」；主詞為制度或人時譯為「配合、兼顧（需求）」。`,
+        quiz: {
+          stem: `The renovated conference hall is spacious enough to ______ more than five hundred participants comfortably.`,
+          hint: `115 學測第 16 題核心單字與同題選項群！搭配 spacious enough（夠寬敞）與人數。`,
+          options: [`accommodate`, `compensate`, `anticipate`, `reinforce`],
+          answer: 0,
+          explain: `正解為 (A) accommodate「容納」。另外三個為 115 學測第 16 題真實誘答選項：(B) compensate 補償、(C) anticipate 預期、(D) reinforce 加強。`
+        }
+      },
+      {
+        id: 25,
+        part: 1,
+        word: `treat`,
+        posShift: `v. → v. / n.`,
+        sourceTag: `106 學測第 44 題出現`,
+        commonMeaning: `v. 對待；治療`,
+        extendedMeaning: `v. 請客（treat A to B）；n. 款待、樂事、寵物獎勵零食`,
+        trapPrompt: `106 學測狗狗實驗閱讀出現 treat！給狗狗的 treat 可不是「治療」，而是？`,
+        collocations: [`treat sb. to dinner`, `a rare treat`, `dog treats`],
+        exampleEn: `As a weekend <mark>treat</mark>, the hikers bought fresh mango shaved ice at the base of the trail.`,
+        exampleZh: `作為週末的「小確幸／款待」，登山客在步道口買了新鮮芒果挫冰。`,
+        clueNote: `判讀線索：treat A to B ＝「請 A 吃 B」；作可數名詞 a treat 則指「美味食物、難得的樂事」或「給寵物的點心」。`,
+        quiz: {
+          stem: `To celebrate passing the entrance exam, Timmy's parents ______ him to a special dinner at his favorite restaurant.`,
+          hint: `動詞，搭配固定句型 ______ sb. to a special dinner（請某人吃大餐）。`,
+          options: [`cured`, `treated`, `healed`, `behaved`],
+          answer: 1,
+          explain: `正解為 (B) treated，treat sb. to sth. 意為「請客招待」。(A) cured 與 (C) healed 皆是利用「治療」常見義設計的陷阱。`
+        }
+      },
+
+      // ==================== 第二部分：冷僻／魔王級一字多義 (25 字) ====================
+      {
+        id: 26,
+        part: 2,
+        word: `grave`,
+        posShift: `n. → adj.`,
+        sourceTag: `115 學測第 10 題｜答對率僅 24%`,
+        commonMeaning: `n. 墳墓、墓穴`,
+        extendedMeaning: `adj. 嚴重的、重大的、嚴峻的`,
+        trapPrompt: `115 學測答對率僅 24% 的終極魔王題！看到 concerns 前面的空格，為什麼不能選 brutal 或 harsh？`,
+        collocations: [`raise grave concerns`, `a grave mistake`, `grave consequences`],
+        exampleEn: `Ignoring early warning signs of coastal erosion could lead to <mark>grave</mark> environmental consequences.`,
+        exampleZh: `忽視海岸侵蝕的早期警訊，可能會導致「嚴重的」環境後果。`,
+        clueNote: `判讀線索：名詞「墳墓」代表沉重肅穆，引申為形容詞「嚴重的、重大的」。新聞英文極愛用 grave concerns / grave danger / grave mistake。`,
+        quiz: {
+          stem: `Deadly shootings on US campuses have raised ______ concerns about how to prevent such tragic incidents from happening again.`,
+          hint: `115 學測詞彙第 10 題原題（答對率 24%）！修飾名詞 concerns（關切／擔憂）。`,
+          options: [`swift`, `brutal`, `harsh`, `grave`],
+          answer: 3,
+          explain: `正解為 (D) grave「嚴重的、重大的」。(B) brutal（殘酷的）與 (C) harsh（嚴苛的）雖然語氣負面，但極少用來修飾 concerns；grave concerns 為新聞英文黃金搭配。`
+        }
+      },
+      {
+        id: 27,
+        part: 2,
+        word: `elbow`,
+        posShift: `n. → v.`,
+        sourceTag: `115 學測第 9 題｜難度：難`,
+        commonMeaning: `n. 手肘`,
+        extendedMeaning: `v. 用手肘推開、擠進、排擠`,
+        trapPrompt: `115 學測最具代表性的詞性轉換陷阱題！為什麼不能選 struggle my way through？`,
+        collocations: [`elbow one's way through`, `rub elbows with`, `give someone elbow room`],
+        exampleEn: `Photographers tried to <mark>elbow</mark> their way to the front row as the award-winning director arrived.`,
+        exampleZh: `當獲獎導演抵達時，攝影師們試著「用手肘擠」到最前排。`,
+        clueNote: `判讀線索：身體部位名詞轉動詞（elbow / shoulder / head）是近年大考最愛！注意 struggle 是不及物動詞，直接寫 struggle through，不加 my way。`,
+        quiz: {
+          stem: `There were so many people at the bus station that I had to ______ my way through the crowd to board the bus in time.`,
+          hint: `115 學測詞彙第 9 題原題！注意空格後有受詞 my way through...`,
+          options: [`crash`, `tumble`, `elbow`, `struggle`],
+          answer: 2,
+          explain: `正解為 (C) elbow「用手肘擠開」，固定搭配 elbow one's way through the crowd。(D) struggle（掙扎）為最大誘答，但 struggle 後面不接 my way，應直接說 struggle through。`
+        }
+      },
+      {
+        id: 28,
+        part: 2,
+        word: `grace`,
+        posShift: `n. → v.`,
+        sourceTag: `114 學測第 9 題｜難度：難`,
+        commonMeaning: `n. 優雅、風度、恩典`,
+        extendedMeaning: `v. 為…增添光彩、使生輝`,
+        trapPrompt: `114 學測最難詞彙題！看到後方出現 speech，許多考生秒選 addressed 卻慘遭滑鐵盧？`,
+        collocations: [`grace ... with one's presence`, `saving grace`, `with good grace`],
+        exampleEn: `World-renowned musicians <mark>graced</mark> the charity concert with their unforgettable live performances.`,
+        exampleZh: `世界知名的音樂家以難忘的現場演出，為這場慈善音樂會「增添光彩」。`,
+        clueNote: `判讀線索：grace A with B ＝「以 B 為 A 增光」，最常見於 grace the occasion with one's presence（親臨現場使活動生輝）。address 後方不可接「場合」。`,
+        quiz: {
+          stem: `Despite his busy schedule, the President ______ the school's graduation ceremony with his presence and a heartwarming speech.`,
+          hint: `114 學測詞彙第 9 題原題！空格後接的是「畢業典禮（場合）」，後面還有 with his presence。`,
+          options: [`praised`, `graced`, `addressed`, `credited`],
+          answer: 1,
+          explain: `正解為 (B) graced「使增光、為…生輝」。(C) address 作「對…演講」時，受詞必須是「人／聽眾（the graduates）」，不能是「場合（ceremony）」。`
+        }
+      },
+      {
+        id: 29,
+        part: 2,
+        word: `produce`,
+        posShift: `v. → n.`,
+        sourceTag: `114 學測第 2 題一字多義`,
+        commonMeaning: `v. 生產、製造（重音在後）`,
+        extendedMeaning: `n. [U] 農產品、蔬果物產（重音在前）`,
+        trapPrompt: `114 學測第 2 題考「熟字名詞化」！當農夫市集賣的是 seasonal ______，為何它是不可數名詞？`,
+        collocations: [`fresh seasonal produce`, `organic produce`, `local farm produce`],
+        exampleEn: `The supermarket added a cold section dedicated to locally grown organic <mark>produce</mark>.`,
+        exampleZh: `這間超市增設了冷藏區，專賣當地種植的有機「農產品」。`,
+        clueNote: `判讀線索：作名詞時為集合不可數名詞（沒有複數形 -s），指「農作物、生鮮蔬果」，重音轉到第一音節 /ˈprɑːduːs/。`,
+        quiz: {
+          stem: `The local farmers' market is popular as it offers a variety of fresh seasonal ______ to people in the community.`,
+          hint: `114 學測詞彙第 2 題原題！搭配 farmers' market 與 fresh seasonal（新鮮季節性的）。`,
+          options: [`produce`, `fashion`, `brand`, `trend`],
+          answer: 0,
+          explain: `正解為 (A) produce（不可數名詞）「農產品」。許多學生只記得 produce 是動詞「製造」，因而錯過正確答案。`
+        }
+      },
+      {
+        id: 30,
+        part: 2,
+        word: `foot`,
+        posShift: `n. → v.`,
+        sourceTag: `ELITE 高階詞性轉換`,
+        commonMeaning: `n. 腳、足部；英尺`,
+        extendedMeaning: `v. 支付、負擔（帳單或費用）`,
+        trapPrompt: `身體部位名詞再一發！當學校或政府要 foot the bill 時，跟腳有什麼關係？`,
+        collocations: [`foot the bill`, `foot the cost`, `put one's foot down`],
+        exampleEn: `When the water pipe burst, the landlord agreed to <mark>foot</mark> the entire repair bill.`,
+        exampleZh: `水管破裂時，房東同意「支付／負擔」全部的修理費用。`,
+        clueNote: `判讀線索：從「在帳單最底部（foot）簽名付錢」引申而來，幾乎固定搭配 the bill / the cost / the expenses 使用。`,
+        quiz: {
+          stem: `The university agreed to ______ the bill for the exchange program, easing students' heavy financial burden.`,
+          hint: `動詞，受詞為 the bill（帳單），且後方提到減輕學生經濟負擔。`,
+          options: [`step`, `foot`, `leg`, `toe`],
+          answer: 1,
+          explain: `正解為 (B) foot，foot the bill 為道地慣用語「買單、負擔費用」。其餘身體部位 step / leg / toe 皆無支付帳單之意。`
+        }
+      },
+      {
+        id: 31,
+        part: 2,
+        word: `back`,
+        posShift: `n. → v.`,
+        sourceTag: `ELITE 高階詞性轉換`,
+        commonMeaning: `n. 背部；adv. 向後、回到`,
+        extendedMeaning: `v. 支持、贊助、在背後撐腰`,
+        trapPrompt: `在新聞英文中常看到 backed by the government，可不是「被政府背對著」！`,
+        collocations: [`be backed by`, `back a proposal`, `back up`],
+        exampleEn: `The startup's clean-water invention was financially <mark>backed</mark> by several green energy funds.`,
+        exampleZh: `這家新創公司的淨水發明獲得數個綠能基金的財務「支持／贊助」。`,
+        clueNote: `判讀線索：站在某人背後（back）就是「撐腰、資助」；多數時候以被動語態 be backed by（獲得…支持）出現。`,
+        quiz: {
+          stem: `The clean-energy proposal was ______ by several international organizations, which greatly increased its credibility.`,
+          hint: `動詞過去分詞，構成被動語態 was ______ by（獲得國際組織支持）。`,
+          options: [`backed`, `shouldered`, `necked`, `headed`],
+          answer: 0,
+          explain: `正解為 (A) backed「支持、贊助」。(B) shoulder 作動詞意為「扛起（責任）」，如 shoulder the blame；(D) head 意為「率領、朝向」。`
+        }
+      },
+      {
+        id: 32,
+        part: 2,
+        word: `fine`,
+        posShift: `adj. → v. / n.`,
+        sourceTag: `ELITE 法規新聞高頻陷阱`,
+        commonMeaning: `adj. 美好的、晴朗的、微小的`,
+        extendedMeaning: `v. 處以罰金；n. 罰款`,
+        trapPrompt: `「I'm fine」的 fine 在法律或環保新聞裡出現 be fined heavily 時，絕對不是「被稱讚得很好」？`,
+        collocations: [`be heavily fined`, `pay a hefty fine`, `fine print`],
+        exampleEn: `Passengers caught eating or drinking inside the MRT station will be <mark>fined</mark> under local transit rules.`,
+        exampleZh: `在捷運站內被查獲飲食的乘客，將依大眾捷運法被「處以罰款」。`,
+        clueNote: `判讀線索：看到違規（violate / caught）後面接 be fined 或 pay a fine，即為法律上的「罰款」。另外 fine print 指合約上的「小字條款」。`,
+        quiz: {
+          stem: `Factories that violate environmental regulations by dumping waste into rivers may be ______ heavily by the authorities.`,
+          hint: `動詞過去分詞，受詞為違規工廠，後接副詞 heavily（重重地）。`,
+          options: [`nice`, `fined`, `praised`, `priced`],
+          answer: 1,
+          explain: `正解為 (B) fined「罰款」。搭配副詞 heavily（重罰）是新聞與測驗常見考法。`
+        }
+      },
+      {
+        id: 33,
+        part: 2,
+        word: `subject`,
+        posShift: `n. → v. / adj.`,
+        sourceTag: `ELITE 高難度詞性轉換`,
+        commonMeaning: `n. 科目、主題、實驗對象`,
+        extendedMeaning: `v. 使承受、使遭受（subject A to B）；adj. 易受…影響的、須經…核准（subject to）`,
+        trapPrompt: `看到 subject to 後面如果出現名詞或 V-ing，代表這裡的 to 是介系詞而不是不定詞！`,
+        collocations: [`be subjected to`, `be subject to change`, `subject A to B`],
+        exampleEn: `Outdoor event schedules are <mark>subject</mark> to sudden changes depending on typhoon warnings.`,
+        exampleZh: `戶外活動的時程表「容易受…影響／可能視情況調整」，視颱風警報而定。`,
+        clueNote: `判讀線索：be subjected to ＋ 痛苦／測試 ＝「遭受…」；be subject to ＋ 變化／規定 ＝「易受…支配、可能變動」。`,
+        quiz: {
+          stem: `During the intense training camp, athletes were ______ to extreme weather conditions to test their endurance.`,
+          hint: `動詞過去分詞，構成片語 were ______ to（被迫承受極端天候）。`,
+          options: [`objected`, `subjected`, `rejected`, `projected`],
+          answer: 1,
+          explain: `正解為 (B) subjected，be subjected to 表「遭受、經受（考驗或不利處境）」。(A) object to（反對）不採被動語態。`
+        }
+      },
+      {
+        id: 34,
+        part: 2,
+        word: `scale`,
+        posShift: `n. → v. / n.`,
+        sourceTag: `ELITE 十大多義整理`,
+        commonMeaning: `n. 體重計、刻度、魚鱗`,
+        extendedMeaning: `v. 攀登（高牆／高山）；n. 規模、等級（on a large scale）`,
+        trapPrompt: `登山家 scale 了一座雪山，或企業決定 scale back 預算，都不是在「量體重」？`,
+        collocations: [`on a large scale`, `scale the mountain`, `scale back`],
+        exampleEn: `The rescue team had to <mark>scale</mark> a steep cliff in total darkness to reach the stranded hikers.`,
+        exampleZh: `搜救隊必須在漆黑中「攀登」陡峭的懸崖，才能接觸到受困的登山客。`,
+        clueNote: `判讀線索：名詞 scale 原指「階梯刻度」，動詞化後指「像爬梯子一樣攀登（高處）」；常見名詞片語 on a global scale（在全球規模上）。`,
+        quiz: {
+          stem: `After months of careful preparation, the mountaineers successfully ______ the icy peak before sunset.`,
+          hint: `動詞，主詞為登山者（mountaineers），受詞為結冰的山峰。`,
+          options: [`weighed`, `scaled`, `balanced`, `measured`],
+          answer: 1,
+          explain: `正解為 (B) scaled「攀登」。(A) weighed（秤重）與 (D) measured（測量）皆為針對「體重計／刻度」常見義設計的陷阱選項。`
+        }
+      },
+      {
+        id: 35,
+        part: 2,
+        word: `blanket`,
+        posShift: `n. → n.（延伸義）/ v.`,
+        sourceTag: `107 學測詞彙第 11 題真題`,
+        commonMeaning: `n. 毛毯、棉被`,
+        extendedMeaning: `n. 厚的覆蓋層（雪／霧／雲）；v. 覆蓋；adj. 全面的`,
+        trapPrompt: `107 學測經典考題！村莊在暴風雪後消失在一層厚厚的 ______ 底下，考的正是比喻引申義！`,
+        collocations: [`a thick blanket of snow`, `blanket coverage`, `blanket the hills`],
+        exampleEn: `As night fell, a dense <mark>blanket</mark> of coastal fog rolled in and hid the harbor from view.`,
+        exampleZh: `夜幕降臨時，一層厚厚的海霧「覆蓋」湧入，遮蔽了整個港口的視線。`,
+        clueNote: `判讀線索：看到 thick ... of snow / fog / ash（雪／霧／火山灰），立即聯想到像毛毯一樣蓋住大地的「厚覆蓋層」。`,
+        quiz: {
+          stem: `After the overnight blizzard, the entire village disappeared beneath a thick ______ of white snow.`,
+          hint: `107 學測詞彙第 11 題原題！搭配 beneath a thick ______ of white snow。`,
+          options: [`curtain`, `blanket`, `carpet`, `pillow`],
+          answer: 1,
+          explain: `正解為 (B) blanket「厚的覆蓋層」。大自然的雪、霧或塵埃像被子一樣蓋住大地，英文固定搭配 a blanket of snow / fog。`
+        }
+      },
+      {
+        id: 36,
+        part: 2,
+        word: `margin`,
+        posShift: `n. → n.（多領域義）`,
+        sourceTag: `107 學測詞彙第 12 題真題`,
+        commonMeaning: `n. 邊緣、邊際`,
+        extendedMeaning: `n. 書頁空白處；勝選／領先差距；利潤空間`,
+        trapPrompt: `107 學測真題考學生讀書習慣！書本要有寬的 ______ 才夠寫筆記？`,
+        collocations: [`wide margins`, `by a narrow margin`, `profit margin`],
+        exampleEn: `The underdog basketball team won the championship game by a razor-thin <mark>margin</mark> of two points.`,
+        exampleZh: `那支黑馬籃球隊在冠軍賽中以兩分的極微弱「差距」險勝。`,
+        clueNote: `判讀線索：書本與筆記語境為「頁邊空白」；比賽與選舉語境 win by a ... margin 為「勝出差距」；商業為「利潤差額」。`,
+        quiz: {
+          stem: `Peter likes reading textbooks with wide ______, which provide him with enough space to write down study notes.`,
+          hint: `107 學測詞彙第 12 題原題！與 books 及寫筆記空間（space to write notes）相關。`,
+          options: [`angles`, `margins`, `exceptions`, `limitations`],
+          answer: 1,
+          explain: `正解為 (B) margins「頁邊空白處」。雖然多數人背過 marginal（邊緣的），卻常忽略它在書本排版中的具體含義。`
+        }
+      },
+      {
+        id: 37,
+        part: 2,
+        word: `blur`,
+        posShift: `n. → v.`,
+        sourceTag: `114 學測詞彙第 3 題真題`,
+        commonMeaning: `n. 模糊不清的事物`,
+        extendedMeaning: `v. 使（記憶、視線、界線）變得模糊`,
+        trapPrompt: `114 學測詞彙第 3 題真題！記憶隨著時間流逝逐漸 blur，注意與選項 glaring 的區別！`,
+        collocations: [`blur one's memory`, `blur the distinction`, `tears blurred her vision`],
+        exampleEn: `Remote work has gradually <mark>blurred</mark> the boundary between office hours and personal rest time.`,
+        exampleZh: `遠距工作已經逐漸「模糊了」上班時間與個人休息時間之間的界線。`,
+        clueNote: `判讀線索：常搭配記憶（memories）、視線（vision）或界線（line / boundary），表示邊界或細節不再清晰。`,
+        quiz: {
+          stem: `As the years have passed by, many of my childhood memories are already ______; I can no longer recall them clearly.`,
+          hint: `114 學測詞彙第 3 題原題！線索為後方無法清楚回憶（no longer recall clearly）。`,
+          options: [`blurring`, `trimming`, `draining`, `glaring`],
+          answer: 0,
+          explain: `正解為 (A) blurring「變得模糊」。(B) 修剪草木、(C) 排乾、(D) 光線刺眼（glaring）皆不搭配記憶。`
+        }
+      },
+      {
+        id: 38,
+        part: 2,
+        word: `strike`,
+        posShift: `v./n. → v.`,
+        sourceTag: `114 學測第 16 題真題`,
+        commonMeaning: `v. 敲打、撞擊；n. 罷工`,
+        extendedMeaning: `v. （疾病／災難）襲擊；使突然想到；給…留下印象`,
+        trapPrompt: `114 學測動暈症克漏字考點！為什麼暈車「發作襲擊」人只能用 strike，而不能用 crash 或 burst？`,
+        collocations: [`strike a balance`, `It strikes me that...`, `disease strikes`],
+        exampleEn: `It suddenly <mark>struck</mark> me that I had left my train ticket on the kitchen counter.`,
+        exampleZh: `我突然「想到（靈光一閃）」，我把火車票忘在廚房流理台上了。`,
+        clueNote: `判讀線索：疾病、颶風或念頭「突然來襲」時用 strike（及物動詞）；strike a balance 則為作文萬用搭配「取得平衡」。`,
+        quiz: {
+          stem: `Motion sickness can ______ anyone traveling by boat or winding mountain bus, causing sudden dizziness.`,
+          hint: `114 學測綜合測驗第 16 題考點與同題誘答群！表疾病「突然侵襲」。`,
+          options: [`crash`, `flush`, `strike`, `burst`],
+          answer: 2,
+          explain: `正解為 (C) strike「襲擊、侵襲」。(A) crash（衝撞墜毀）、(B) flush（臉紅／沖水）、(D) burst（爆裂）皆不能直接接「人」表示疾病發作。`
+        }
+      },
+      {
+        id: 39,
+        part: 2,
+        word: `seal`,
+        posShift: `n. → v.`,
+        sourceTag: `Staresto 大考原題新增`,
+        commonMeaning: `n. 海豹；圖章、封條`,
+        extendedMeaning: `v. 密封（信封／容器）；鎖定、確定（勝局／契約）`,
+        trapPrompt: `比賽最後關頭進球 seal the victory，可不是跟海豹有關，而是從「蓋印章定案」引申而來！`,
+        collocations: [`seal the victory`, `seal a deal`, `seal one's fate`],
+        exampleEn: `Be sure to <mark>seal</mark> the glass jar tightly so the roasted coffee beans stay fresh for weeks.`,
+        exampleZh: `務必把玻璃罐「密封」緊實，這樣烘焙咖啡豆才能保鮮數週。`,
+        clueNote: `判讀線索：由「古代用蠟封蓋章確認文件」引申為「密封」或「拍板定案（seal a deal / victory / fate）」。`,
+        quiz: {
+          stem: `Scoring two goals in the final three minutes ______ the team's victory in the national championship.`,
+          hint: `動詞，受詞為 the team's victory（球隊的勝利）。`,
+          options: [`hunted`, `sealed`, `stamped`, `swam`],
+          answer: 1,
+          explain: `正解為 (B) sealed「鎖定、確保（勝利）」。seal a victory / deal 為運動與商業新聞常見的高階動詞用法。`
+        }
+      },
+      {
+        id: 40,
+        part: 2,
+        word: `drain`,
+        posShift: `n. → v.`,
+        sourceTag: `114 學測第 3 題選項`,
+        commonMeaning: `n. 排水溝、下水道`,
+        extendedMeaning: `v. 排乾水分；耗盡（精力、金錢、資源）；n. 流失（brain drain）`,
+        trapPrompt: `當人覺得精力被「排乾」時，就是徹底疲憊的意思！另外台灣常討論的 brain drain 又是什麼？`,
+        collocations: [`drain one's energy`, `brain drain`, `down the drain`],
+        exampleEn: `Constant worrying about exam scores can <mark>drain</mark> students' motivation before the test even begins.`,
+        exampleZh: `不斷擔憂考試成績，甚至在考試還沒開始前就可能「耗盡」學生的動力。`,
+        clueNote: `判讀線索：看到 drain ＋ energy / battery / resources 或 brain drain（人才外流），即由「排水」引申為「抽乾、耗盡」。`,
+        quiz: {
+          stem: `Working twelve hours straight without any breaks completely ______ the engineer of both physical and mental energy.`,
+          hint: `動詞，搭配固定結構 ______ sb. of energy（耗盡某人的體力與心力）。`,
+          options: [`leaked`, `drained`, `flooded`, `drowned`],
+          answer: 1,
+          explain: `正解為 (B) drained，drain A of B 表「把 A 的 B 耗盡／抽乾」。其餘水類動詞皆無此固定搭配。`
+        }
+      },
+      {
+        id: 41,
+        part: 2,
+        word: `hatch`,
+        posShift: `v. → v.（語意轉移）`,
+        sourceTag: `114 學測第 8 題誘答選項`,
+        commonMeaning: `（小雞、烏龜等蛋類）孵化`,
+        extendedMeaning: `密謀、策劃（陰謀或祕密計畫）`,
+        trapPrompt: `114 學測出現的高難度誘答字！當嫌犯正在 hatch 一個計畫，跟養雞場一點關係也沒有？`,
+        collocations: [`hatch a plot`, `hatch a scheme`, `newly hatched`],
+        exampleEn: `During the secret meeting, the rivals <mark>hatched</mark> a bold plan to take over the tech company.`,
+        exampleZh: `在秘密會議期間，競爭對手「策劃／密謀」了一個大膽的計畫，企圖接管該科技公司。`,
+        clueNote: `判讀線索：小生命在蛋殼內「悄悄孕育破殼」，因此引申為在暗中「醞釀、密謀（計畫／陰謀）」。`,
+        quiz: {
+          stem: `Police discovered that the suspects had been secretly ______ a plan to steal rare paintings from the museum.`,
+          hint: `動詞進行式，搭配副詞 secretly 與名詞 a plan（偷畫計畫）。`,
+          options: [`breeding`, `hatching`, `laying`, `nesting`],
+          answer: 1,
+          explain: `正解為 (B) hatching「密謀、策劃」。(A)(C)(D) 皆為刻意放置的動物繁殖誘答字。`
+        }
+      },
+      {
+        id: 42,
+        part: 2,
+        word: `spring`,
+        posShift: `n. → v.（含不規則變化）`,
+        sourceTag: `115 學測第 16 題組原文`,
+        commonMeaning: `n. 春天；溫泉；彈簧`,
+        extendedMeaning: `v. 突然出現、湧現（spring up）；跳起（過去式 sprang / 過去分詞 sprung）`,
+        trapPrompt: `115 學測港式點心克漏字寫 Teahouses sprang up！看到 sprang 或 sprung 你能認出原形是 spring 嗎？`,
+        collocations: [`spring up`, `spring into action`, `natural spring`],
+        exampleEn: `Hundreds of pop-up bookstores <mark>sprang</mark> up across the city during the annual reading festival.`,
+        exampleZh: `在年度閱讀節期間，數百家快閃書店在城市各處「如雨後春筍般湧現」。`,
+        clueNote: `判讀線索：記牢三態 spring – sprang – sprung！看到 sprang up / have sprung up 就是「突然大量湧現」。`,
+        quiz: {
+          stem: `Ever since the new MRT line opened, dozens of trendy cafés have ______ up around the station.`,
+          hint: `過去分詞（置於 have 之後），與 up 構成片語「如雨後春筍般出現」。`,
+          options: [`fallen`, `sprung`, `dropped`, `sunk`],
+          answer: 1,
+          explain: `正解為 (B) sprung（spring 的過去分詞），spring up 意為「迅速湧現、冒出」。115 學測原文即使用 Teahouses thus sprang up。`
+        }
+      },
+      {
+        id: 43,
+        part: 2,
+        word: `stem`,
+        posShift: `n. → v.`,
+        sourceTag: `閱讀因果題高頻陷阱`,
+        commonMeaning: `n. 植物的莖、樹幹`,
+        extendedMeaning: `v. 源自於、起因於（stem from）；v. 遏止、阻止（潮水／危機）`,
+        trapPrompt: `因果方向超級大陷阱！A stems from B 到底是「A 導致 B」還是「A 源自 B」？`,
+        collocations: [`stem from`, `stem the tide of`, `from stem to stern`],
+        exampleEn: `Much of the confusion among commuters <mark>stems</mark> from unclear signs at the newly opened transfer hall.`,
+        exampleZh: `通勤族之間的許多混亂，「源自於」新啟用的轉乘大廳標示不清。`,
+        clueNote: `判讀線索：像植物從「根莖（stem）」長出來一樣，A stems from B ＝ A 是果、B 是因（等於 result from），千萬別跟 lead to 搞反！`,
+        quiz: {
+          stem: `Many teenagers' chronic sleep deprivation ______ from spending too many late-night hours scrolling on smartphones.`,
+          hint: `動詞，與介系詞 from 連用，表示「起因於、源自於」。`,
+          options: [`roots`, `stems`, `leafs`, `branches`],
+          answer: 1,
+          explain: `正解為 (B) stems，stem from 為固定因果動詞片語「源自於」。(A) root 若要表根源需用被動 be rooted in，不用 roots from。`
+        }
+      },
+      {
+        id: 44,
+        part: 2,
+        word: `bridge`,
+        posShift: `n. → v.`,
+        sourceTag: `學測作文與閱讀社會議題`,
+        commonMeaning: `n. 橋樑、天橋`,
+        extendedMeaning: `v. 縮短、彌合、消除（代溝、貧富差距或文化隔閡）`,
+        trapPrompt: `在討論世代隔閡或城鄉差距的閱讀與作文中，如何用一個精準動詞取代 reduce the gap？`,
+        collocations: [`bridge the gap`, `bridge the divide`, `burn one's bridges`],
+        exampleEn: `Translation apps help <mark>bridge</mark> the communication gap between international travelers and local shopkeepers.`,
+        exampleZh: `翻譯軟體有助於「彌合／縮短」國際旅客與當地店主之間的溝通鴻溝。`,
+        clueNote: `判讀線索：在兩個對立面之間架起橋（bridge），即「消弭差距」。作文寫社會議題時用 bridge the gap 非常加分。`,
+        quiz: {
+          stem: `Community workshops designed for both seniors and teenagers are an effective way to ______ the generation gap.`,
+          hint: `原形動詞，搭配受詞 the generation gap（世代隔閡）。`,
+          options: [`cross`, `bridge`, `tunnel`, `pave`],
+          answer: 1,
+          explain: `正解為 (B) bridge「彌合、消弭（差距）」，bridge the gap 為標準高階搭配。`
+        }
+      },
+      {
+        id: 45,
+        part: 2,
+        word: `ground`,
+        posShift: `n. → n.（抽象義）/ v.`,
+        sourceTag: `100 指考 45% 答對率｜Staresto 收錄`,
+        commonMeaning: `n. 地面、土地`,
+        extendedMeaning: `n. 理由、根據；片語 gain ground（佔上風、普及）；v. 禁止外出／使停飛`,
+        trapPrompt: `為什麼 gain ground 的答對率不到一半？因為它不是「買到一塊地」！`,
+        collocations: [`gain ground`, `on the grounds of`, `find common ground`],
+        exampleEn: `Plant-based meat alternatives are steadily <mark>gaining</mark> ground in mainstream supermarkets.`,
+        exampleZh: `植物肉替代品在主流超市正穩步「普及／取得市場進展」。`,
+        clueNote: `判讀線索：來自戰場推進「奪取陣地」，gain ground 引申為「取得進展、變得更受歡迎／佔上風」；on the grounds that 則為「以…為理由」。`,
+        quiz: {
+          stem: `Electric vehicles have steadily ______ ground in the global auto market as charging stations become more widespread.`,
+          hint: `過去分詞，與前面助動詞 have 及後方 ground 組成片語「取得進展、普及」。`,
+          options: [`earned`, `gained`, `planted`, `dug`],
+          answer: 1,
+          explain: `正解為 (B) gained，gain ground 為大考高頻低答對率片語（100 指考僅 45% 答對），意為「取得進展、勢力擴大」。`
+        }
+      },
+      {
+        id: 46,
+        part: 2,
+        word: `company`,
+        posShift: `n. → n.（可數／不可數差異）`,
+        sourceTag: `115 學測毛小孩作文核心詞彙`,
+        commonMeaning: `n. [C] 公司、企業`,
+        extendedMeaning: `n. [U] 陪伴、同伴（keep sb. company）；訪客`,
+        trapPrompt: `115 學測作文考「毛小孩與少子化」！若寫寵物給我陪伴，為何不能加冠詞 a company？`,
+        collocations: [`keep sb. company`, `enjoy someone's company`, `in the company of`],
+        exampleEn: `Many seniors living alone say their cats keep them <mark>company</mark> throughout quiet afternoons.`,
+        exampleZh: `許多獨居長者表示，他們的貓在安靜的午後一直「陪伴」著他們。`,
+        clueNote: `判讀線索：company 當「公司」可數；當「陪伴」不可數！固定搭配 keep ＋ 人 ＋ company（陪伴某人），非常適合用在人物與寵物作文。`,
+        quiz: {
+          stem: `For elderly people living alone, adopting a gentle dog or cat can keep them ______ and reduce feelings of loneliness.`,
+          hint: `名詞（不可數），構成固定片語 keep them ______（陪伴他們）。`,
+          options: [`business`, `company`, `firm`, `enterprise`],
+          answer: 1,
+          explain: `正解為 (B) company，keep sb. company 意為「陪伴某人」。(A)(C)(D) 都是利用「公司、商行」字義設計的經典誘答。`
+        }
+      },
+      {
+        id: 47,
+        part: 2,
+        word: `exploit`,
+        posShift: `v. → v.（褒貶雙義）`,
+        sourceTag: `科技／能源閱讀必備`,
+        commonMeaning: `v. 剝削、壓榨（勞工或弱勢）`,
+        extendedMeaning: `v. 充分開發、善加利用（天然資源、機會、優勢）`,
+        trapPrompt: `看到國家要 exploit 太陽能或風力資源時，別以為是負面批評！這時它的詞義偏向中性甚至正面？`,
+        collocations: [`exploit renewable resources`, `exploit a chance`, `labor exploitation`],
+        exampleEn: `Iceland efficiently <mark>exploits</mark> its abundant geothermal energy to heat nearly every home on the island.`,
+        exampleZh: `冰島有效地「開發利用」其豐富的地熱能源，為島上幾乎每戶人家供暖。`,
+        clueNote: `判讀線索：受詞是「人（workers / children）」為負面的「剝削」；受詞是「資源、潛力、機會（resources / potential）」則為「開發利用」。`,
+        quiz: {
+          stem: `Coastal countries are investing heavily in offshore wind turbines to ______ the abundant wind resources over the sea.`,
+          hint: `原形動詞，受詞為 abundant wind resources（豐富的風力資源）。`,
+          options: [`waste`, `exploit`, `abuse`, `bully`],
+          answer: 1,
+          explain: `正解為 (B) exploit「開發、充分利用」。許多學生只記得「剝削」的負面義，而誤選其他選項。`
+        }
+      },
+      {
+        id: 48,
+        part: 2,
+        word: `exhaust`,
+        posShift: `n. → v.`,
+        sourceTag: `環境與情境閱讀高頻`,
+        commonMeaning: `n. 汽車廢氣、排氣管（car exhaust）`,
+        extendedMeaning: `v. 耗盡（方法／資源）；使筋疲力盡`,
+        trapPrompt: `空氣污染文章裡看到 exhaust fumes 是「廢氣」，那在訴訟或協商文章裡 exhaust all options 是？`,
+        collocations: [`exhaust all options`, `exhausted from work`, `car exhaust`],
+        exampleEn: `Having <mark>exhausted</mark> every possible route on the map, the explorers finally called for helicopter rescue.`,
+        exampleZh: `在「用盡／窮盡」地圖上每一條可能路線後，探險隊終於呼叫直升機救援。`,
+        clueNote: `判讀線索：從「把氣體完全排空」引申為「將精力或辦法徹底用光」。注意區分 exhausted（精疲力盡的）與 exhausting（令人疲憊的）。`,
+        quiz: {
+          stem: `After ______ all peaceful means to settle the dispute, the two parties finally agreed to take the matter to court.`,
+          hint: `動名詞，置於介系詞 After 之後，搭配 all peaceful means（所有和平手段）。`,
+          options: [`breathing`, `exhausting`, `smoking`, `leaking`],
+          answer: 1,
+          explain: `正解為 (B) exhausting「耗盡、用盡（所有辦法）」。(C) smoking 與 (D) leaking 皆針對「排氣／煙霧」名詞義設陷阱。`
+        }
+      },
+      {
+        id: 49,
+        part: 2,
+        word: `harbor`,
+        posShift: `n. → v.`,
+        sourceTag: `心理／文學類閱讀魔王字`,
+        commonMeaning: `n. 港口、海港`,
+        extendedMeaning: `v. 心懷（怨恨、疑慮、希望）；窩藏、庇護（逃犯或病菌）`,
+        trapPrompt: `動詞 harbor 後面經常接抽象情緒（doubts / resentment / hope），意思是「讓這些情緒停泊在心裡」？`,
+        collocations: [`harbor doubts`, `harbor a grudge`, `harbor a fugitive`],
+        exampleEn: `Although she smiled politely, her friends sensed that she still <mark>harbored</mark> doubts about the plan.`,
+        exampleZh: `雖然她禮貌地微笑，朋友們仍察覺她對這項計畫依然「心懷」疑慮。`,
+        clueNote: `判讀線索：就像船隻停靠在港口受到掩護一樣，動詞 harbor 指在內心「懷有、抱持（負面或秘密情緒）」，或在暗中「庇護」。`,
+        quiz: {
+          stem: `Even after the apology, Mark continued to ______ deep resentment toward his former business partner.`,
+          hint: `原形動詞，受詞為 deep resentment（深深的怨恨）。`,
+          options: [`sail`, `harbor`, `anchor`, `dock`],
+          answer: 1,
+          explain: `正解為 (B) harbor「心懷（怨恨、猜疑）」。其餘航運港口詞彙 sail / anchor / dock 皆無法直接搭配抽象情緒作為受詞。`
+        }
+      },
+      {
+        id: 50,
+        part: 2,
+        word: `weather`,
+        posShift: `n. → v.`,
+        sourceTag: `歷史／經濟新聞高頻轉換`,
+        commonMeaning: `n. 天氣、氣候`,
+        extendedMeaning: `v. 經受住、安全度過（危機／風暴）；風化`,
+        trapPrompt: `「weather the storm」不是要你去預測暴風雨，而是企業與個人在逆境中最常出現的動詞用法！`,
+        collocations: [`weather the storm`, `weather a crisis`, `weathered wood`],
+        exampleEn: `Thanks to loyal local customers, the century-old bakery managed to <mark>weather</mark> the economic downturn.`,
+        exampleZh: `多虧了忠實的在地顧客，這家百年麵包店成功「度過了」經濟衰退。`,
+        clueNote: `判讀線索：放在 manage to / help / survive 等動詞結構中，受詞為 storm / crisis / recession 時，必為動詞「安全度過、撐過難關」。`,
+        quiz: {
+          stem: `With strong community support and careful budgeting, the small theater managed to ______ the financial crisis.`,
+          hint: `原形動詞，置於 managed to 之後，受詞為 the financial crisis（財務危機）。`,
+          options: [`rain`, `weather`, `climate`, `forecast`],
+          answer: 1,
+          explain: `正解為 (B) weather「經受住、安然度過（危機）」。weather the storm / crisis 為英文新聞與學測閱測常見比喻用法。`
+        }
+      }
+    ];
+
+    // ==================== App State ====================
+    let appState = {
+      mode: `flashcard`,          // 'flashcard' | 'quiz' | 'browse'
+      partFilter: `all`,          // 'all' | 'part1' | 'part2' | 'review'
+      flashcardIndex: 0,
+      isFlipped: false,
+      quizIndex: 0,
+      quizShuffled: false,
+      quizOrder: [],
+      showQuizHint: false,
+      searchQuery: ``,
+      browseSort: `default`,
+      masteredIds: [],
+      bookmarkedIds: [],
+      quizResults: {}             // { [wordId]: { selected: number, correct: boolean } }
+    };
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    // ==================== Filtering Helpers ====================
+    function getFilteredWords() {
+      return VOCAB_DATA.filter(function(item) {
+        if (appState.partFilter === `part1`) return item.part === 1;
+        if (appState.partFilter === `part2`) return item.part === 2;
+        if (appState.partFilter === `review`) {
+          const isBookmarked = appState.bookmarkedIds.indexOf(item.id) !== -1;
+          const res = appState.quizResults[item.id];
+          const isWrong = res && !res.correct;
+          return isBookmarked || isWrong;
+        }
+        return true;
+      });
+    }
+
+    function getQuizList() {
+      const list = getFilteredWords();
+      if (!appState.quizShuffled || appState.quizOrder.length === 0) {
+        return list;
+      }
+      const mapById = {};
+      list.forEach(function(item) { mapById[item.id] = item; });
+      const ordered = [];
+      appState.quizOrder.forEach(function(id) {
+        if (mapById[id]) ordered.push(mapById[id]);
+      });
+      list.forEach(function(item) {
+        if (ordered.indexOf(item) === -1) ordered.push(item);
+      });
+      return ordered;
+    }
+
+    function buildShuffledOrder(list) {
+      const ids = list.map(function(item) { return item.id; });
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = ids[i];
+        ids[i] = ids[j];
+        ids[j] = tmp;
+      }
+      return ids;
+    }
+
+    // ==================== Persistence ====================
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Fail gracefully in offline preview
+        }
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById(`status-toast`);
+      if (!el) return;
+      el.textContent = msg;
+    }
+
+    // ==================== Render Stats & Navigation ====================
+    function renderStats() {
+      const total = VOCAB_DATA.length;
+      const masteredCount = appState.masteredIds.length;
+      const pct = Math.round((masteredCount / total) * 100);
+
+      const statMastered = document.getElementById(`stat-mastered`);
+      if (statMastered) statMastered.textContent = String(masteredCount);
+
+      const progressFill = document.getElementById(`progress-bar-fill`);
+      if (progressFill) progressFill.style.width = pct + `%`;
+
+      const p1Mastered = VOCAB_DATA.filter(function(w) {
+        return w.part === 1 && appState.masteredIds.indexOf(w.id) !== -1;
+      }).length;
+      const p2Mastered = VOCAB_DATA.filter(function(w) {
+        return w.part === 2 && appState.masteredIds.indexOf(w.id) !== -1;
+      }).length;
+
+      const splitEl = document.getElementById(`stat-part-split`);
+      if (splitEl) {
+        splitEl.textContent = `高頻常考 ${p1Mastered} / 25・冷僻魔王級 ${p2Mastered} / 25`;
+      }
+
+      const resultKeys = Object.keys(appState.quizResults);
+      const answeredCount = resultKeys.length;
+      let correctCount = 0;
+      resultKeys.forEach(function(k) {
+        if (appState.quizResults[k] && appState.quizResults[k].correct) {
+          correctCount++;
+        }
+      });
+
+      const accEl = document.getElementById(`stat-accuracy`);
+      const cntEl = document.getElementById(`stat-quiz-count`);
+      if (accEl && cntEl) {
+        if (answeredCount === 0) {
+          accEl.textContent = `—`;
+          cntEl.textContent = `尚未作答`;
+        } else {
+          const accPct = Math.round((correctCount / answeredCount) * 100);
+          accEl.textContent = accPct + `%`;
+          cntEl.textContent = `答對 ${correctCount} / ${answeredCount} 題`;
+        }
+      }
+
+      const reviewSet = {};
+      appState.bookmarkedIds.forEach(function(id) { reviewSet[id] = true; });
+      resultKeys.forEach(function(k) {
+        if (appState.quizResults[k] && !appState.quizResults[k].correct) {
+          reviewSet[Number(k)] = true;
+        }
+      });
+      const reviewCount = Object.keys(reviewSet).length;
+
+      const bmEl = document.getElementById(`stat-bookmarked`);
+      if (bmEl) bmEl.textContent = String(reviewCount);
+
+      const chipReview = document.getElementById(`chip-review-count`);
+      if (chipReview) chipReview.textContent = String(reviewCount);
+    }
+
+    function renderModeAndFilters() {
+      const modes = [`flashcard`, `quiz`, `browse`];
+      modes.forEach(function(m) {
+        const tab = document.getElementById(`tab-` + m);
+        const view = document.getElementById(`view-` + m);
+        const active = appState.mode === m;
+        if (tab) {
+          tab.classList.toggle(`is-active`, active);
+          tab.setAttribute(`aria-selected`, active ? `true` : `false`);
+        }
+        if (view) {
+          view.classList.toggle(`is-hidden`, !active);
+        }
+      });
+
+      const filters = [`all`, `part1`, `part2`, `review`];
+      filters.forEach(function(f) {
+        const btn = document.getElementById(`filter-` + f);
+        if (btn) {
+          btn.classList.toggle(`is-active`, appState.partFilter === f);
+        }
+      });
+    }
+
+    // ==================== Render Flashcard ====================
+    function renderFlashcard() {
+      const list = getFilteredWords();
+      const emptyEl = document.getElementById(`flashcard-empty`);
+      const stageEl = document.getElementById(`flashcard-stage`);
+      const dockEl = document.getElementById(`flashcard-dock`);
+      const jumpEl = document.getElementById(`flashcard-jump`);
+
+      if (!emptyEl || !stageEl || !dockEl || !jumpEl) return;
+
+      if (list.length === 0) {
+        emptyEl.classList.remove(`is-hidden`);
+        stageEl.classList.add(`is-hidden`);
+        dockEl.classList.add(`is-hidden`);
+        jumpEl.innerHTML = `<option value="0">無符合單字</option>`;
+        return;
+      }
+
+      emptyEl.classList.add(`is-hidden`);
+      stageEl.classList.remove(`is-hidden`);
+      dockEl.classList.remove(`is-hidden`);
+
+      if (appState.flashcardIndex >= list.length) appState.flashcardIndex = 0;
+      if (appState.flashcardIndex < 0) appState.flashcardIndex = list.length - 1;
+
+      const item = list[appState.flashcardIndex];
+
+      // Populate quick-jump select
+      jumpEl.innerHTML = list.map(function(w, idx) {
+        const mark = appState.masteredIds.indexOf(w.id) !== -1 ? `✓ ` : ``;
+        const selectedAttr = idx === appState.flashcardIndex ? ` selected` : ``;
+        return `<option value="${idx}"${selectedAttr}>#${w.id} ${mark}${w.word}（${w.part === 1 ? `高頻` : `魔王`}）</option>`;
+      }).join(``);
+
+      const badgesEl = document.getElementById(`fc-badges`);
+      if (badgesEl) {
+        const partTag = item.part === 1
+          ? `<span class="tag tag-part1">第一部分：高頻常考</span>`
+          : `<span class="tag tag-part2">第二部分：冷僻魔王級</span>`;
+        const srcTag = `<span class="tag tag-source">${item.sourceTag}</span>`;
+        const doneTag = appState.masteredIds.indexOf(item.id) !== -1
+          ? `<span class="tag tag-mastered">已熟記</span>`
+          : ``;
+        badgesEl.innerHTML = partTag + srcTag + doneTag;
+      }
+
+      const counterEl = document.getElementById(`fc-counter`);
+      if (counterEl) counterEl.textContent = `${appState.flashcardIndex + 1} / ${list.length}`;
+
+      const wordEl = document.getElementById(`fc-word`);
+      if (wordEl) wordEl.textContent = item.word;
+
+      const posEl = document.getElementById(`fc-pos`);
+      if (posEl) posEl.textContent = item.posShift;
+
+      const commonFront = document.getElementById(`fc-common-front`);
+      if (commonFront) commonFront.textContent = item.commonMeaning;
+
+      const promptFront = document.getElementById(`fc-prompt-front`);
+      if (promptFront) promptFront.textContent = item.trapPrompt;
+
+      const commonBack = document.getElementById(`fc-common-back`);
+      if (commonBack) commonBack.textContent = item.commonMeaning;
+
+      const extBack = document.getElementById(`fc-ext-back`);
+      if (extBack) extBack.textContent = item.extendedMeaning;
+
+      const collocEl = document.getElementById(`fc-collocations`);
+      if (collocEl) {
+        collocEl.innerHTML = item.collocations.map(function(c) {
+          return `<span class="colloc-pill">${c}</span>`;
+        }).join(``);
+      }
+
+      const exEn = document.getElementById(`fc-ex-en`);
+      if (exEn) exEn.innerHTML = item.exampleEn;
+
+      const exZh = document.getElementById(`fc-ex-zh`);
+      if (exZh) exZh.textContent = item.exampleZh;
+
+      const clueEl = document.getElementById(`fc-clue`);
+      if (clueEl) clueEl.textContent = item.clueNote;
+
+      const frontFace = document.getElementById(`fc-front`);
+      const backFace = document.getElementById(`fc-back`);
+      const flipStatus = document.getElementById(`fc-flip-status`);
+      const flipBtn = document.getElementById(`btn-fc-flip`);
+
+      if (frontFace && backFace && flipStatus && flipBtn) {
+        if (appState.isFlipped) {
+          frontFace.classList.add(`is-hidden`);
+          backFace.classList.remove(`is-hidden`);
+          flipStatus.textContent = `目前：背面（延伸字義與實戰例句）`;
+          flipBtn.textContent = `翻回正面自我測驗`;
+        } else {
+          frontFace.classList.remove(`is-hidden`);
+          backFace.classList.add(`is-hidden`);
+          flipStatus.textContent = `目前：正面（先思考延伸義）`;
+          flipBtn.textContent = `翻面看延伸義`;
+        }
+      }
+
+      const bmBtn = document.getElementById(`btn-fc-bookmark`);
+      if (bmBtn) {
+        const isBm = appState.bookmarkedIds.indexOf(item.id) !== -1;
+        bmBtn.textContent = isBm ? `★ 已收藏待複習` : `☆ 收藏待複習`;
+        bmBtn.classList.toggle(`btn-warn-active`, isBm);
+      }
+
+      const masterBtn = document.getElementById(`btn-fc-master`);
+      if (masterBtn) {
+        const isMaster = appState.masteredIds.indexOf(item.id) !== -1;
+        masterBtn.textContent = isMaster ? `✓ 已標記熟記` : `✓ 標記已熟記`;
+        masterBtn.classList.toggle(`btn-sage-active`, isMaster);
+      }
+    }
+
+    // ==================== Render Quiz ====================
+    function renderQuiz() {
+      const list = getQuizList();
+      const emptyEl = document.getElementById(`quiz-empty`);
+      const cardEl = document.getElementById(`quiz-card`);
+      const dockEl = document.getElementById(`quiz-dock`);
+      const jumpEl = document.getElementById(`quiz-jump`);
+
+      if (!emptyEl || !cardEl || !dockEl || !jumpEl) return;
+
+      const shuffleBtn = document.getElementById(`btn-quiz-shuffle`);
+      if (shuffleBtn) {
+        shuffleBtn.textContent = appState.quizShuffled ? `目前：隨機出題` : `目前：依序出題`;
+        shuffleBtn.classList.toggle(`is-active`, appState.quizShuffled);
+      }
+
+      if (list.length === 0) {
+        emptyEl.classList.remove(`is-hidden`);
+        cardEl.classList.add(`is-hidden`);
+        dockEl.classList.add(`is-hidden`);
+        jumpEl.innerHTML = `<option value="0">無符合題目</option>`;
+        return;
+      }
+
+      emptyEl.classList.add(`is-hidden`);
+      cardEl.classList.remove(`is-hidden`);
+      dockEl.classList.remove(`is-hidden`);
+
+      if (appState.quizIndex >= list.length) appState.quizIndex = 0;
+      if (appState.quizIndex < 0) appState.quizIndex = list.length - 1;
+
+      const item = list[appState.quizIndex];
+      const savedRes = appState.quizResults[item.id];
+
+      jumpEl.innerHTML = list.map(function(w, idx) {
+        const res = appState.quizResults[w.id];
+        let tag = ``;
+        if (res) tag = res.correct ? `✓ ` : `✗ `;
+        const selectedAttr = idx === appState.quizIndex ? ` selected` : ``;
+        return `<option value="${idx}"${selectedAttr}>第 ${idx + 1} 題 ${tag}（#${w.id} ${w.part === 1 ? `高頻` : `魔王`}）</option>`;
+      }).join(``);
+
+      const badgesEl = document.getElementById(`qz-badges`);
+      if (badgesEl) {
+        const partTag = item.part === 1
+          ? `<span class="tag tag-part1">第一部分：高頻常考</span>`
+          : `<span class="tag tag-part2">第二部分：冷僻魔王級</span>`;
+        const srcTag = `<span class="tag tag-source">${item.sourceTag}</span>`;
+        badgesEl.innerHTML = partTag + srcTag;
+      }
+
+      const counterEl = document.getElementById(`qz-counter`);
+      if (counterEl) counterEl.textContent = `第 ${appState.quizIndex + 1} / ${list.length} 題`;
+
+      const stemEl = document.getElementById(`qz-stem`);
+      if (stemEl) stemEl.textContent = item.quiz.stem;
+
+      const hintBtn = document.getElementById(`btn-qz-hint`);
+      const hintText = document.getElementById(`qz-hint-text`);
+      if (hintBtn && hintText) {
+        hintBtn.classList.toggle(`is-active`, appState.showQuizHint);
+        hintText.textContent = appState.showQuizHint ? item.quiz.hint : ``;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const optsEl = document.getElementById(`qz-options`);
+      if (optsEl) {
+        optsEl.innerHTML = item.quiz.options.map(function(opt, idx) {
+          let cls = `quiz-opt-btn`;
+          if (savedRes) {
+            if (idx === item.quiz.answer) {
+              cls += ` is-correct`;
+            } else if (idx === savedRes.selected && !savedRes.correct) {
+              cls += ` is-wrong`;
+            }
+          }
+          return `<button type="button" class="${cls}" onclick="selectQuizOption(${idx})">
+            <span class="quiz-opt-letter">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      const fbPanel = document.getElementById(`qz-feedback`);
+      const fbTitle = document.getElementById(`qz-fb-title`);
+      const fbTrans = document.getElementById(`qz-fb-trans`);
+      const fbExplain = document.getElementById(`qz-fb-explain`);
+      const fbColloc = document.getElementById(`qz-fb-colloc`);
+
+      if (fbPanel && fbTitle && fbTrans && fbExplain && fbColloc) {
+        if (savedRes) {
+          fbPanel.classList.remove(`is-hidden`);
+          fbPanel.classList.toggle(`is-right`, savedRes.correct);
+          fbPanel.classList.toggle(`is-wrong`, !savedRes.correct);
+          const ansLetter = letters[item.quiz.answer];
+          const ansWord = item.quiz.options[item.quiz.answer];
+          fbTitle.textContent = savedRes.correct
+            ? `答對了！正解 (${ansLetter}) ${ansWord} —「${item.extendedMeaning}」`
+            : `答錯囉！正解為 (${ansLetter}) ${ansWord} —「${item.extendedMeaning}」`;
+          fbTrans.textContent = `常見義對比：${item.commonMeaning} ➔ 大考義：${item.extendedMeaning}`;
+          fbExplain.textContent = item.quiz.explain;
+          fbColloc.textContent = `必考搭配：${item.collocations.join(` ｜ `)}`;
+        } else {
+          fbPanel.classList.add(`is-hidden`);
+        }
+      }
+
+      const bmBtn = document.getElementById(`btn-qz-bookmark`);
+      if (bmBtn) {
+        const isBm = appState.bookmarkedIds.indexOf(item.id) !== -1;
+        bmBtn.textContent = isBm ? `★ 已收藏此題` : `☆ 收藏此題`;
+        bmBtn.classList.toggle(`btn-warn-active`, isBm);
+      }
+    }
+
+    // ==================== Render Browse ====================
+    function renderBrowse() {
+      let list = getFilteredWords().slice();
+      const query = appState.searchQuery.trim().toLowerCase();
+
+      if (query) {
+        list = list.filter(function(item) {
+          const hay = [
+            item.word,
+            item.commonMeaning,
+            item.extendedMeaning,
+            item.collocations.join(` `),
+            item.exampleEn,
+            item.exampleZh
+          ].join(` `).toLowerCase();
+          return hay.indexOf(query) !== -1;
+        });
+      }
+
+      if (appState.browseSort === `alpha`) {
+        list.sort(function(a, b) { return a.word.localeCompare(b.word); });
+      } else if (appState.browseSort === `unmastered`) {
+        list.sort(function(a, b) {
+          const aDone = appState.masteredIds.indexOf(a.id) !== -1 ? 1 : 0;
+          const bDone = appState.masteredIds.indexOf(b.id) !== -1 ? 1 : 0;
+          if (aDone !== bDone) return aDone - bDone;
+          return a.id - b.id;
+        });
+      } else {
+        list.sort(function(a, b) { return a.id - b.id; });
+      }
+
+      const emptyEl = document.getElementById(`browse-empty`);
+      const container = document.getElementById(`browse-container`);
+      if (!emptyEl || !container) return;
+
+      if (list.length === 0) {
+        emptyEl.classList.remove(`is-hidden`);
+        container.innerHTML = ``;
+        return;
+      }
+
+      emptyEl.classList.add(`is-hidden`);
+
+      function buildEntryCard(item) {
+        const isBm = appState.bookmarkedIds.indexOf(item.id) !== -1;
+        const isDone = appState.masteredIds.indexOf(item.id) !== -1;
+        const partBadge = item.part === 1
+          ? `<span class="tag tag-part1">高頻常考</span>`
+          : `<span class="tag tag-part2">魔王級</span>`;
+
+        return `<article class="entry-card">
+          <div class="entry-top">
+            <div class="entry-word-row">
+              <span class="label">#${item.id}</span>
+              <span class="entry-word">${item.word}</span>
+              <span class="pos-shift">${item.posShift}</span>
+              ${partBadge}
+              <span class="tag tag-source">${item.sourceTag}</span>
+            </div>
+            <div class="entry-actions">
+              <button type="button" class="icon-action-btn" onclick="speakWord('${item.word}')" aria-label="朗讀 ${item.word}">發音</button>
+              <button type="button" class="icon-action-btn ${isBm ? `is-saved` : ``}" onclick="toggleBookmarkById(${item.id})">${isBm ? `★ 已收藏` : `☆ 收藏`}</button>
+              <button type="button" class="icon-action-btn ${isDone ? `is-done` : ``}" onclick="toggleMasteredById(${item.id})">${isDone ? `✓ 已熟記` : `✓ 熟記`}</button>
+            </div>
+          </div>
+
+          <div class="meaning-grid">
+            <div class="meaning-box">
+              <div class="label">常見字義</div>
+              <div class="meaning-text" style="font-size: 1rem;">${item.commonMeaning}</div>
+            </div>
+            <div class="meaning-box is-extended">
+              <div class="label">大考延伸字義</div>
+              <div class="meaning-text" style="font-size: 1rem;">${item.extendedMeaning}</div>
+            </div>
+          </div>
+
+          <div class="collocation-list">
+            ${item.collocations.map(function(c) { return `<span class="colloc-pill">${c}</span>`; }).join(``)}
+          </div>
+
+          <div class="example-callout">
+            <p class="example-en">${item.exampleEn}</p>
+            <p class="example-zh">${item.exampleZh}</p>
+            <p class="clue-note">${item.clueNote}</p>
+          </div>
+        </article>`;
+      }
+
+      if (appState.browseSort === `default` && appState.partFilter === `all` && !query) {
+        const part1List = list.filter(function(w) { return w.part === 1; });
+        const part2List = list.filter(function(w) { return w.part === 2; });
+        let html = ``;
+        if (part1List.length > 0) {
+          html += `<div class="browser-section-header">
+            <h2 class="section-heading">第一部分：<strong>高頻常考一字多義</strong></h2>
+            <span class="label">共 ${part1List.length} 字</span>
+          </div>
+          <div class="browser-list" style="margin-top: var(--space-md);">${part1List.map(buildEntryCard).join(``)}</div>`;
+        }
+        if (part2List.length > 0) {
+          html += `<div class="browser-section-header" style="margin-top: var(--space-xl);">
+            <h2 class="section-heading">第二部分：<strong>冷僻／魔王級一字多義</strong></h2>
+            <span class="label">共 ${part2List.length} 字（詞性轉換與低答對率陷阱）</span>
+          </div>
+          <div class="browser-list" style="margin-top: var(--space-md);">${part2List.map(buildEntryCard).join(``)}</div>`;
+        }
+        container.innerHTML = html;
+      } else {
+        container.innerHTML = `<div class="browser-list">${list.map(buildEntryCard).join(``)}</div>`;
+      }
+    }
+
+    function renderAll() {
+      renderStats();
+      renderModeAndFilters();
+      if (appState.mode === `flashcard`) renderFlashcard();
+      if (appState.mode === `quiz`) renderQuiz();
+      if (appState.mode === `browse`) renderBrowse();
+    }
+
+    // ==================== Event Handlers (Hoisted) ====================
+    function setMode(mode) {
+      appState.mode = mode;
+      renderAll();
+      saveState();
+    }
+
+    function setPartFilter(part) {
+      appState.partFilter = part;
+      appState.flashcardIndex = 0;
+      appState.quizIndex = 0;
+      appState.isFlipped = false;
+      appState.showQuizHint = false;
+      if (appState.quizShuffled) {
+        appState.quizOrder = buildShuffledOrder(getFilteredWords());
+      }
+      renderAll();
+      saveState();
+    }
+
+    function flipCard() {
+      appState.isFlipped = !appState.isFlipped;
+      renderFlashcard();
+      saveState();
+    }
+
+    function handleCardTap(event) {
+      if (event && event.target && event.target.closest(`button`)) return;
+      flipCard();
+    }
+
+    function handleCardKey(event) {
+      if (!event) return;
+      if (event.key === ` ` || event.key === `Enter`) {
+        event.preventDefault();
+        flipCard();
+      } else if (event.key === `ArrowRight`) {
+        nextCard();
+      } else if (event.key === `ArrowLeft`) {
+        prevCard();
+      }
+    }
+
+    function nextCard() {
+      const list = getFilteredWords();
+      if (list.length === 0) return;
+      appState.flashcardIndex = (appState.flashcardIndex + 1) % list.length;
+      appState.isFlipped = false;
+      renderFlashcard();
+      saveState();
+    }
+
+    function prevCard() {
+      const list = getFilteredWords();
+      if (list.length === 0) return;
+      appState.flashcardIndex = (appState.flashcardIndex - 1 + list.length) % list.length;
+      appState.isFlipped = false;
+      renderFlashcard();
+      saveState();
+    }
+
+    function jumpToCard(idxStr) {
+      appState.flashcardIndex = Number(idxStr) || 0;
+      appState.isFlipped = false;
+      renderFlashcard();
+      saveState();
+    }
+
+    function toggleBookmarkById(id) {
+      const idx = appState.bookmarkedIds.indexOf(id);
+      if (idx === -1) {
+        appState.bookmarkedIds.push(id);
+        showToast(`已加入收藏待複習清單。`);
+      } else {
+        appState.bookmarkedIds.splice(idx, 1);
+        showToast(`已從收藏清單移出。`);
+      }
+      renderAll();
+      saveState();
+    }
+
+    function toggleMasteredById(id) {
+      const idx = appState.masteredIds.indexOf(id);
+      if (idx === -1) {
+        appState.masteredIds.push(id);
+        showToast(`已標記為熟記！`);
+      } else {
+        appState.masteredIds.splice(idx, 1);
+        showToast(`已取消熟記標記。`);
+      }
+      renderAll();
+      saveState();
+    }
+
+    function toggleCurrentBookmark() {
+      const list = getFilteredWords();
+      const item = list[appState.flashcardIndex];
+      if (item) toggleBookmarkById(item.id);
+    }
+
+    function toggleCurrentMastered() {
+      const list = getFilteredWords();
+      const item = list[appState.flashcardIndex];
+      if (item) toggleMasteredById(item.id);
+    }
+
+    function jumpToCurrentWordQuiz() {
+      const fcList = getFilteredWords();
+      const item = fcList[appState.flashcardIndex];
+      if (!item) return;
+      appState.mode = `quiz`;
+      const qList = getQuizList();
+      const foundIdx = qList.findIndex(function(w) { return w.id === item.id; });
+      if (foundIdx !== -1) appState.quizIndex = foundIdx;
+      appState.showQuizHint = false;
+      renderAll();
+      saveState();
+    }
+
+    function jumpToCurrentWordCard() {
+      const qList = getQuizList();
+      const item = qList[appState.quizIndex];
+      if (!item) return;
+      appState.mode = `flashcard`;
+      const fcList = getFilteredWords();
+      const foundIdx = fcList.findIndex(function(w) { return w.id === item.id; });
+      if (foundIdx !== -1) appState.flashcardIndex = foundIdx;
+      appState.isFlipped = true;
+      renderAll();
+      saveState();
+    }
+
+    function selectQuizOption(optionIndex) {
+      const list = getQuizList();
+      const item = list[appState.quizIndex];
+      if (!item) return;
+      const isCorrect = optionIndex === item.quiz.answer;
+      appState.quizResults[item.id] = {
+        selected: optionIndex,
+        correct: isCorrect
+      };
+      if (!isCorrect && appState.bookmarkedIds.indexOf(item.id) === -1) {
+        appState.bookmarkedIds.push(item.id);
+        showToast(`答錯已自動收錄至「收藏／錯題」以便通勤複習。`);
+      } else if (isCorrect) {
+        showToast(`作答正確！已記錄成績。`);
+      }
+      renderAll();
+      saveState();
+    }
+
+    function nextQuiz() {
+      const list = getQuizList();
+      if (list.length === 0) return;
+      appState.quizIndex = (appState.quizIndex + 1) % list.length;
+      appState.showQuizHint = false;
+      renderQuiz();
+      saveState();
+    }
+
+    function prevQuiz() {
+      const list = getQuizList();
+      if (list.length === 0) return;
+      appState.quizIndex = (appState.quizIndex - 1 + list.length) % list.length;
+      appState.showQuizHint = false;
+      renderQuiz();
+      saveState();
+    }
+
+    function jumpToQuiz(idxStr) {
+      appState.quizIndex = Number(idxStr) || 0;
+      appState.showQuizHint = false;
+      renderQuiz();
+      saveState();
+    }
+
+    function toggleQuizOrder() {
+      appState.quizShuffled = !appState.quizShuffled;
+      if (appState.quizShuffled) {
+        appState.quizOrder = buildShuffledOrder(getFilteredWords());
+      } else {
+        appState.quizOrder = [];
+      }
+      appState.quizIndex = 0;
+      appState.showQuizHint = false;
+      renderQuiz();
+      saveState();
+    }
+
+    function toggleQuizHint() {
+      appState.showQuizHint = !appState.showQuizHint;
+      renderQuiz();
+      saveState();
+    }
+
+    function toggleQuizBookmark() {
+      const list = getQuizList();
+      const item = list[appState.quizIndex];
+      if (item) toggleBookmarkById(item.id);
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      renderBrowse();
+    }
+
+    function handleSortChange(val) {
+      appState.browseSort = val;
+      renderBrowse();
+      saveState();
+    }
+
+    function clearBrowseFilters() {
+      appState.searchQuery = ``;
+      appState.partFilter = `all`;
+      const input = document.getElementById(`browse-search`);
+      if (input) input.value = ``;
+      renderAll();
+      saveState();
+    }
+
+    function speakWord(word) {
+      if (typeof window !== `undefined` && `speechSynthesis` in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(word);
+          utter.lang = `en-US`;
+          utter.rate = 0.92;
+          window.speechSynthesis.speak(utter);
+          showToast(`正在朗讀：${word}`);
+        } catch (err) {
+          showToast(`目前裝置不支援語音朗讀功能。`);
+        }
+      } else {
+        showToast(`目前瀏覽器未提供語音朗讀 API。`);
+      }
+    }
+
+    function speakCurrentWord(event) {
+      if (event) event.stopPropagation();
+      const list = getFilteredWords();
+      const item = list[appState.flashcardIndex];
+      if (item) speakWord(item.word);
+    }
+
+    function exportReviewSheet() {
+      const targets = VOCAB_DATA.filter(function(item) {
+        const isBm = appState.bookmarkedIds.indexOf(item.id) !== -1;
+        const res = appState.quizResults[item.id];
+        return isBm || (res && !res.correct);
+      });
+      const exportList = targets.length > 0 ? targets : VOCAB_DATA;
+      const headerLine = targets.length > 0
+        ? `【學測英文一字多義：個人收藏與錯題複習單（共 ${targets.length} 字）】\n\n`
+        : `【學測英文一字多義：全 50 字通勤精華複習單】\n\n`;
+
+      const lines = exportList.map(function(w, i) {
+        const cleanEn = w.exampleEn.replace(/<\/?mark>/g, ``);
+        return `${i + 1}. ${w.word} (${w.posShift}) [${w.sourceTag}]\n` +
+               `   常見義：${w.commonMeaning}\n` +
+               `   大考義：${w.extendedMeaning}\n` +
+               `   搭配詞：${w.collocations.join(`, `)}\n` +
+               `   例句：${cleanEn}\n` +
+               `   中譯：${w.exampleZh}\n`;
+      }).join(`\n`);
+
+      const content = headerLine + lines;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `gsat-polysemy-notes.txt`
+        });
+        showToast(`已匯出複習筆記檔案！`);
+      } else {
+        showToast(`目前環境不支援直接匯出檔案。`);
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清空所有紀錄`;
+        showToast(`注意：這將會清空您的熟記、收藏與測驗作答紀錄。`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重置學習紀錄`;
+      appState.masteredIds = [];
+      appState.bookmarkedIds = [];
+      appState.quizResults = {};
+      appState.flashcardIndex = 0;
+      appState.quizIndex = 0;
+      appState.isFlipped = false;
+      appState.showQuizHint = false;
+      renderAll();
+      saveState();
+      showToast(`已重置全部學習紀錄。`);
+    }
+
+    // ==================== Touch Swipe Support ====================
+    function setupSwipeGestures() {
+      const fcBox = document.getElementById(`flashcard-box`);
+      if (fcBox) {
+        fcBox.addEventListener(`touchstart`, function(e) {
+          if (e.changedTouches && e.changedTouches[0]) {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+          }
+        }, { passive: true });
+        fcBox.addEventListener(`touchend`, function(e) {
+          if (e.changedTouches && e.changedTouches[0]) {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            const dy = e.changedTouches[0].screenY - touchStartY;
+            if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+              if (dx < 0) nextCard();
+              else prevCard();
+            }
+          }
+        }, { passive: true });
+      }
+    }
+
+    // ==================== Initialization ====================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.mode) appState.mode = saved.mode;
+            if (saved.partFilter) appState.partFilter = saved.partFilter;
+            if (typeof saved.flashcardIndex === `number`) appState.flashcardIndex = saved.flashcardIndex;
+            if (typeof saved.isFlipped === `boolean`) appState.isFlipped = saved.isFlipped;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (typeof saved.quizShuffled === `boolean`) appState.quizShuffled = saved.quizShuffled;
+            if (Array.isArray(saved.quizOrder)) appState.quizOrder = saved.quizOrder;
+            if (saved.browseSort) appState.browseSort = saved.browseSort;
+            if (Array.isArray(saved.masteredIds)) appState.masteredIds = saved.masteredIds;
+            if (Array.isArray(saved.bookmarkedIds)) appState.bookmarkedIds = saved.bookmarkedIds;
+            if (saved.quizResults && typeof saved.quizResults === `object`) appState.quizResults = saved.quizResults;
+          }
+        } catch (err) {
+          // Continue with clean initial state
+        }
+      }
+
+      const sortSel = document.getElementById(`browse-sort`);
+      if (sortSel) sortSel.value = appState.browseSort;
+
+      setupSwipeGestures();
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
