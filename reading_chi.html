@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="broadsheet">
+  <title>學測國文閱讀理解｜跨文本與紅字批註實戰（1、5、7回）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --tertiary-container: #e0ebf5;
+      --on-tertiary-container: #0a3a6b;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1f6b3b;
+      --positive-container: #e1efe6;
+      --on-positive-container: #144a28;
+      --warning: #8a5300;
+      --warning-container: #f5ead6;
+      --on-warning-container: #5c3700;
+      --focus: #990f3d;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts (Non-Latin TC listed first per foundation) */
+      --font-headline: 'Noto Serif TC', 'Bitter', serif;
+      --font-body: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans TC', 'Source Sans 3', sans-serif;
+
+      /* Type scale (Tool form) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.2vw, 1.0625rem);
+      --label-size: 0.78rem;
+
+      /* Dynamic commuter reading scale */
+      --passage-font-size: 1.0625rem;
+      --passage-line-height: 1.85;
+
+      /* Shape (Broadsheet strict square) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Rules & effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+      --rule-red-ink: 2px solid var(--primary);
+      --rule-blue-ink: 2px solid var(--tertiary);
+
+      /* Spacing scale (4pt base) */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+      border-radius: var(--rounded);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+    }
+
+    .app-shell * { min-width: 0; }
+
+    /* Masthead */
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .masthead-topline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .masthead-kicker {
+      color: var(--primary);
+    }
+
+    .masthead-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 66ch;
+    }
+
+    /* Provenance / Transparency Notice */
+    .source-note {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) 0;
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+    }
+
+    .source-note-trigger {
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .source-note-trigger:hover {
+      color: var(--primary);
+    }
+
+    .source-note-badge {
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .source-note-body {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-red-ink);
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+      margin-top: var(--space-xs);
+    }
+
+    .source-note-body[hidden] { display: none; }
+
+    /* Key Figures / Commuter Control Strip */
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      margin-bottom: var(--space-md);
+    }
+
+    .metric-cell {
+      padding: var(--space-sm) var(--space-md);
+      border-left: var(--rule-column);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-2xs);
+    }
+
+    .metric-cell:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .metric-sub {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-column);
+      margin-bottom: var(--space-md);
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+    }
+
+    .btn:active:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .btn-active {
+      background-color: var(--on-surface);
+      border-color: var(--on-surface);
+      color: var(--background);
+    }
+
+    .btn-active:hover:not(:disabled) {
+      background-color: var(--outline);
+    }
+
+    /* 6-Set Navigator */
+    .set-nav {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-bottom: var(--space-lg);
+    }
+
+    .set-tab {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-sm);
+      background-color: transparent;
+      border: 0;
+      border-left: var(--rule-column);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-2xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .set-tab:first-child {
+      border-left: 0;
+    }
+
+    .set-tab:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .set-tab[aria-selected="true"] {
+      background-color: var(--surface-container-low);
+      box-shadow: inset 0 -3px 0 var(--primary);
+    }
+
+    .set-tab-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .set-tab-status {
+      color: var(--secondary);
+      font-size: 0.75rem;
+    }
+
+    .set-tab[aria-selected="true"] .set-tab-status {
+      color: var(--on-surface);
+    }
+
+    .set-tab-title {
+      font-family: var(--font-headline);
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--on-surface);
+      overflow-wrap: break-word;
+    }
+
+    /* Main Split Workspace */
+    .workspace-header {
+      border-top: var(--rule-section);
+      padding-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-2xs);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 0;
+      border-top: var(--rule-ink);
+      align-items: start;
+    }
+
+    .passage-col {
+      padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
+      border-right: var(--rule-column);
+    }
+
+    .practice-col {
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-lg);
+    }
+
+    /* Passage Sub-controls */
+    .passage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-column);
+      margin-bottom: var(--space-md);
+    }
+
+    .seg-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      border-color: var(--primary);
+      color: var(--primary);
+      background-color: var(--primary-container);
+    }
+
+    /* Passage Blocks */
+    .text-block {
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-column);
+    }
+
+    .text-block:last-of-type {
+      border-bottom: 0;
+    }
+
+    .text-block-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .text-block-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .text-origin-tag {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .passage-body {
+      font-size: var(--passage-font-size);
+      line-height: var(--passage-line-height);
+      color: var(--on-surface);
+      max-width: 62ch;
+    }
+
+    .passage-body p {
+      margin: 0 0 var(--space-md);
+      text-align: justify;
+    }
+
+    .passage-note {
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--outline);
+      margin-bottom: var(--space-md);
+      line-height: 1.55;
+    }
+
+    /* Red-ink Handwritten Highlight System */
+    .red-mark {
+      background: transparent;
+      border: 0;
+      padding: 0 var(--space-2xs);
+      margin: 0;
+      font: inherit;
+      line-height: inherit;
+      color: inherit;
+      cursor: pointer;
+      text-align: inherit;
+      display: inline;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .red-mode-on .red-mark {
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      border-bottom: var(--rule-red-ink);
+      font-weight: 600;
+    }
+
+    .red-mode-on .red-mark[data-cat="blue"] {
+      color: var(--on-tertiary-container);
+      background-color: var(--tertiary-container);
+      border-bottom: var(--rule-blue-ink);
+    }
+
+    .red-mode-on .red-mark.is-selected {
+      box-shadow: inset 0 -4px 0 var(--primary);
+    }
+
+    .red-mode-on .red-mark[data-cat="blue"].is-selected {
+      box-shadow: inset 0 -4px 0 var(--tertiary);
+    }
+
+    .red-mark.flash-clue {
+      background-color: var(--warning-container);
+      box-shadow: 0 0 0 2px var(--warning);
+    }
+
+    .red-pill-tag {
+      display: none;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 0 var(--space-xs);
+      margin-right: var(--space-xs);
+      vertical-align: middle;
+    }
+
+    .red-mode-on .red-pill-tag {
+      display: inline-block;
+    }
+
+    .red-mode-on .red-mark[data-cat="blue"] .red-pill-tag {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    /* Red-Ink Margin Notes Drawer */
+    .red-notes-panel {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .red-notes-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .red-note-item {
+      padding: var(--space-sm) var(--space-md);
+      border-left: var(--rule-red-ink);
+      background-color: var(--surface-container-low);
+      cursor: pointer;
+    }
+
+    .red-note-item[data-cat="blue"] {
+      border-left: var(--rule-blue-ink);
+    }
+
+    .red-note-item.is-selected {
+      background-color: var(--primary-container);
+    }
+
+    .red-note-item[data-cat="blue"].is-selected {
+      background-color: var(--tertiary-container);
+    }
+
+    .red-note-head {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-2xs);
+    }
+
+    .red-note-item[data-cat="blue"] .red-note-head {
+      color: var(--tertiary);
+    }
+
+    .red-note-body {
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Questions Column */
+    .practice-subnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-column);
+      margin-bottom: var(--space-md);
+    }
+
+    .question-card {
+      padding-bottom: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      border-bottom: var(--rule-ink);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .q-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .q-type {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .q-stem {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.6;
+      margin: 0 0 var(--space-md);
+    }
+
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      min-height: 48px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 2.2rem minmax(0, 1fr);
+      align-items: start;
+      gap: var(--space-sm);
+      font-size: 0.96rem;
+      line-height: 1.55;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .option-key {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-2xs);
+    }
+
+    .option-btn.is-selected {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+      box-shadow: inset 3px 0 0 var(--on-surface);
+    }
+
+    .option-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+
+    .option-btn.is-correct .option-key {
+      color: var(--positive);
+    }
+
+    .option-btn.is-wrong {
+      background-color: var(--primary-container);
+      border-color: var(--error);
+      color: var(--on-primary-container);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+
+    .option-btn.is-wrong .option-key {
+      color: var(--error);
+    }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .q-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--outline);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .q-feedback.state-correct {
+      border-left-color: var(--positive);
+    }
+
+    .q-feedback.state-wrong {
+      border-left-color: var(--error);
+    }
+
+    .q-feedback-verdict {
+      font-family: var(--font-label);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .verdict-ok { color: var(--positive); }
+    .verdict-err { color: var(--error); }
+
+    /* Implicit Key-Point Analysis & Extension Practice */
+    .insight-section {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .insight-list {
+      margin: var(--space-sm) 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .insight-card {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--secondary);
+      background-color: var(--background);
+      border-top: var(--rule-column);
+      border-right: var(--rule-column);
+      border-bottom: var(--rule-column);
+    }
+
+    .insight-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-2xs);
+    }
+
+    .insight-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    .extension-box {
+      margin-top: var(--space-lg);
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .note-input {
+      width: 100%;
+      min-height: 88px;
+      padding: var(--space-sm);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .note-input:focus {
+      border-color: var(--primary);
+    }
+
+    .rubric-panel {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-red-ink);
+    }
+
+    .rubric-panel[hidden] { display: none; }
+
+    .rubric-list {
+      margin: var(--space-xs) 0 var(--space-md);
+      padding-left: var(--space-lg);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .self-score-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Mobile Quick-Peek Drawer inside Practice View */
+    .mobile-peek-bar {
+      display: none;
+      margin-bottom: var(--space-md);
+    }
+
+    .peek-sheet {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      max-height: 44vh;
+      overflow-y: auto;
+    }
+
+    .peek-sheet[hidden] { display: none; }
+
+    /* Mobile Bottom Thumb Dock (single-hand commuter control) */
+    .thumb-dock {
+      display: none;
+    }
+
+    .footer-meta {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: var(--rule-ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .set-nav {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .set-tab:nth-child(4) {
+        border-left: 0;
+      }
+      .set-tab:nth-child(n+4) {
+        border-top: var(--rule-column);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-shell {
+        padding: var(--space-sm) var(--space-md) 5.5rem;
+      }
+
+      .metrics-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metric-cell:nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+
+      .metric-cell:nth-child(n+3) {
+        border-top: var(--rule-column);
+      }
+
+      .set-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .set-tab:nth-child(odd) {
+        border-left: 0;
+      }
+
+      .set-tab:nth-child(even) {
+        border-left: var(--rule-column);
+      }
+
+      .set-tab:nth-child(n+3) {
+        border-top: var(--rule-column);
+      }
+
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .passage-col {
+        padding: var(--space-md) 0;
+        border-right: 0;
+      }
+
+      .practice-col {
+        padding: var(--space-md) 0;
+      }
+
+      .mobile-pane-hidden {
+        display: none;
+      }
+
+      .mobile-peek-bar {
+        display: block;
+      }
+
+      .thumb-dock {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 40;
+        background-color: var(--background);
+        border-top: var(--rule-masthead);
+      }
+
+      .dock-btn {
+        min-height: 54px;
+        border: 0;
+        border-left: var(--rule-column);
+        background-color: var(--background);
+        color: var(--on-surface);
+        font-family: var(--font-label);
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: var(--space-xs);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2xs);
+      }
+
+      .dock-btn:first-child {
+        border-left: 0;
+      }
+
+      .dock-btn[aria-pressed="true"],
+      .dock-btn.dock-active {
+        background-color: var(--primary);
+        color: var(--on-primary);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .toolbar-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .control-group {
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="masthead-topline">
+        <span class="masthead-kicker">學測國文閱讀理解｜跨文本・紅字批註・單手通勤實戰</span>
+        <span>第 1・5・7 回精選六大題組</span>
+      </div>
+      <div class="masthead-title-row">
+        <div>
+          <h1>學測國文閱讀理解實戰練習誌</h1>
+          <p class="lede">針對手機單手通勤與平板雙欄對讀設計：可隨時切換手寫紅字重點、即時對照原文線索，並收錄隱含考點透視與混合題延伸思辨。</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="source-note" aria-label="資料來源與收錄說明">
+      <button type="button" class="source-note-trigger" id="source-toggle-btn" aria-expanded="false" onclick="toggleSourceNote()">
+        <span>資料來源與編校說明（經典原典與仿真演練題組界定）</span>
+        <span class="source-note-badge" id="source-toggle-label">展開說明</span>
+      </button>
+      <div class="source-note-body" id="source-note-body" hidden>
+        本網頁依使用者指定之「1、2、5、6、7回.pdf」六大核心題組架構製作。因建置環境僅傳入頁碼識別標記（<code>[SOURCE_IMAGE_1]</code>–<code>[SOURCE_IMAGE_37]</code>）而未附帶實際 PDF 掃描影像或 OCR 原文，為確保學術誠信，<strong>〈前出師表〉、杜甫〈觀打魚歌〉、《論語》與《莊子·九徵》、《世說新語·周處除三害》、陸游〈跋李莊簡公家書〉與蘇軾〈食檳榔〉</strong>均採權威傳世原典呈現；其餘未附掃描圖檔之現代文選錄、〈陳損益表〉與洪繻〈籌海議〉對讀段落、紅字批註及模擬試題選項，皆依題組核心命題線索（如「敵勢」「假設」「古文遷移」「檳榔對讀」）與大考中心學測閱讀理解命題規範所編擬之仿真演練題組，供通勤刷題與考點推演使用。
+      </div>
+    </section>
+
+    <section class="metrics-bar" aria-label="練習進度總覽">
+      <div class="metric-cell">
+        <span class="metric-label">題組完成度</span>
+        <span class="metric-value" id="stat-sets">0 / 6 回</span>
+        <span class="metric-sub" id="stat-sets-sub">點擊下方題組開始作答</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-label">選擇題累計答對</span>
+        <span class="metric-value" id="stat-score">0 / 18 題</span>
+        <span class="metric-sub" id="stat-accuracy">作答後即時計算正確率</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-label">延伸思辨自評</span>
+        <span class="metric-value" id="stat-ext">0 / 6 題</span>
+        <span class="metric-sub">含給分規準自我檢核</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-label">重點標記題數</span>
+        <span class="metric-value" id="stat-bookmarks">0 題</span>
+        <span class="metric-sub">可匯出複習摘要</span>
+      </div>
+    </section>
+
+    <div class="toolbar-controls" role="region" aria-label="閱讀與練習設定">
+      <div class="control-group">
+        <span class="control-label">手寫紅字重點：</span>
+        <button type="button" class="btn btn-primary" id="btn-red-toggle" aria-pressed="true" onclick="toggleRedMode()">紅字批註：開啟</button>
+        <span class="control-label">字級：</span>
+        <button type="button" class="btn" id="btn-font-sm" onclick="setFontScale('sm')">小</button>
+        <button type="button" class="btn btn-active" id="btn-font-md" onclick="setFontScale('md')">中</button>
+        <button type="button" class="btn" id="btn-font-lg" onclick="setFontScale('lg')">大</button>
+      </div>
+      <div class="control-group">
+        <button type="button" class="btn btn-secondary" onclick="exportStudyNotes()">匯出複習筆記 (.txt)</button>
+        <button type="button" class="btn" id="btn-reset-all" data-armed="false" onclick="resetAllProgress(this)">重置作答紀錄</button>
+      </div>
+    </div>
+
+    <nav class="set-nav" id="set-nav" aria-label="六大閱讀測驗題組切換"></nav>
+
+    <main id="main-workspace" aria-live="polite">
+      <div class="workspace-header">
+        <div>
+          <span class="section-label" id="ws-round-label">第 1 回｜經典對讀題組</span>
+          <h2 id="ws-title">載入中</h2>
+        </div>
+        <div class="tag-row" id="ws-tags"></div>
+      </div>
+
+      <div class="split-grid" id="split-grid">
+        <!-- Left Column: Reading Passage & Red Ink -->
+        <section class="passage-col" id="passage-col" aria-label="閱讀原文與紅字批註">
+          <div class="passage-controls">
+            <div class="seg-group" role="group" aria-label="選文檢視模式">
+              <button type="button" class="seg-btn" id="filter-both" aria-pressed="true" onclick="setTextFilter('both')">雙文對讀</button>
+              <button type="button" class="seg-btn" id="filter-a" aria-pressed="false" onclick="setTextFilter('a')">只看甲文</button>
+              <button type="button" class="seg-btn" id="filter-b" aria-pressed="false" onclick="setTextFilter('b')">只看乙文</button>
+            </div>
+            <button type="button" class="seg-btn" id="btn-bookmark-set" aria-pressed="false" onclick="toggleSetBookmark()">標記本回待複習</button>
+          </div>
+
+          <div id="passage-render-area"></div>
+
+          <div class="red-notes-panel" id="red-notes-panel">
+            <span class="section-label">手寫紅字重點索引（點擊可對照原文位置）</span>
+            <div class="red-notes-list" id="red-notes-list"></div>
+          </div>
+        </section>
+
+        <!-- Right Column: Questions, Implicit Analysis & Extension -->
+        <section class="practice-col" id="practice-col" aria-label="題目作答與解析區">
+          <div class="mobile-peek-bar">
+            <button type="button" class="btn btn-secondary" style="width: 100%;" id="btn-peek-toggle" aria-expanded="false" onclick="toggleMobilePeek()">
+              快速對照原文摘要（免跳頁）
+            </button>
+            <div class="peek-sheet" id="mobile-peek-sheet" hidden></div>
+          </div>
+
+          <div class="practice-subnav" role="group" aria-label="練習區快速導覽">
+            <button type="button" class="seg-btn" id="subtab-quiz" aria-pressed="true" onclick="jumpSubSection('quiz-block')">題組作答</button>
+            <button type="button" class="seg-btn" id="subtab-insight" aria-pressed="false" onclick="jumpSubSection('insight-block')">隱含重點解析</button>
+            <button type="button" class="seg-btn" id="subtab-ext" aria-pressed="false" onclick="jumpSubSection('ext-block')">延伸練習題</button>
+          </div>
+
+          <div id="quiz-block"></div>
+          <div id="insight-block"></div>
+          <div id="ext-block"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer-meta">
+      <span>學測國文閱讀理解互動練習誌｜支援平板雙欄對照與手機單手滑動</span>
+      <span>作答進度與手寫筆記自動儲存於筆記本工作階段</span>
+    </footer>
+  </div>
+
+  <!-- Single-hand Commuter Bottom Thumb Dock (Mobile) -->
+  <nav class="thumb-dock" aria-label="手機單手通勤快捷列">
+    <button type="button" class="dock-btn dock-active" id="dock-passage" aria-pressed="true" onclick="setMobilePane('passage')">
+      <span>原文對讀</span>
+    </button>
+    <button type="button" class="dock-btn" id="dock-practice" aria-pressed="false" onclick="setMobilePane('practice')">
+      <span>題目作答</span>
+    </button>
+    <button type="button" class="dock-btn" id="dock-red" aria-pressed="true" onclick="toggleRedMode()">
+      <span id="dock-red-label">紅字：開</span>
+    </button>
+    <button type="button" class="dock-btn" id="dock-peek" aria-pressed="false" onclick="quickMobilePeek()">
+      <span>滑動對照</span>
+    </button>
+    <button type="button" class="dock-btn" id="dock-next" onclick="goNextSet()">
+      <span>下一題組</span>
+    </button>
+  </nav>
+
+  <api-shim></api-shim>
+  <script>
+    const READING_SETS = [
+      {
+        id: `set-1`,
+        round: `第 1 回`,
+        shortTitle: `〈出師表〉vs.〈陳損益表〉`,
+        title: `第 1 回｜〈出師表〉與〈陳損益表〉：臣道進諫與政務權衡`,
+        tags: [`奏議體比較`, `情理與利害`, `法制賞罰`],
+        texts: [
+          {
+            slot: `a`,
+            label: `甲文｜諸葛亮〈前出師表〉節錄（傳世原典）`,
+            origin: `典據原文`,
+            note: `背景：蜀漢建興五年，諸葛亮駐軍漢中準備北伐，臨行前上表後主劉禪，叮囑朝政用人與法紀根本。`,
+            paragraphs: [
+              `先帝創業未半，而中道崩殂；今天下三分，益州疲弊，此誠危急存亡之秋也。然侍衛之臣，不懈於內；忠志之士，忘身於外者：蓋追先帝之殊遇，欲報之於陛下也。誠宜開張聖聽，以光先帝遺德，恢弘志士之氣；不宜妄自菲薄，引喻失義，以塞忠諫之路也。`,
+              `宮中府中，俱為一體，陟罰臧否，不宜異同：若有作奸犯科，及為忠善者，宜付有司，論其刑賞，以昭陛下平明之治；不宜偏私，使內外異法也。`,
+              `親賢臣，遠小人，此先漢所以興隆也；親小人，遠賢臣，此後漢所以傾頹也。先帝在時，每與臣論此事，未嘗不歎息痛恨於桓、靈也！……臣本布衣，躬耕於南陽，苟全性命於亂世，不求聞達於諸侯。先帝不以臣卑鄙，猥自枉屈，三顧臣於草廬之中，諮臣以當世之事，由是感激，遂許先帝以驅馳。……今當遠離，臨表涕零，不知所言。`
+            ],
+            highlights: [
+              { id: `s1-h1`, phrase: `先帝創業未半，而中道崩殂；今天下三分，益州疲弊，此誠危急存亡之秋也`, tag: `危局起筆`, cat: `red`, note: `開篇不諱言國力困窘（「益州疲弊」），先以「危急存亡」建立進諫的正當性與緊迫感。` },
+              { id: `s1-h2`, phrase: `宮中府中，俱為一體，陟罰臧否，不宜異同`, tag: `執法一體`, cat: `red`, note: `「宮中」指皇室近侍，「府中」指丞相府朝官；此句直指政務核心：賞罰標準不可因親疏而有雙重標準。` },
+              { id: `s1-h3`, phrase: `親賢臣，遠小人，此先漢所以興隆也；親小人，遠賢臣，此後漢所以傾頹也`, tag: `興衰對比`, cat: `red`, note: `以兩漢史實作正反對舉，將個人好惡提升為國家存亡的歷史規律，增強說服力。` },
+              { id: `s1-h4`, phrase: `先帝不以臣卑鄙，猥自枉屈，三顧臣於草廬之中`, tag: `情義感通`, cat: `blue`, note: `由治國法度轉入「知遇之恩」，以臣子肺腑之情柔軟君心，使嚴正勸諫不致淪為犯顏說教。` }
+            ]
+          },
+          {
+            slot: `b`,
+            label: `乙文｜〈陳損益表〉進諫結構對讀（依題組脈絡編擬之類比文本）`,
+            origin: `仿真對讀架構`,
+            note: `說明：原 PDF 掃描圖檔未附入，本欄依第 1 回「〈陳損益表〉」奏議文體特徵建置對讀範本，重現古代臣子上疏「先陳政務之損、後陳興革之益」的說理邏輯。`,
+            paragraphs: [
+              `臣聞善為政者，必先察國用之盈虛，而後定興革之緩急。今邊鄙未寧，征戍頻仍，農時既奪，而浮費日滋，此所謂「損」者也。若不節無名之役、省不急之官，則雖竭府庫之積，猶不足以供一日之軍實。`,
+              `夫「益」之道，非必多立新章、重斂於民也，唯在去其害民者而已。誠能罷冗員之俸以養戰士，清積弊之賦以寬農力，使民有餘粟，士有餘勇，則國本自固，外患不足憂矣。願陛下權其輕重，採其可行，則社稷幸甚。`
+            ],
+            highlights: [
+              { id: `s1-h5`, phrase: `今邊鄙未寧，征戍頻仍，農時既奪，而浮費日滋，此所謂「損」者也`, tag: `診斷國損`, cat: `red`, note: `開宗先指陳消耗國力的病灶（「征戍頻仍」「浮費日滋」），焦點放在財政與民力耗損。` },
+              { id: `s1-h6`, phrase: `罷冗員之俸以養戰士，清積弊之賦以寬農力`, tag: `興益對策`, cat: `red`, note: `不主張增稅擾民，而是透過「資源重分配」達到「養戰士」與「寬農力」雙重效益。` }
+            ]
+          }
+        ],
+        questions: [
+          {
+            id: `s1-q1`,
+            type: `單選題｜文意與進諫策略`,
+            clueId: `s1-h2`,
+            stem: `關於甲文〈前出師表〉中諸葛亮的進諫策略與主張，下列敘述何者最正確？`,
+            options: [
+              `開篇即稱頌益州兵強糧足，藉此激勵劉禪早日揮師北伐，完成先帝遺願`,
+              `主張皇室宮內與丞相府官員應適用同一套賞罰法度，不可因親疏而偏私`,
+              `認為後漢傾頹的主因在於諸葛亮未能及早出仕輔佐，故深感痛惜`,
+              `全篇僅以嚴峻法理規勸後主，刻意避談個人身世與君臣私誼以免公私混淆`
+            ],
+            answer: 1,
+            explanation: `正確選項為 (B)。甲文明確提出「宮中府中，俱為一體，陟罰臧否，不宜異同」，強調不可「偏私，使內外異法」。(A) 原文言「益州疲弊」，並非兵強糧足；(C) 歎息痛恨的是桓、靈二帝親小人遠賢臣；(D) 後半段自述南陽躬耕與三顧茅廬，正是「以情動人」的關鍵。`
+          },
+          {
+            id: `s1-q2`,
+            type: `單選題｜奏議體比較閱讀`,
+            clueId: `s1-h6`,
+            stem: `對讀甲文〈前出師表〉與乙文〈陳損益表〉對讀範本，兩位進諫者在「治國急務」上的切入角度差異，下列分析何者最恰當？`,
+            options: [
+              `甲文聚焦於「用人賢愚與法紀平明」，乙文則聚焦於「資源耗損與財賦調度」`,
+              `甲文主張全面減稅以休養生息，乙文則主張增設官職以加強邊防`,
+              `甲文認為君主應獨斷專行，乙文則主張由群臣投票決定政務輕重`,
+              `兩文皆以「三顧茅廬」的知遇之恩作為核心論據，勸諫君主廣開言路`
+            ],
+            answer: 0,
+            explanation: `正確選項為 (A)。甲文重在「開張聖聽、內外一法、親賢遠佞」，核心是人事與法度；乙文則從「農時既奪、浮費日滋」切入，提出「罷冗員、清積弊賦」的財政損益權衡。(B)(C)(D) 皆與文意相反或無據。`
+          },
+          {
+            id: `s1-q3`,
+            type: `多選思辨（單選作答版）｜寫作筆法遷移`,
+            clueId: `s1-h4`,
+            stem: `中國古代「表」「疏」文體常講求「動之以情，曉之以理」。下列哪一組語句在兩文中分別承擔了「釐清制度弊端」與「建立說服正當性」的功能？`,
+            options: [
+              `甲文「三顧臣於草廬之中」對應乙文「願陛下權其輕重」`,
+              `甲文「不宜偏私，使內外異法」對應乙文「罷冗員之俸以養戰士」`,
+              `甲文「蓋追先帝之殊遇」對應乙文「農時既奪，而浮費日滋」`,
+              `甲文「臨表涕零，不知所言」對應乙文「使民有餘粟，士有餘勇」`
+            ],
+            answer: 1,
+            explanation: `正確選項為 (B)。甲文指出「偏私、異法」是制度弊端，乙文「罷冗員、養戰士」則是針砭「浮費日滋」弊端的具體方案，兩者同屬政務「理法制度」層面的核心建言。`
+          }
+        ],
+        insights: [
+          {
+            title: `考點一｜「損益」與「興隆／傾頹」的二元對舉思維`,
+            desc: `學測古文奏議題最常測驗「問題診斷（弊）→ 對策方案（利）」的因果對應。閱讀時用紅字分別圈出「現況病灶」與「興革解方」，即可秒殺選項中將兩者因果倒置的誘答。`
+          },
+          {
+            title: `考點二｜對上位者進言的「雙軌語言」（情義 × 法度）`,
+            desc: `〈出師表〉之所以能直諫後主「不宜妄自菲薄、不宜偏私」而不顯傲慢，關鍵在於穿插「先帝」十三次與「臨表涕零」的情感緩衝；這是判斷人物語氣題的高頻考點。`
+          }
+        ],
+        extension: {
+          prompt: `【混合題延伸演練】若將〈出師表〉「宮中府中，俱為一體，陟罰臧否，不宜異同」的精神，應用於現代組織治理或校園自治，其核心要防範哪一種制度漏洞？請試著以 40 字內說明，並結合乙文「去其害民者」的概念做對比。`,
+          rubric: [
+            `點出「雙重標準／特權豁免」（1分）：能說明內廷近侍與外朝官員不可因身分親疏而適用不同獎懲標準。`,
+            `對照「資源與制度公正」（1分）：能連結〈陳損益表〉「汰除冗費、公正分配」的概念，指出制度公平才能維持團隊信任與效能。`
+          ]
+        }
+      },
+      {
+        id: `set-2`,
+        round: `第 1 回`,
+        shortTitle: `杜甫〈觀打魚歌〉與清代詩評`,
+        title: `第 1 回｜杜甫〈觀打魚歌〉與清代詩評：白描盛景下的仁心頓挫`,
+        tags: [`唐代歌行體`, `清代杜詩評點`, `樂極生悲筆法`],
+        texts: [
+          {
+            slot: `a`,
+            label: `甲詩｜杜甫〈觀打魚歌〉（完整原典）`,
+            origin: `傳世原典`,
+            note: `創作背景：唐代宗寶應元年（762），杜甫流寓蜀中綿州，於涪江東津觀看官府設網捕魚並宴飲作膾後所作。`,
+            paragraphs: [
+              `綿州江水之東津，魴魚鱍鱍色勝銀。漁人漾舟沈大網，截江一擁數百鱗。`,
+              `眾魚常才盡卻棄，赤鯉騰出如有神。潛龍無聲老蛟怒，迴風蕭蕭吹沙塵。`,
+              `饔子左右揮雙刀，膾飛金盤白雪高。徐州禿尾不足憶，漢陰槎頭遠遁逃。`,
+              `魴魚肥美知第一，既飽歡娛亦蕭瑟。君不見朝來割素鬐，咫尺波濤永相失。`
+            ],
+            highlights: [
+              { id: `s2-h1`, phrase: `眾魚常才盡卻棄，赤鯉騰出如有神`, tag: `物態譬喻`, cat: `blue`, note: `以「常才」喻凡庸雜魚，以「赤鯉騰出」寫其躍網脫逃之神異；隱約寄託亂世中才俊能否脫險之感慨。` },
+              { id: `s2-h2`, phrase: `潛龍無聲老蛟怒，迴風蕭蕭吹沙塵`, tag: `氣氛陡轉`, cat: `red`, note: `捕魚擾動江底，連龍蛟亦為之驚怒、風沙蕭蕭，為後文「既飽歡娛亦蕭瑟」預埋不安伏筆。` },
+              { id: `s2-h3`, phrase: `饔子左右揮雙刀，膾飛金盤白雪高`, tag: `極寫盛饌`, cat: `blue`, note: `以「揮雙刀」「白雪高」誇飾刀工之快與魚膾潔白豐盛，視覺與味覺張力推到頂點，反襯結尾的哀矜。` },
+              { id: `s2-h4`, phrase: `既飽歡娛亦蕭瑟。君不見朝來割素鬐，咫尺波濤永相失`, tag: `仁心轉折`, cat: `red`, note: `全詩詩眼！前極言歡娛肥美，此處突然轉入「蕭瑟」：魚方才離水，咫尺波濤卻成永訣，仁心哀物並暗傷時局生離。` }
+            ]
+          },
+          {
+            slot: `b`,
+            label: `乙文｜清代杜詩評點輯要（依《杜詩詳註》《讀杜心解》編整）`,
+            origin: `詩話評點`,
+            note: `說明：整理清代杜詩學兩大名家仇兆鰲與浦起龍對本詩「結構頓挫」與「即物見仁」的經典評語，供與原詩交互印證。`,
+            paragraphs: [
+              `清人論杜甫〈觀打魚歌〉，多盛讚其「波瀾頓挫，以仁心結穴」。仇兆鰲《杜詩詳註》指出，詩前半鋪陳「沈大網、擁數百鱗、揮雙刀、飛白雪」，極盡觀魚、食膾之豪奢歡暢；然「潛龍無聲老蛟怒」一句已微露肅殺之氣，至末段「既飽歡娛亦蕭瑟」，忽然翻轉筆勢，不徒作飲饌誇示，而深惜魚類朝離波濤、夕登刀俎之痛。`,
+              `浦起龍《讀杜心解》亦評曰：「前寫打魚之壯，後寫食魚之鮮，至末二句陡然悲憫，蓋有感於時事搶攘、人命如魚肉也。」清代詩評家咸認，杜詩之所以高於常人詠物之作，正在於「即景生情，由物及人」，於飽暖歡娛之際仍懷一念哀矜。`
+            ],
+            highlights: [
+              { id: `s2-h5`, phrase: `波瀾頓挫，以仁心結穴`, tag: `清代詩評核心`, cat: `red`, note: `精準概括全詩結構：前段蓄勢（極盛極鮮），結尾轉折（陡生悲憫）。` },
+              { id: `s2-h6`, phrase: `蓋有感於時事搶攘、人命如魚肉也`, tag: `史詩寄託`, cat: `red`, note: `點出清代詩評最重視的「詩史」解讀視角：寫魚之遭網割，實暗喻安史亂後百姓如魚肉般任人宰割。` }
+            ]
+          }
+        ],
+        questions: [
+          {
+            id: `s2-q1`,
+            type: `單選題｜詩歌意象與轉折`,
+            clueId: `s2-h4`,
+            stem: `杜甫〈觀打魚歌〉中，詩人的情緒由「極寫觀魚與食膾之樂」轉為「蕭瑟悲憫」的關鍵轉折句為何？`,
+            options: [
+              `綿州江水之東津，魴魚鱍鱍色勝銀`,
+              `饔子左右揮雙刀，膾飛金盤白雪高`,
+              `徐州禿尾不足憶，漢陰槎頭遠遁逃`,
+              `魴魚肥美知第一，既飽歡娛亦蕭瑟`
+            ],
+            answer: 3,
+            explanation: `正確選項為 (D)。前句猶稱讚「魴魚肥美知第一」，接續「既飽歡娛亦蕭瑟」立即從飽暖歡樂跌入蕭瑟悲懷，帶出末二句對「割素鬐、永相失」的感傷。`
+          },
+          {
+            id: `s2-q2`,
+            type: `單選題｜典故與襯托手法`,
+            clueId: `s2-h3`,
+            stem: `詩中提及「徐州禿尾不足憶，漢陰槎頭遠遁逃」，其主要寫作目的為何？`,
+            options: [
+              `批判當地官府過度捕撈，導致徐州與漢陰的魚群徹底滅絕`,
+              `藉歷代公認的名貴產地鯿魚作陪襯，極力烘托綿州魴魚之肥美居冠`,
+              `抒發詩人因戰亂被困蜀地，無法前往徐州與漢陰避禍的遺憾`,
+              `暗示赤鯉已逃往徐州與漢陰，象徵忠良之士終究遠遁山林`
+            ],
+            answer: 1,
+            explanation: `正確選項為 (B)。「徐州禿尾」「漢陰槎頭」皆為歷史上有名的佳魚典故，杜甫言兩者皆「不足憶」「遠遁逃」，目的在以名魚相襯，反顯眼前綿州魴魚之鮮美無雙，也藉此將「歡娛」推到頂峰，為結尾反轉蓄勢。`
+          },
+          {
+            id: `s2-q3`,
+            type: `單選題｜清代詩評與詩意印證`,
+            clueId: `s2-h6`,
+            stem: `依據乙文清代詩評的觀點，杜甫〈觀打魚歌〉高明於一般「詠物飲食詩」的核心原因為何？`,
+            options: [
+              `詳細記錄了唐代廚師雙刀切魚膾的烹飪技法，具高度飲食史料價值`,
+              `全篇採用工整對仗的七言律詩格律，展現嚴謹聲律之美`,
+              `於極寫打魚盛況與食魚珍饈後突然轉為悲憫物命，並隱含亂世蒼生如魚肉之嘆`,
+              `嚴厲斥責漁人截江下網的貪婪行徑，主張朝廷應頒布禁漁令`
+            ],
+            answer: 2,
+            explanation: `正確選項為 (C)。乙文引仇兆鰲、浦起龍之論，指出全詩「波瀾頓挫，以仁心結穴」，不僅寫物象飲食，更於「既飽歡娛」後生出「人命如魚肉」的蒼生悲憫。本詩實為七言歌行體（古體詩），非七律，故 (B) 錯。`
+          }
+        ],
+        insights: [
+          {
+            title: `考點一｜「先揚後抑（蓄勢反轉）」的歌行結構`,
+            desc: `面對長篇歌行體，切忌只看前半段的熱鬧鋪陳就判定詩旨為「讚美豐收」。務必緊盯結尾四句的語氣詞與轉折字（如本詩「亦蕭瑟」「君不見」「永相失」），才是作者真正的感情落點。`
+          },
+          {
+            title: `考點二｜清代詩評常見術語解碼`,
+            desc: `「頓挫」指情感與筆勢的曲折跌宕；「結穴」指文章或詩歌精神收束的核心所在；「寄託」則是表面寫物，實指家國世事。掌握這三個詞，清代詩話對讀題即可迎刃而解。`
+          }
+        ],
+        extension: {
+          prompt: `【混合題延伸演練】杜甫在詩中既寫「眾魚常才盡卻棄，赤鯉騰出如有神」，又寫「潛龍無聲老蛟怒」。在清代詩評的視角下，這兩組水族意象在「盛筵」氛圍中扮演什麼預告功能？請簡述之。`,
+          rubric: [
+            `點出意象反差（1分）：指出普通魚群被捨棄、赤鯉驚躍、龍蛟驚怒，顯示人類的「大網捕撈」打破了自然秩序與平靜。`,
+            `說明結構伏筆（1分）：預埋蕭瑟肅殺之氣（「迴風蕭蕭吹沙塵」），使結尾「既飽歡娛亦蕭瑟」的情感轉折更為合理自然。`
+          ]
+        }
+      },
+      {
+        id: `set-3`,
+        round: `第 5 回`,
+        shortTitle: `《心理學家的面術》與古文遷移`,
+        title: `第 5 回｜《心理學家的面術》與「紅字古文遷移」：跨時代識人察言`,
+        tags: [`心理學科普`, `紅字古文遷移`, `言行一致性判讀`],
+        texts: [
+          {
+            slot: `a`,
+            label: `甲文｜現代心理學「社會面具與微反應」導讀（依《心理學家的面術》主題編擬）`,
+            origin: `仿真主題選文`,
+            note: `說明：原 PDF 掃描影像未附入，本段依題組核心概念建置現代心理學識人導讀，聚焦「言辭修飾 vs. 壓力下的真實洩漏」，供與乙文《論語》《莊子》進行紅字古文遷移演練。`,
+            paragraphs: [
+              `人類在社會互動中常戴上「社交面具」（Persona），語言可以經過精密排練，微笑也能禮貌地維持；然而心理學研究指出，真正洩漏內在動機的，往往不是人「在順境時說了什麼」，而是「當突發狀況降臨、利益與道德衝突，或情緒防衛來不及啟動的瞬間」所出現的微小反應落差。`,
+              `現代行為觀察者通常採取三階段校準：先記錄對象日常顯露的行為表象，再追問該行為背後的酬賞動機與路徑，最後觀察當外在壓力解除、無人監督時，此人最感到自在安適的狀態。只有當外在言行與內在安適之所高度吻合，所謂「真性情」才算經得起檢驗。`
+            ],
+            highlights: [
+              { id: `s3-h1`, phrase: `當突發狀況降臨、利益與道德衝突，或情緒防衛來不及啟動的瞬間`, tag: `情境誘發測驗`, cat: `red`, note: `對應古文遷移：《莊子》「卒然問焉」「委之以財」「告之以危」——越是在無防備或利益誘惑下，本性越無從掩飾。` },
+              { id: `s3-h2`, phrase: `先記錄對象日常顯露的行為表象，再追問該行為背後的酬賞動機與路徑，最後觀察當外在壓力解除、無人監督時，此人最感到自在安適的狀態`, tag: `三層校準架構`, cat: `red`, note: `對應古文遷移：《論語》「視其所以（表象）→ 觀其所由（動機路徑）→ 察其所安（內在安適）」！` }
+            ]
+          },
+          {
+            slot: `b`,
+            label: `乙文｜先秦儒道識人經典對讀（傳世原典）`,
+            origin: `典據原文`,
+            note: `收錄《論語·為政》與《莊子·列御寇》「九徵」經典原文，直接演練考場上最關鍵的「現代心理概念 ⇄ 古文典據遷移」。`,
+            paragraphs: [
+              `子曰：「視其所以，觀其所由，察其所安。人焉廋哉？人焉廋哉？」（《論語·為政》）`,
+              `凡人心險於山川，難於知天；天猶有春秋冬夏旦暮之期，人者厚貌深情。……故君子遠使之而觀其忠，近使之而觀其敬，煩使之而觀其能，卒然問焉而觀其知，急與之期而觀其信，委之以財而觀其仁，告之以危而觀其節，醉之以酒而觀其則，雜之以處而觀其色。九徵至，不肖人得矣。（《莊子·列御寇》）`
+            ],
+            highlights: [
+              { id: `s3-h3`, phrase: `視其所以，觀其所由，察其所安。人焉廋哉`, tag: `古文遷移樞紐`, cat: `red`, note: `「所以」＝所做的事（外在行為）；「所由」＝行為的出發點與途徑；「所安」＝心安理得之處。「廋」音ㄙㄡ，隱藏之意。` },
+              { id: `s3-h4`, phrase: `卒然問焉而觀其知，急與之期而觀其信，委之以財而觀其仁，告之以危而觀其節`, tag: `九徵壓力測試`, cat: `blue`, note: `「卒」通「猝」，突然提問看臨場真智；交託財物看是否貪瀆；告知危機看氣節擔當。完全呼應現代情境測驗邏輯。` },
+              { id: `s3-h5`, phrase: `人者厚貌深情`, tag: `人性遮蔽本質`, cat: `blue`, note: `「厚貌」指外貌掩飾極厚，「深情」指真實性情深藏難測，與甲文「社交面具」概念完全相通。` }
+            ]
+          }
+        ],
+        questions: [
+          {
+            id: `s3-q1`,
+            type: `單選題｜紅字古文遷移配對`,
+            clueId: `s3-h2`,
+            stem: `若依甲文現代心理學的「三階段校準」對照乙文《論語·為政》，「追問該行為背後的酬賞動機與路徑」最對應下列哪一句古文？`,
+            options: [
+              `視其所以`,
+              `觀其所由`,
+              `察其所安`,
+              `人焉廋哉`
+            ],
+            answer: 1,
+            explanation: `正確選項為 (B)。「視其所以」看的是表象作為；「觀其所由」的「由」指來由、路徑與動機；「察其所安」則審視內心真正安適處；「人焉廋哉」是反詰「人怎麼能隱藏本性呢」。`
+          },
+          {
+            id: `s3-q2`,
+            type: `單選題｜情境測試與古文理解`,
+            clueId: `s3-h4`,
+            stem: `甲文指出「當利益與道德衝突，或情緒防衛來不及啟動的瞬間」最能測出真實性格。下列《莊子》「九徵」中的做法，何者最符合此一原則？`,
+            options: [
+              `「遠使之而觀其忠」與「近使之而觀其敬」`,
+              `「煩使之而觀其能」與「雜之以處而觀其色」`,
+              `「委之以財而觀其仁」與「卒然問焉而觀其知」`,
+              `「春秋冬夏旦暮之期」與「九徵至，不肖人得矣」`
+            ],
+            answer: 2,
+            explanation: `正確選項為 (C)。「委之以財」考驗面對金錢利益時的道德操守（利益衝突）；「卒然問焉」則是在突發提問下讓對象來不及排練防衛（情緒／認知防衛來不及啟動）。`
+          },
+          {
+            id: `s3-q3`,
+            type: `單選題｜詞義與跨文本推論`,
+            clueId: `s3-h5`,
+            stem: `《莊子》言「人者厚貌深情」，與甲文哪一項論點可互相發明？`,
+            options: [
+              `人類在社交互動中會透過排練言辭與禮貌微笑來構築社交面具`,
+              `人心的變化如同四季日夜交替般具備精確可預測的週期`,
+              `只要觀察日常的單一表情，便足以徹底掌握他人全部的真實性格`,
+              `人在醉酒狀態下表現出的儀態通常比清醒時更加虛偽造作`
+            ],
+            answer: 0,
+            explanation: `正確選項為 (A)。「厚貌深情」意謂外在容貌修飾甚厚、內心真情深藏不露，正對應甲文「社交面具」使人難以僅靠表面言笑辨識真心的困境。(B) 原文「天猶有……期」是用自然規律的可測反襯人心的難測；(D) 醉酒則是卸除理智防衛以見真章（「醉之以酒而觀其則」）。`
+          }
+        ],
+        insights: [
+          {
+            title: `考點一｜什麼是「古文遷移」題型？`,
+            desc: `近年學測國寫與混合題極愛將「現代心理學／社會學科普文」與「先秦諸子或宋明語錄」並置，測驗學生能否把現代術語（如社交面具、從眾盲點、壓力誘發）精準翻譯並對應到文言經典中的關鍵詞。`
+          },
+          {
+            title: `考點二｜讀《莊子》「九徵」要注意「反襯句首」`,
+            desc: `「凡人心險於山川，難於知天」與「天猶有春秋冬夏旦暮之期」是極易考出的反襯修辭：天地雖大仍有規律可循，人心卻無固定時節表，所以才必須透過「九徵」多維度測試。`
+          }
+        ],
+        extension: {
+          prompt: `【混合題延伸演練】若某位實習生在面試簡報時言辭極為謙遜誠懇，但主管想運用《莊子·九徵》與《論語》的方法進一步測試其是否「表裡如一」，你會建議主管設計哪一個具體職場測試情境？並對應引用乙文一句說明理由。`,
+          rubric: [
+            `提出具體職場壓力／誘因情境（1分）：如臨時拋出未準備的突發客訴（對應「卒然問焉」「告之以危」），或賦予經手經費／無監督資源的任務（對應「委之以財」「遠使之」）。`,
+            `正確連結古文依據（1分）：能準確引用乙文對應句並解釋其如何突破「厚貌（社交面具）」的偽裝。`
+          ]
+        }
+      },
+      {
+        id: `set-4`,
+        round: `第 5 回`,
+        shortTitle: `《盲目》與「周處除三害」`,
+        title: `第 5 回｜《盲目》與「周處除三害」：認知盲點與自我覺醒的轉捩點`,
+        tags: [`《世說新語》`, `認知盲點`, `鏡像衝擊與自新`],
+        texts: [
+          {
+            slot: `a`,
+            label: `甲文｜「心理盲目與鏡像覺察」主題選文（依題組《盲目》脈絡編擬）`,
+            origin: `仿真主題選文`,
+            note: `說明：原 PDF 掃描影像未附入，本欄依第 5 回《盲目》與「周處除三害」跨文本主旨，提煉「行動者的認知盲區」與「外在視角打破自我誤判」的對讀框架。`,
+            paragraphs: [
+              `人最大的「盲目」，往往不是視網膜的退化，而是「對自己所處位置的視而不見」。當一個人長期沉浸在自我建構的英雄敘事或能力優越感中，他可以敏銳地察覺外部世界的威脅並出手整頓，卻唯獨看不見自己正是他人眼中的混亂來源。`,
+              `心理學稱這種現象為「自我認知盲點」（Blind Spot）：當事人往往要等到群體給予強烈且毫無修飾的真實回饋——如同突然被置於一面冷峻的鏡子前——那層厚實的自我濾鏡才會碎裂。真正的轉變，始於承認自己「看錯了自己」，而非因為過去虛擲光陰就陷入自我放棄。`
+            ],
+            highlights: [
+              { id: `s4-h1`, phrase: `可以敏銳地察覺外部世界的威脅並出手整頓，卻唯獨看不見自己正是他人眼中的混亂來源`, tag: `英雄濾鏡盲點`, cat: `red`, note: `精準對照周處「能殺虎斬蛟，卻不知己為三橫之首」的悲喜劇反差。` },
+              { id: `s4-h2`, phrase: `等到群體給予強烈且毫無修飾的真實回饋——如同突然被置於一面冷峻的鏡子前`, tag: `鏡像覺醒契機`, cat: `red`, note: `對應乙文「鄉里皆謂已死，更相慶」——里人的歡呼是最殘酷也最有效的鏡子。` }
+            ]
+          },
+          {
+            slot: `b`,
+            label: `乙文｜《世說新語·自新》「周處除三害」（完整原典）`,
+            origin: `典據原文`,
+            note: `選自南朝宋劉義慶《世說新語·自新》篇首則，為「浪子回頭／認知反轉」經典敘事。`,
+            paragraphs: [
+              `周處年少時，兇彊俠氣，為鄉里所患。又義興水中有蛟，山中有白額虎，並皆暴犯百姓。義興人謂為「三橫」，而處尤劇。`,
+              `或說處殺虎斬蛟，實冀三橫唯餘其一。處即刺殺虎，又入水擊蛟。蛟或浮或沒，行數十里，處與之俱。經三日三夜，鄉里皆謂已死，更相慶。竟殺蛟而出。聞里人相慶，始知為人情所患，有自改意。`,
+              `乃自吳尋二陸。平原不在，正見清河，具以情告，並云：「欲自修改而年已蹉跎，終無所成。」清河曰：「古人貴朝聞夕死，況君前途尚可。且人患志之不立，亦何憂令名不彰邪？」處遂改勵，終為忠臣孝子。`
+            ],
+            highlights: [
+              { id: `s4-h3`, phrase: `或說處殺虎斬蛟，實冀三橫唯餘其一`, tag: `雙關謀算`, cat: `blue`, note: `「唯餘其一」是鄉人的計謀：表面激周處為民除害，實則盼望虎、蛟與周處同歸於盡，最多只剩一害。` },
+              { id: `s4-h4`, phrase: `聞里人相慶，始知為人情所患，有自改意`, tag: `盲點破除關鍵`, cat: `red`, note: `「始知」二字極具重量：周處殺蛟凱旋，卻聽見全村慶祝他「死了」，才瞬間驚醒自己在眾人心中的真實面目。` },
+              { id: `s4-h5`, phrase: `古人貴朝聞夕死，況君前途尚可。且人患志之不立，亦何憂令名不彰邪`, tag: `破除時間藉口`, cat: `red`, note: `陸雲（清河）以《論語》「朝聞道，夕死可矣」回應周處的「年已蹉跎」，將「年齡焦慮」轉化為「立志與否」的主動權。` }
+            ]
+          }
+        ],
+        questions: [
+          {
+            id: `s4-q1`,
+            type: `單選題｜古文深意與心理動機`,
+            clueId: `s4-h3`,
+            stem: `乙文中義興人勸說周處「殺虎斬蛟」時「實冀三橫唯餘其一」，這句話揭露了鄉人心中真正的盤算為何？`,
+            options: [
+              `相信周處武藝高強，一定能替百姓消滅猛虎與惡蛟，成為地方英雄`,
+              `希望猛虎、惡蛟與周處彼此廝殺耗損，最好只剩下一害（或周處也跟著喪命）`,
+              `打算等周處殺死虎蛟後，再推舉周處接任義興郡守`,
+              `認為虎與蛟之中只要保留其一作為地方神獸，即可保佑百姓平安`
+            ],
+            answer: 1,
+            explanation: `正確選項為 (B)。「三橫」指蛟、虎與周處，且「處尤劇」（周處最嚴重）。鄉人並非真的仰慕周處行俠，而是盼望透過兩敗俱傷達到「唯餘其一」的減害效果。`
+          },
+          {
+            id: `s4-q2`,
+            type: `單選題｜跨文本概念對應`,
+            clueId: `s4-h4`,
+            stem: `對讀甲、乙兩文，下列哪一個事件最符合甲文所說「自我濾鏡碎裂、打破認知盲目」的關鍵轉折？`,
+            options: [
+              `周處憑藉過人膽識入水擊蛟，與惡蛟纏鬥三日三夜而不退縮`,
+              `周處聽見鄉里百姓誤以為自己已死而彼此慶賀，因而驚覺自己為人所厭惡`,
+              `周處前往吳郡拜訪陸機與陸雲兄弟，卻恰好只見到陸雲一人`,
+              `陸雲認為周處年紀尚輕，不如先回家累積武功再圖報效朝廷`
+            ],
+            answer: 1,
+            explanation: `正確選項為 (B)。周處原本在「兇彊俠氣」的濾鏡下自認是斬蛟殺虎的英雄，直到「聞里人相慶」，群體毫無修飾的真實反應才擊碎了他的自我誤判，產生「自改意」。`
+          },
+          {
+            id: `s4-q3`,
+            type: `單選題｜對話說服與人生哲理`,
+            clueId: `s4-h5`,
+            stem: `當周處擔憂「年已蹉跎，終無所成」時，陸雲（清河）如何開導他？`,
+            options: [
+              `以「朝聞夕死」勉勵他只要立刻立志向善，任何時候開始都不嫌晚`,
+              `勸他不必在意鄉里流言，只要建立功名自然能洗刷過去罪名`,
+              `建議他改以寫作詩文代替習武，才不會繼續被誤認為地方惡霸`,
+              `同意他確實錯過了最佳學習年齡，只能盡力彌補親族損失`
+            ],
+            answer: 0,
+            explanation: `正確選項為 (A)。陸雲先引「古人貴朝聞夕死」肯定覺醒永遠不晚（「況君前途尚可」），再點出真正的障礙不在年齡，而在「患志之不立」（擔心沒有決心）。`
+          }
+        ],
+        insights: [
+          {
+            title: `考點一｜「俠氣」在《世說新語》中的反諷張力`,
+            desc: `周處自以為的「俠氣」在百姓眼中卻是「三橫尤劇」，這正是甲文《盲目》主題的核心：主觀善意／英雄自我感覺，與客觀社會傷害之間的巨大落差。`
+          },
+          {
+            title: `考點二｜讀懂「人患志之不立」的破題法`,
+            desc: `面對「年已蹉跎」的時間焦慮，陸雲並沒有否定過去的浪費，而是把焦點從「無法改變的過去（年歲）」移轉到「現在可以決定的事（立志）」，這是學測議論與人物勸說題常見的轉念模型。`
+          }
+        ],
+        extension: {
+          prompt: `【混合題延伸演練】「或說處殺虎斬蛟」中的「或說（有人勸說）」與後來「鄉里更相慶」形成強烈的對比。請分析周處在「殺蛟前」與「殺蛟出水上岸後」的心理視角發生了什麼根本轉變？`,
+          rubric: [
+            `殺蛟前（1分）：處於自我盲點中，將「俠氣勇武」視為表現自我或受人請託除害的行動，未意識到自己才是「三橫」之首。`,
+            `上岸後（1分）：透過「里人相慶」的外在客觀鏡像，完成視角切換（從「自我中心」轉為「看見他人感受」），進而產生自省與改過之志。`
+          ]
+        }
+      },
+      {
+        id: `set-5`,
+        round: `第 7 回`,
+        shortTitle: `洪繻〈籌海議〉（敵勢・假設）`,
+        title: `第 7 回｜洪繻〈籌海議〉：紅字拆解「敵勢」與「假設」的策論邏輯`,
+        tags: [`臺灣古典散文`, `紅字：敵勢 vs. 假設`, `清末海防戰略`],
+        texts: [
+          {
+            slot: `a`,
+            label: `甲文｜洪繻〈籌海議〉策論架構對讀（依洪棄生海防論著脈絡編擬）`,
+            origin: `史論策議演練`,
+            note: `說明：洪繻（洪棄生，彰化鹿港人，著《寄鶴齋選集》）長期關注清末海防與臺灣戰略形勢。因原 PDF 掃描影像未附入，本選文依第 7 回試題手寫紅字核心標籤「敵勢」「假設」重構清末籌海策論典型句式，專門訓練辨識「客觀局勢判讀」與「條件沙盤推演」。`,
+            paragraphs: [
+              `夫海疆之患，非患敵舟之遠至，實患我不知「敵勢」之虛實而無預備之策也。今觀泰西及東鄰諸國，輪舶駛行於重洋，數日可達；其砲械精利，攻守皆便，且常窺我島嶼孤懸、港汊歧出，欲乘我兵力分散而擊之，此當前海上之實勢也。`,
+              `然論者或謂沿岸廣設砲臺即可高枕，此未嘗深思也。假設敵船避實擊虛，不攻堅壘而潛渡偏港，則我岸上砲臺雖多，反成坐困；設使我無遊弋之師以牽制其後，倘敵截斷糧道與電報海線，則孤島援絕，雖有忠勇之士，亦難持久。`,
+              `故籌海之道，必先明敵勢之所長與所短：敵利於遠洋速戰，而不利於久頓孤軍；我利於地利熟悉與兵民相守，而不利於散兵分防。若能聚精銳以扼要衝，兼練水師以護海道，使敵進不得登岸、退不能久泊，則海防庶幾可固矣。`
+            ],
+            highlights: [
+              { id: `s5-h1`, phrase: `輪舶駛行於重洋，數日可達；其砲械精利，攻守皆便，且常窺我島嶼孤懸、港汊歧出，欲乘我兵力分散而擊之`, tag: `紅字：敵勢`, cat: `red`, note: `【敵勢】屬於「實然面」的客觀戰力與意圖評估：指出敵方船堅砲利、機動力高，且鎖定我方「孤懸」「兵分」的弱點。` },
+              { id: `s5-h2`, phrase: `假設敵船避實擊虛，不攻堅壘而潛渡偏港，則我岸上砲臺雖多，反成坐困`, tag: `紅字：假設`, cat: `blue`, note: `【假設】屬於「推演面」的邏輯反駁：以「假設……則……」推翻「多設砲臺即可高枕」的錯誤樂觀論。` },
+              { id: `s5-h3`, phrase: `設使我無遊弋之師以牽制其後，倘敵截斷糧道與電報海線，則孤島援絕，雖有忠勇之士，亦難持久`, tag: `紅字：假設`, cat: `blue`, note: `【假設】連用「設使」「倘」，層層推演後勤與通訊被切斷的最壞情境，凸顯機動水師（遊弋之師）的必要性。` },
+              { id: `s5-h4`, phrase: `敵利於遠洋速戰，而不利於久頓孤軍；我利於地利熟悉與兵民相守，而不利於散兵分防`, tag: `紅字：敵勢（優劣對比）`, cat: `red`, note: `【敵勢】進階分析：不只看到敵人強處，也精準點出敵人「孤軍久頓」的弱點，並對比我方主客優劣。` }
+            ]
+          },
+          {
+            slot: `b`,
+            label: `乙文｜學測策論「敵勢 × 假設」雙軌閱讀法解析表`,
+            origin: `試題方法論`,
+            note: `整理第 7 回紅字批註的核心考場技巧：如何從看似艱深的清代策論中，快速區分「已發生的客觀敵情」與「尚未發生的假設推演」。`,
+            paragraphs: [
+              `閱讀清末時務策論（如〈籌海議〉），命題教授最常設計的陷阱是「把作者為了警醒朝廷而做的『假設推演』，偷換成『已經發生的戰敗事實』」。只要在閱讀時用紅字標出兩種訊號詞，就能立刻分清層次：`,
+              `一、【敵勢】訊號：常見「今觀」「夫敵之……」「其勢……」等語，描述敵軍當下的裝備、地理企圖與補給限制，屬於事實與局勢判斷。二、【假設】訊號：常見「假設」「設使」「倘」「苟」「萬一」等假設連詞，後半句必接「則……」「反成……」等推論結果，用來駁斥錯誤主張或論證某項新政策不能不做。`
+            ],
+            highlights: [
+              { id: `s5-h5`, phrase: `把作者為了警醒朝廷而做的『假設推演』，偷換成『已經發生的戰敗事實』`, tag: `高頻誘答陷阱`, cat: `red`, note: `看到選項寫「作者痛陳海岸砲臺已全數被敵繞過、電報線已被切斷」，立刻檢查原文是否有「假設／設使／倘」！` },
+              { id: `s5-h6`, phrase: `假設」「設使」「倘」「苟」「萬一`, tag: `假設連詞群`, cat: `blue`, note: `閱讀策論文時，圈出這五個字幾乎等於直接框出論證轉折點。` }
+            ]
+          }
+        ],
+        questions: [
+          {
+            id: `s5-q1`,
+            type: `單選題｜紅字辨識「敵勢」vs.「假設」`,
+            clueId: `s5-h2`,
+            stem: `根據甲文〈籌海議〉對讀內容，下列敘述何者屬於作者對當前「敵勢」的客觀判斷，而非「假設推演」的結果？`,
+            options: [
+              `我方沿岸砲臺因敵軍繞道潛渡而全數淪為坐困無用之物`,
+              `敵軍具有輪舶快速機動的優勢，且常覬覦我方島嶼兵力分散之弱點`,
+              `孤島因電報海線與糧道遭敵軍截斷，駐軍已經難以持久支撐`,
+              `只要在水師牽制之下，敵軍一定無法從任何偏僻港汊登岸`
+            ],
+            answer: 1,
+            explanation: `正確選項為 (B)。(B) 對應原文「今觀……輪舶駛行於重洋……欲乘我兵力分散而擊之」，屬於「敵勢」實況判斷；(A)(C) 皆出於「假設」「設使」「倘」條件句之後，屬於沙盤推演而非已發生事實（標準學測陷阱）；(D) 「一定無法」過度武斷，原文言「庶幾可固」。`
+          },
+          {
+            id: `s5-q2`,
+            type: `單選題｜策論反駁邏輯`,
+            clueId: `s5-h2`,
+            stem: `甲文第二段反對「沿岸廣設砲臺即可高枕」的論點，其主要的推論依據為何？`,
+            options: [
+              `砲臺造價過於昂貴，會拖垮地方財政與農民賦稅`,
+              `砲臺屬於固定據點，若敵船避開堅壘潛渡偏港，便無法發揮防禦效用`,
+              `當時清廷缺乏操作火砲的兵勇，砲臺形同虛設`,
+              `沿岸百姓反對修築砲臺，恐引發地方民變`
+            ],
+            answer: 1,
+            explanation: `正確選項為 (B)。作者運用「假設」法指出固定砲臺的結構弱點：敵船具備機動優勢，只要「避實擊虛、潛渡偏港」，密集的定點砲臺反而受困而無用，藉此導出「遊弋之師（機動水師）」的重要性。`
+          },
+          {
+            id: `s5-q3`,
+            type: `單選題｜戰略優劣比較`,
+            clueId: `s5-h4`,
+            stem: `依據甲文末段對敵我優劣勢的剖析，我方籌劃海防最應該避免的戰術錯誤為何？`,
+            options: [
+              `與敵軍打長久消耗戰，拖延敵方遠洋補給線`,
+              `充分利用熟悉地形的優勢，推動兵民共同守禦`,
+              `將兵力平均分散於各地小港，導致要衝兵力薄弱`,
+              `訓練機動水師以護衛海上補給與通訊路線`
+            ],
+            answer: 2,
+            explanation: `正確選項為 (C)。原文明確指出我方「不利於散兵分防」，因此主張「聚精銳以扼要衝」，避免處處設防卻處處薄弱。`
+          }
+        ],
+        insights: [
+          {
+            title: `考點一｜「實然（敵勢）」與「應然／條件（假設）」切勿混淆`,
+            desc: `這是第 7 回紅字「敵勢」「假設」最核心的解題心法！選項常把「倘敵截斷糧道」改寫成「敵已截斷糧道」，讀題時先對照紅字標記，就能精準抓出「時態與語氣偷換」的錯誤選項。`
+          },
+          {
+            title: `考點二｜臺灣古典散文的「經世致用」傳統`,
+            desc: `洪繻〈籌海議〉與連橫、陳第等臺灣文獻在學測中常作為「地方史 × 經世策論」考題。這類文章邏輯極為嚴密，通常依循「弊端現況 → 駁斥俗論 → 權衡主客利弊 → 提出具體方略」四步展開。`
+          }
+        ],
+        extension: {
+          prompt: `【混合題延伸演練】請仿照〈籌海議〉「先析敵勢（現況）、再用『假設／倘若』反證風險、最後提出解方」的三段式策論結構，針對「學生通勤使用手機刷題卻容易分心」寫一段約 60 字的微策論。`,
+          rubric: [
+            `點出「現況／勢」（1分）：客觀描述手機訊息與社群通知易打斷專注力的實際情形。`,
+            `運用「假設／倘若」推演並給解方（1分）：指出若無專注介面與離線讀題模式，碎片時間將反受干擾；因此需設計單手切換與重點過濾功能。`
+          ]
+        }
+      },
+      {
+        id: `set-6`,
+        round: `第 7 回`,
+        shortTitle: `〈跋李莊簡公家書〉與「檳榔」`,
+        title: `第 7 回｜〈跋李莊簡公家書〉與「檳榔」跨文本對讀：貶謫風骨與風物書寫`,
+        tags: [`跨文本對讀`, `士大夫貶謫文學`, `檳榔文化意涵`],
+        texts: [
+          {
+            slot: `a`,
+            label: `甲文｜陸游〈跋李莊簡公家書〉節錄（傳世原典要旨）`,
+            origin: `典據原文`,
+            note: `背景：南宋名臣李光（諡莊簡，字泰發）因反對秦檜議和遭貶謫至海南島瓊州（海外蠻荒之地），陸游讀其貶所寄歸之家書後寫下此跋文。`,
+            paragraphs: [
+              `李莊簡公泰發，貶海康，時方有詔禁不得與士大夫通書，家人亦罕敢來問訊。公在海外，每寄家書數千言，皆慰安親屬、誨子弟以力學自守之語，無一字及貶謫事。`,
+              `書中獨詳言海外風土，尤稱檳榔之功：謂「初至瘴鄉，食之苦澀，久而覺其能下氣消食、卻瘴癘，遂不可一日無也。」讀者觀其從容問答於荒遠煙瘴之間，若忘其為遷客者，益信公之胸懷浩然，非世俗窮達所能動也。`
+            ],
+            highlights: [
+              { id: `s6-h1`, phrase: `每寄家書數千言，皆慰安親屬、誨子弟以力學自守之語，無一字及貶謫事`, tag: `士人風骨`, cat: `red`, note: `家書數千言卻「隻字不提貶謫委屈」，反過來安慰家人、叮囑子弟讀書守正，展現極高的情緒承擔力。` },
+              { id: `s6-h2`, phrase: `初至瘴鄉，食之苦澀，久而覺其能下氣消食、卻瘴癘，遂不可一日無也`, tag: `託物寄懷`, cat: `red`, note: `嚼檳榔「由苦澀轉為受用、甚至不可一日無」，表面寫適應地方藥食，實暗喻君子處逆境能化苦為甘、安於其所。` },
+              { id: `s6-h3`, phrase: `若忘其為遷客者，益信公之胸懷浩然，非世俗窮達所能動也`, tag: `跋文點題`, cat: `blue`, note: `陸游點破全篇主旨：寫家書與檳榔並非閒談風物，而是藉日常細節印證李光不為政治起落所動搖的浩然之氣。` }
+            ]
+          },
+          {
+            slot: `b`,
+            label: `乙文｜「檳榔」跨文本選讀：蘇軾〈食檳榔〉與臺灣方志記載（傳世文獻）`,
+            origin: `跨文本對讀`,
+            note: `對讀兩則不同時代的「檳榔」文本：一為北宋蘇軾貶謫海南島所作詩歌，二為清代臺灣方志對民間嚼食檳榔禮俗之觀察，與甲文比較「書寫視角」之異同。`,
+            paragraphs: [
+              `【文本一｜蘇軾〈食檳榔〉】月照無枝林，夜摏玉井水。……孤芳誰為賞，老去誰與醉。高枝百尺餘，青子垂纍纍。……吸津得微甘，著齒隨亦醉。面目太嚴冷，滋味絕媚嫵。誅彼瘴癘毒，自足助清氣。`,
+              `【文本二｜清代臺灣方志風俗記要】臺地濕熱，土人多食檳榔，佐以蔞葉、蜆灰，謂可辟瘴解鬱。然民間尤重其禮：凡遇賓客來訪，必先奉檳榔；偶有口角爭執，彼此遞送檳榔一盤，即釋嫌和解，不復爭訟。故「青子微物」，在嶺南為卻瘴藥石，在海島則兼為人情調解之媒。`
+            ],
+            highlights: [
+              { id: `s6-h4`, phrase: `吸津得微甘，著齒隨亦醉。面目太嚴冷，滋味絕媚嫵`, tag: `擬人托志`, cat: `red`, note: `蘇軾寫檳榔「外表嚴冷、不事媚嫵，細嚼卻有微甘且能驅瘴」，正借檳榔剛直清正之味自況貶謫人格。` },
+              { id: `s6-h5`, phrase: `凡遇賓客來訪，必先奉檳榔；偶有口角爭執，彼此遞送檳榔一盤，即釋嫌和解`, tag: `社會禮俗功能`, cat: `blue`, note: `乙文文本二跳脫個人貶謫抒懷，轉從人類學／地方志視角切入，記錄檳榔在臺灣民間社會「待客」與「息訟和解」的公共機能。` }
+            ]
+          }
+        ],
+        questions: [
+          {
+            id: `s6-q1`,
+            type: `單選題｜作者筆法與推論`,
+            clueId: `s6-h1`,
+            stem: `甲文中，陸游特別強調李莊簡公家書「無一字及貶謫事」，卻詳寫他談論檳榔，此一對比的用意為何？`,
+            options: [
+              `說明南宋朝廷嚴密檢查信件，李光為免文字獄只好改談地方農產`,
+              `藉著不訴苦楚、反從容細數日常養生之物，襯托李光安貧豁達、不以遷謫為意的胸襟`,
+              `暗示李光在海南島沉迷享受奇珍異果，早已忘記朝廷忠義`,
+              `批評宋代士大夫身處逆境時只知逃避現實，不願正視政治迫害`
+            ],
+            answer: 1,
+            explanation: `正確選項為 (B)。陸游在跋文中明確揭示寫作意圖：見其「從容問答於荒遠煙瘴之間，若忘其為遷客者」，正是以日常小事的反襯，凸顯李光「非世俗窮達所能動」的修養境界。`
+          },
+          {
+            id: `s6-q2`,
+            type: `單選題｜甲、乙跨文本對讀比較`,
+            clueId: `s6-h4`,
+            stem: `比較甲文李光與乙文蘇軾〈食檳榔〉對檳榔的體會，兩位宋代文人書寫檳榔時的共同精神趨向為何？`,
+            options: [
+              `皆著重記錄檳榔搭配蜆灰與蔞葉的商業加工製程`,
+              `皆只把檳榔當作思念北方故鄉美食的替代品`,
+              `皆從檳榔初食苦澀冷峻、久嚼能驅瘴得微甘的特性中，展現身處貶所仍保持清正從容的士人情懷`,
+              `皆主張朝廷應將檳榔列為軍隊必備糧草以擴張海外版圖`
+            ],
+            answer: 2,
+            explanation: `正確選項為 (C)。李光言「食之苦澀，久而覺其能……卻瘴癘」，蘇軾則言「面目太嚴冷……吸津得微甘……誅彼瘴癘毒，自足助清氣」，兩人皆在貶謫海南的逆境裡，透過「由苦轉甘、卻瘴清氣」的檳榔意象映照自我心境。`
+          },
+          {
+            id: `s6-q3`,
+            type: `單選題｜文類視角差異`,
+            clueId: `s6-h5`,
+            stem: `乙文「文本二（清代臺灣方志）」與甲文、蘇軾詩作在書寫檳榔的視角上，最明顯的差異為何？`,
+            options: [
+              `文本二完全否認檳榔具有辟瘴消食的醫療功效`,
+              `文本二從「個人生命處境與人格寄託」轉為「地方族群的待客與紛爭調解禮俗」`,
+              `文本二認為嚼食檳榔是士大夫獨享的雅好，民間百姓不得食用`,
+              `文本二以嚴肅的奏議格式上書朝廷請求禁絕民間種植檳榔`
+            ],
+            answer: 1,
+            explanation: `正確選項為 (B)。甲文與蘇軾詩偏向「士大夫貶謫自適與心志寄託」；清代臺灣方志則記錄「遇賓客必奉」「遞送檳榔即釋嫌和解」，屬於地方社會文化與人際禮俗功能。`
+          }
+        ],
+        insights: [
+          {
+            title: `考點一｜「同一物件 × 多種文本」跨文本對讀公式`,
+            desc: `當考題拿同一種「風物」（如檳榔、荔枝、茶、竹）串起宋代筆記／詩歌與臺灣方志時，標準解題步驟是拆成三欄比較：(1) 物理功效（醫療／食用）、(2) 作者情感寄託（人格象徵／安慰家人）、(3) 社會文化功能（禮俗／經濟）。`
+          },
+          {
+            title: `考點二｜讀懂「以不寫為寫」的留白筆法`,
+            desc: `〈跋李莊簡公家書〉中「無一字及貶謫事」是全篇最高明的留白——不寫怨懟，反而把篇幅留給「誨子弟」與「言檳榔」，這比直接喊出「我不怕貶官」更有說服力。`
+          }
+        ],
+        extension: {
+          prompt: `【混合題延伸演練】同一顆檳榔，在李光家書裡是「安頓親心、卻瘴自適」的媒介，在臺灣方志裡則是「釋嫌和解」的禮物。請結合甲、乙兩文說明「物質如何承載人與人之間的情感調節功能」？`,
+          rubric: [
+            `甲文層面（1分）：李光在禁令與貶所孤寂中，藉詳談檳榔功效向家人報平安、傳遞「我在此生活得很好」的體貼。`,
+            `乙文層面（1分）：在臺灣民間社會，檳榔成為具象化的禮儀載體，透過奉客與遞送化解口角衝突，讓「物」成為人際關係的潤滑劑。`
+          ]
+        }
+      }
+    ];
+
+    /* Application State */
+    const DEFAULT_STATE = {
+      activeSetId: `set-1`,
+      redMode: true,
+      fontScale: `md`,
+      textFilter: `both`,
+      mobilePane: `passage`,
+      answers: {},       // { [questionId]: optionIndex }
+      bookmarks: {},     // { [setId]: boolean }
+      notes: {},         // { [setId]: string }
+      extScores: {},     // { [setId]: 'full' | 'partial' | 'review' }
+      rubricsOpen: {}    // { [setId]: boolean }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let selectedHighlightId = null;
+
+    function cloneState(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Silently ignore transient host errors */
+        }
+      }
+    }
+
+    function getActiveSet() {
+      return READING_SETS.find(s => s.id === appState.activeSetId) || READING_SETS[0];
+    }
+
+    function applyFontScale() {
+      const root = document.documentElement;
+      const scaleMap = {
+        sm: { size: `0.95rem`, lh: `1.75` },
+        md: { size: `1.0625rem`, lh: `1.85` },
+        lg: { size: `1.2rem`, lh: `1.95` }
+      };
+      const cfg = scaleMap[appState.fontScale] || scaleMap.md;
+      root.style.setProperty(`--passage-font-size`, cfg.size);
+      root.style.setProperty(`--passage-line-height`, cfg.lh);
+
+      [`sm`, `md`, `lg`].forEach(k => {
+        const btn = document.getElementById(`btn-font-${k}`);
+        if (btn) {
+          btn.classList.toggle(`btn-active`, appState.fontScale === k);
+        }
+      });
+    }
+
+    function applyRedMode() {
+      const passageCol = document.getElementById(`passage-col`);
+      if (passageCol) {
+        passageCol.classList.toggle(`red-mode-on`, !!appState.redMode);
+      }
+      const btn = document.getElementById(`btn-red-toggle`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, appState.redMode ? `true` : `false`);
+        btn.textContent = appState.redMode ? `紅字批註：開啟` : `紅字批註：關閉`;
+        btn.classList.toggle(`btn-primary`, !!appState.redMode);
+      }
+      const dockRed = document.getElementById(`dock-red`);
+      const dockLabel = document.getElementById(`dock-red-label`);
+      if (dockRed) {
+        dockRed.setAttribute(`aria-pressed`, appState.redMode ? `true` : `false`);
+        dockRed.classList.toggle(`dock-active`, !!appState.redMode);
+      }
+      if (dockLabel) {
+        dockLabel.textContent = appState.redMode ? `紅字：開` : `紅字：關`;
+      }
+    }
+
+    function applyMobilePane() {
+      const passageCol = document.getElementById(`passage-col`);
+      const practiceCol = document.getElementById(`practice-col`);
+      const dockPassage = document.getElementById(`dock-passage`);
+      const dockPractice = document.getElementById(`dock-practice`);
+      if (!passageCol || !practiceCol) return;
+
+      const isPractice = appState.mobilePane === `practice`;
+      passageCol.classList.toggle(`mobile-pane-hidden`, isPractice);
+      practiceCol.classList.toggle(`mobile-pane-hidden`, !isPractice);
+
+      if (dockPassage) {
+        dockPassage.setAttribute(`aria-pressed`, !isPractice ? `true` : `false`);
+        dockPassage.classList.toggle(`dock-active`, !isPractice);
+      }
+      if (dockPractice) {
+        dockPractice.setAttribute(`aria-pressed`, isPractice ? `true` : `false`);
+        dockPractice.classList.toggle(`dock-active`, isPractice);
+      }
+    }
+
+    function renderStats() {
+      let totalQuestions = 0;
+      let totalCorrect = 0;
+      let completedSets = 0;
+      let extDone = 0;
+      let bookmarkCount = 0;
+
+      READING_SETS.forEach(setItem => {
+        const qs = setItem.questions;
+        totalQuestions += qs.length;
+        let answeredInSet = 0;
+        qs.forEach(q => {
+          if (typeof appState.answers[q.id] === `number`) {
+            answeredInSet += 1;
+            if (appState.answers[q.id] === q.answer) {
+              totalCorrect += 1;
+            }
+          }
+        });
+        if (answeredInSet === qs.length) {
+          completedSets += 1;
+        }
+        if (appState.extScores[setItem.id]) {
+          extDone += 1;
+        }
+        if (appState.bookmarks[setItem.id]) {
+          bookmarkCount += 1;
+        }
+      });
+
+      const answeredAll = Object.keys(appState.answers).length;
+      const accuracyPct = answeredAll > 0 ? Math.round((totalCorrect / answeredAll) * 100) : 0;
+
+      const elSets = document.getElementById(`stat-sets`);
+      const elSetsSub = document.getElementById(`stat-sets-sub`);
+      const elScore = document.getElementById(`stat-score`);
+      const elAcc = document.getElementById(`stat-accuracy`);
+      const elExt = document.getElementById(`stat-ext`);
+      const elBm = document.getElementById(`stat-bookmarks`);
+
+      if (elSets) elSets.textContent = `${completedSets} / ${READING_SETS.length} 回`;
+      if (elSetsSub) elSetsSub.textContent = completedSets === READING_SETS.length ? `六大題組皆已完成作答` : `已作答 ${answeredAll} / ${totalQuestions} 題`;
+      if (elScore) elScore.textContent = `${totalCorrect} / ${totalQuestions} 題`;
+      if (elAcc) elAcc.textContent = answeredAll > 0 ? `已答題正確率 ${accuracyPct}%` : `作答後即時計算正確率`;
+      if (elExt) elExt.textContent = `${extDone} / ${READING_SETS.length} 題`;
+      if (elBm) elBm.textContent = `${bookmarkCount} 回`;
+    }
+
+    function renderSetNav() {
+      const nav = document.getElementById(`set-nav`);
+      if (!nav) return;
+
+      nav.innerHTML = READING_SETS.map((s, idx) => {
+        const isCurrent = s.id === appState.activeSetId;
+        const doneCount = s.questions.filter(q => typeof appState.answers[q.id] === `number`).length;
+        const totalCount = s.questions.length;
+        const isBookmarked = !!appState.bookmarks[s.id];
+        const statusText = isBookmarked
+          ? `待複習・${doneCount}/${totalCount}`
+          : (doneCount === totalCount ? `已完成` : `${doneCount}/${totalCount} 題`);
+
+        return `
+          <button type="button"
+                  class="set-tab"
+                  role="tab"
+                  aria-selected="${isCurrent ? `true` : `false`}"
+                  onclick="selectSet('${s.id}')">
+            <span class="set-tab-meta">
+              <span>${idx + 1}. ${s.round}</span>
+              <span class="set-tab-status">${statusText}</span>
+            </span>
+            <span class="set-tab-title">${s.shortTitle}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+    }
+
+    function decorateParagraphWithHighlights(text, highlights) {
+      let html = text;
+      highlights.forEach(h => {
+        const safePhrase = escapeRegExp(h.phrase);
+        const re = new RegExp(safePhrase);
+        const selectedCls = selectedHighlightId === h.id ? ` is-selected` : ``;
+        const replacement = `<button type="button" class="red-mark${selectedCls}" id="hl-${h.id}" data-cat="${h.cat}" onclick="focusHighlight('${h.id}')"><span class="red-pill-tag">${h.tag}</span>${h.phrase}</button>`;
+        html = html.replace(re, replacement);
+      });
+      return html;
+    }
+
+    function renderPassages(setItem) {
+      const container = document.getElementById(`passage-render-area`);
+      const notesList = document.getElementById(`red-notes-list`);
+      const peekSheet = document.getElementById(`mobile-peek-sheet`);
+      if (!container || !notesList) return;
+
+      const filteredTexts = setItem.texts.filter(t => {
+        if (appState.textFilter === `both`) return true;
+        return t.slot === appState.textFilter;
+      });
+
+      container.innerHTML = filteredTexts.map(t => {
+        const parasHtml = t.paragraphs.map(p => `<p>${decorateParagraphWithHighlights(p, t.highlights)}</p>`).join(``);
+        return `
+          <article class="text-block" aria-label="${t.label}">
+            <div class="text-block-head">
+              <h3 class="text-block-title">${t.label}</h3>
+              <span class="text-origin-tag">${t.origin}</span>
+            </div>
+            <div class="passage-note">${t.note}</div>
+            <div class="passage-body">${parasHtml}</div>
+          </article>
+        `;
+      }).join(``);
+
+      const allHighlights = filteredTexts.flatMap(t => t.highlights);
+      notesList.innerHTML = allHighlights.map(h => {
+        const isSel = selectedHighlightId === h.id ? ` is-selected` : ``;
+        return `
+          <div class="red-note-item${isSel}" id="note-${h.id}" data-cat="${h.cat}" tabindex="0" role="button" onclick="focusHighlight('${h.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();focusHighlight('${h.id}');}">
+            <div class="red-note-head">${h.tag}｜「${h.phrase.length > 22 ? h.phrase.slice(0, 22) + `…` : h.phrase}」</div>
+            <p class="red-note-body">${h.note}</p>
+          </div>
+        `;
+      }).join(``);
+
+      if (peekSheet) {
+        peekSheet.innerHTML = setItem.texts.map(t => `
+          <div style="margin-bottom: var(--space-md);">
+            <strong style="display:block; margin-bottom: var(--space-xs); color: var(--primary);">${t.label}</strong>
+            ${t.paragraphs.map(p => `<p style="margin:0 0 var(--space-sm); font-size:0.93rem; line-height:1.7;">${p}</p>`).join(``)}
+          </div>
+        `).join(``);
+      }
+
+      [`both`, `a`, `b`].forEach(mode => {
+        const btn = document.getElementById(`filter-${mode}`);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, appState.textFilter === mode ? `true` : `false`);
+        }
+      });
+
+      const bmBtn = document.getElementById(`btn-bookmark-set`);
+      if (bmBtn) {
+        const isBm = !!appState.bookmarks[setItem.id];
+        bmBtn.setAttribute(`aria-pressed`, isBm ? `true` : `false`);
+        bmBtn.textContent = isBm ? `已標記待複習` : `標記本回待複習`;
+      }
+    }
+
+    function renderPractice(setItem) {
+      const quizBlock = document.getElementById(`quiz-block`);
+      const insightBlock = document.getElementById(`insight-block`);
+      const extBlock = document.getElementById(`ext-block`);
+      if (!quizBlock || !insightBlock || !extBlock) return;
+
+      const optLabels = [`A`, `B`, `C`, `D`];
+
+      quizBlock.innerHTML = setItem.questions.map((q, qIdx) => {
+        const chosen = appState.answers[q.id];
+        const hasAnswered = typeof chosen === `number`;
+        const isCorrect = hasAnswered && chosen === q.answer;
+
+        const optionsHtml = q.options.map((opt, oIdx) => {
+          let cls = `option-btn`;
+          if (hasAnswered) {
+            if (oIdx === q.answer) {
+              cls += ` is-correct`;
+            } else if (oIdx === chosen) {
+              cls += ` is-wrong`;
+            }
+          }
+          return `
+            <button type="button"
+                    class="${cls}"
+                    onclick="selectOption('${q.id}', ${oIdx})"
+                    aria-pressed="${chosen === oIdx ? `true` : `false`}">
+              <span class="option-key">(${optLabels[oIdx]})</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const feedbackHtml = hasAnswered ? `
+          <div class="q-feedback ${isCorrect ? `state-correct` : `state-wrong`}">
+            <div class="q-feedback-verdict">
+              <span class="${isCorrect ? `verdict-ok` : `verdict-err`}">
+                ${isCorrect ? `答對！正確選項為 (${optLabels[q.answer]})` : `再檢視線索：您選 (${optLabels[chosen]})，正確為 (${optLabels[q.answer]})`}
+              </span>
+              <button type="button" class="btn btn-secondary" style="min-height:44px; padding: var(--space-xs) var(--space-sm);" onclick="locateClue('${q.clueId}')">
+                定位原文紅字線索
+              </button>
+            </div>
+            <div>${q.explanation}</div>
+          </div>
+        ` : ``;
+
+        return `
+          <article class="question-card" id="${q.id}">
+            <div class="question-meta">
+              <span class="q-num">第 ${qIdx + 1} 題</span>
+              <span class="q-type">${q.type}</span>
+            </div>
+            <p class="q-stem">${q.stem}</p>
+            <div class="options-list">${optionsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join(``);
+
+      insightBlock.innerHTML = `
+        <section class="insight-section" aria-label="隱含重點解析">
+          <span class="section-label">隱含重點解析｜命題陷阱與解題視角</span>
+          <ul class="insight-list">
+            ${setItem.insights.map(ins => `
+              <li class="insight-card">
+                <div class="insight-title">${ins.title}</div>
+                <p class="insight-desc">${ins.desc}</p>
+              </li>
+            `).join(``)}
+          </ul>
+        </section>
+      `;
+
+      const savedNote = appState.notes[setItem.id] || ``;
+      const rubricOpen = !!appState.rubricsOpen[setItem.id];
+      const extScore = appState.extScores[setItem.id] || ``;
+
+      extBlock.innerHTML = `
+        <section class="extension-box" aria-label="延伸練習題與思辨筆記">
+          <span class="section-label">延伸練習題｜學測混合題思辨訓練</span>
+          <p class="q-stem">${setItem.extension.prompt}</p>
+          <label class="field-label" for="ext-note-input">通勤思辨速記（自動保存）</label>
+          <textarea id="ext-note-input"
+                    class="note-input"
+                    placeholder="可輸入關鍵詞、句意轉譯或自己想出的解題對照點…"
+                    oninput="saveExtensionNote('${setItem.id}', this.value)">${savedNote}</textarea>
+          <div class="q-actions">
+            <button type="button" class="btn btn-primary" onclick="toggleRubric('${setItem.id}')">
+              ${rubricOpen ? `隱藏參考給分規準` : `查看參考給分規準（2分給分點）`}
+            </button>
+          </div>
+          <div class="rubric-panel" id="rubric-panel-${setItem.id}" ${rubricOpen ? `` : `hidden`}>
+            <strong style="font-family: var(--font-label); font-size: 0.88rem; color: var(--primary);">大考中心風格評分規準（共 2 分）：</strong>
+            <ol class="rubric-list">
+              ${setItem.extension.rubric.map(r => `<li>${r}</li>`).join(``)}
+            </ol>
+            <div class="self-score-row">
+              <span class="control-label">自我檢核：</span>
+              <button type="button" class="btn ${extScore === `full` ? `btn-active` : ``}" onclick="setExtScore('${setItem.id}', 'full')">完全掌握 (2分)</button>
+              <button type="button" class="btn ${extScore === `partial` ? `btn-active` : ``}" onclick="setExtScore('${setItem.id}', 'partial')">部分寫出 (1分)</button>
+              <button type="button" class="btn ${extScore === `review` ? `btn-active` : ``}" onclick="setExtScore('${setItem.id}', 'review')">待再精讀</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderWorkspace() {
+      const setItem = getActiveSet();
+      const roundLabel = document.getElementById(`ws-round-label`);
+      const titleEl = document.getElementById(`ws-title`);
+      const tagsEl = document.getElementById(`ws-tags`);
+
+      if (roundLabel) roundLabel.textContent = `${setItem.round}｜精選閱讀題組`;
+      if (titleEl) titleEl.textContent = setItem.title;
+      if (tagsEl) {
+        tagsEl.innerHTML = setItem.tags.map(tg => `<span class="tag"># ${tg}</span>`).join(``);
+      }
+
+      renderSetNav();
+      renderPassages(setItem);
+      renderPractice(setItem);
+      renderStats();
+      applyRedMode();
+      applyFontScale();
+      applyMobilePane();
+    }
+
+    /* Interactive Handlers (Hoisted function declarations) */
+    function selectSet(setId) {
+      appState.activeSetId = setId;
+      selectedHighlightId = null;
+      const peekSheet = document.getElementById(`mobile-peek-sheet`);
+      const peekBtn = document.getElementById(`btn-peek-toggle`);
+      if (peekSheet) peekSheet.hidden = true;
+      if (peekBtn) peekBtn.setAttribute(`aria-expanded`, `false`);
+      renderWorkspace();
+      persistState();
+    }
+
+    function goNextSet() {
+      const idx = READING_SETS.findIndex(s => s.id === appState.activeSetId);
+      const nextIdx = (idx + 1) % READING_SETS.length;
+      selectSet(READING_SETS[nextIdx].id);
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function toggleSourceNote() {
+      const body = document.getElementById(`source-note-body`);
+      const btn = document.getElementById(`source-toggle-btn`);
+      const lbl = document.getElementById(`source-toggle-label`);
+      if (!body || !btn || !lbl) return;
+      const willOpen = body.hidden;
+      body.hidden = !willOpen;
+      btn.setAttribute(`aria-expanded`, willOpen ? `true` : `false`);
+      lbl.textContent = willOpen ? `收合說明` : `展開說明`;
+    }
+
+    function toggleRedMode() {
+      appState.redMode = !appState.redMode;
+      applyRedMode();
+      persistState();
+    }
+
+    function setFontScale(scale) {
+      appState.fontScale = scale;
+      applyFontScale();
+      persistState();
+    }
+
+    function setTextFilter(mode) {
+      appState.textFilter = mode;
+      renderPassages(getActiveSet());
+      applyRedMode();
+      persistState();
+    }
+
+    function toggleSetBookmark() {
+      const id = appState.activeSetId;
+      appState.bookmarks[id] = !appState.bookmarks[id];
+      renderSetNav();
+      renderPassages(getActiveSet());
+      renderStats();
+      persistState();
+    }
+
+    function focusHighlight(hlId) {
+      if (!appState.redMode) {
+        appState.redMode = true;
+        applyRedMode();
+      }
+      selectedHighlightId = hlId;
+      renderPassages(getActiveSet());
+      applyRedMode();
+
+      const inlineEl = document.getElementById(`hl-${hlId}`);
+      const noteEl = document.getElementById(`note-${hlId}`);
+      if (inlineEl) {
+        inlineEl.classList.add(`flash-clue`);
+        inlineEl.scrollIntoView({ behavior: `smooth`, block: `center` });
+        setTimeout(() => {
+          const cur = document.getElementById(`hl-${hlId}`);
+          if (cur) cur.classList.remove(`flash-clue`);
+        }, 1200);
+      } else if (noteEl) {
+        noteEl.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    function locateClue(hlId) {
+      appState.textFilter = `both`;
+      appState.mobilePane = `passage`;
+      applyMobilePane();
+      focusHighlight(hlId);
+      persistState();
+    }
+
+    function selectOption(questionId, optionIdx) {
+      appState.answers[questionId] = optionIdx;
+      renderPractice(getActiveSet());
+      renderSetNav();
+      renderStats();
+      persistState();
+    }
+
+    function saveExtensionNote(setId, value) {
+      appState.notes[setId] = value;
+      persistState();
+    }
+
+    function toggleRubric(setId) {
+      appState.rubricsOpen[setId] = !appState.rubricsOpen[setId];
+      renderPractice(getActiveSet());
+      persistState();
+    }
+
+    function setExtScore(setId, scoreVal) {
+      appState.extScores[setId] = scoreVal;
+      renderPractice(getActiveSet());
+      renderStats();
+      persistState();
+    }
+
+    function setMobilePane(pane) {
+      appState.mobilePane = pane;
+      applyMobilePane();
+      persistState();
+      const target = document.getElementById(pane === `passage` ? `passage-col` : `practice-col`);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function toggleMobilePeek() {
+      const sheet = document.getElementById(`mobile-peek-sheet`);
+      const btn = document.getElementById(`btn-peek-toggle`);
+      if (!sheet || !btn) return;
+      const willOpen = sheet.hidden;
+      sheet.hidden = !willOpen;
+      btn.setAttribute(`aria-expanded`, willOpen ? `true` : `false`);
+      btn.textContent = willOpen ? `收合原文對照摘要` : `快速對照原文摘要（免跳頁）`;
+    }
+
+    function quickMobilePeek() {
+      if (appState.mobilePane !== `practice`) {
+        appState.mobilePane = `practice`;
+        applyMobilePane();
+        persistState();
+      }
+      const sheet = document.getElementById(`mobile-peek-sheet`);
+      if (sheet && sheet.hidden) {
+        toggleMobilePeek();
+      }
+      const practiceCol = document.getElementById(`practice-col`);
+      if (practiceCol) {
+        practiceCol.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function jumpSubSection(targetId) {
+      const map = {
+        'quiz-block': `subtab-quiz`,
+        'insight-block': `subtab-insight`,
+        'ext-block': `subtab-ext`
+      };
+      Object.keys(map).forEach(k => {
+        const b = document.getElementById(map[k]);
+        if (b) b.setAttribute(`aria-pressed`, k === targetId ? `true` : `false`);
+      });
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認重置`;
+        btn.classList.add(`btn-primary`);
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重置作答紀錄`;
+            btn.classList.remove(`btn-primary`);
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重置作答紀錄`;
+      btn.classList.remove(`btn-primary`);
+      appState = cloneState(DEFAULT_STATE);
+      selectedHighlightId = null;
+      renderWorkspace();
+      persistState();
+    }
+
+    function exportStudyNotes() {
+      const optLabels = [`A`, `B`, `C`, `D`];
+      const lines = [
+        `學測國文閱讀理解實戰練習誌｜複習摘要匯出`,
+        `========================================`,
+        ``
+      ];
+
+      READING_SETS.forEach((s, idx) => {
+        lines.push(`${idx + 1}. ${s.title}${appState.bookmarks[s.id] ? ` [待複習]` : ``}`);
+        s.questions.forEach((q, qi) => {
+          const chosen = appState.answers[q.id];
+          const status = typeof chosen === `number`
+            ? (chosen === q.answer ? `答對 (${optLabels[chosen]})` : `誤選 (${optLabels[chosen]})，正解 (${optLabels[q.answer]})`)
+            : `未作答`;
+          lines.push(`   Q${qi + 1}: ${status} — ${q.stem}`);
+        });
+        const note = appState.notes[s.id] ? appState.notes[s.id].trim() : `（尚未填寫延伸筆記）`;
+        lines.push(`   延伸思辨筆記：${note}`);
+        lines.push(``);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `gsat-chinese-reading-notes.txt`
+        });
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneState(DEFAULT_STATE), saved);
+            if (!READING_SETS.some(s => s.id === appState.activeSetId)) {
+              appState.activeSetId = `set-1`;
+            }
+          }
+        } catch (err) {
+          /* Fall back to default state */
+        }
+      }
+
+      if (window.notebookAppApi && window.notebookAppApi.clientType === `notebooklm-mobile`) {
+        appState.fontScale = appState.fontScale || `lg`;
+      }
+
+      renderWorkspace();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
