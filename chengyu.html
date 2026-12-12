@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>古文語境 × 成語陷阱隨身卡｜高三學測國綜複習誌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* 2. Fonts (Traditional Chinese listed first per non-Latin rules) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape & Kiln rules */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-cinnabar-left: 3px solid var(--tertiary);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.08em;
+
+      /* 3. Shared semantic, focus, type scale, spacing & motion tokens */
+      --positive: #3d5a3a;
+      --positive-bg: #e2eadf;
+      --warning: #8a5a19;
+      --warning-bg: #efe5d3;
+      --cinnabar-tint: #f3e4e1;
+      --focus: #9e3b2b;
+
+      --display-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Kiln title block */
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .masthead-text {
+      flex: 1 1 auto;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+      letter-spacing: 0.02em;
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 62ch;
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.14em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* Source transparency callout */
+    .source-note {
+      background: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .source-note-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    .source-note p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      max-width: 75ch;
+    }
+
+    /* Top KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .washi-card .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.2;
+    }
+
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    /* Primary Mode Navigation (mobile-friendly 44px+ touch targets) */
+    .mode-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-md);
+    }
+
+    .mode-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .mode-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .mode-btn .mode-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      opacity: 0.8;
+    }
+
+    /* Panels */
+    .view-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadePanel var(--dur-short) var(--ease-out);
+    }
+    .view-panel.active {
+      display: flex;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section header & filter toolbar */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-desc {
+      margin: var(--space-xs) 0 0 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input, .select-input, .textarea-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      width: 100%;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+
+    .textarea-input {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      background: var(--background);
+      border-color: var(--outline);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-chip:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .filter-chip.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Card Grids & Container Queries */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .specimen-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      height: 100%;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .specimen-card.is-starred {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .specimen-card.is-mastered {
+      background: var(--surface-container);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .tag-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-sm);
+      border: var(--rule-linen);
+      background: var(--background);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .tag-badge.cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background: var(--cinnabar-tint);
+    }
+
+    .tag-badge.pos {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--positive-bg);
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .quote-block {
+      background: var(--background);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .red-note-box {
+      background: var(--cinnabar-tint);
+      border-left: var(--rule-cinnabar-left);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.925rem;
+      line-height: 1.6;
+    }
+
+    .red-note-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: 2px;
+    }
+
+    .typo-compare {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+    }
+
+    @container (min-width: 380px) {
+      .typo-compare {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    .typo-wrong {
+      color: var(--error);
+      font-weight: 500;
+    }
+    .typo-right {
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .context-detail {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      flex: 1 1 auto;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .action-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .action-btn.primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .action-btn.primary:hover {
+      background: var(--on-surface-variant);
+    }
+
+    .action-btn.is-active-star {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .action-btn.is-active-master {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Quiz Mode */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .quiz-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-stem {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option-btn {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      text-align: left;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .quiz-option-btn:disabled {
+      cursor: default;
+    }
+
+    .quiz-option-btn.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .quiz-option-btn.wrong {
+      background: var(--cinnabar-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .opt-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      background: var(--background);
+      border-left: var(--rule-cinnabar-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-feedback.visible {
+      display: flex;
+    }
+
+    /* Custom Red-Ink Notes Form */
+    .note-form-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .inline-msg {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 500;
+      min-height: 1.25em;
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+    }
+
+    .footer-rule {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-md);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .mode-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .masthead {
+        gap: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Title Block -->
+    <header class="masthead">
+      <div class="masthead-text">
+        <p class="kicker">108課綱高三國綜複習誌｜手機・平板零碎時間專用</p>
+        <h1 class="display">古文語境 × 成語陷阱隨身卡</h1>
+        <p class="subhead-moss">快速連結課內古文出處與行文脈絡，同步檢核成語錯別字訂正、詞性標記與詞義延伸。</p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">國綜硃批誌</div>
+    </header>
+
+    <!-- Honest Source Transparency Notice -->
+    <section class="source-note" aria-label="資料來源說明">
+      <h2 class="source-note-title">來源與使用說明（第1・5・7回｜115・113・112學測國綜）</h2>
+      <p>
+        本工作區收到之 <code>1、2、5、6、7回.pdf</code> 僅含 37 頁掃描圖標記、未附帶可讀取之影像或文字檔，故無法自動辨識您紙本試卷上的親筆紅字批註。下方預載經校訂之 <strong>108課綱核心古文語境（12則）</strong> 與 <strong>學測高頻成語陷阱（14則）</strong> 供隨時快刷，並內建 <strong>「第1・5・7回紅字筆記本」</strong>，可即時補錄您的紙本錯題並自動保存進度。
+      </p>
+    </section>
+
+    <!-- Top KPI Hierarchy -->
+    <section class="kpi-grid" aria-label="複習進度總覽">
+      <div class="washi-card">
+        <span class="kpi-label">已熟記卡片</span>
+        <span class="value" id="kpi-mastered">0 / 26</span>
+        <span class="note" id="kpi-mastered-note">點擊卡片下方「已熟記」追蹤進度</span>
+      </div>
+      <div class="washi-card">
+        <span class="kpi-label">紅字待強化清單</span>
+        <span class="value" id="kpi-starred">0 則</span>
+        <span class="note">可於快刷測驗切換「只刷重點題」</span>
+      </div>
+      <div class="washi-card">
+        <span class="kpi-label">累積檢測正確率</span>
+        <span class="value" id="kpi-accuracy">—</span>
+        <span class="note" id="kpi-accuracy-note">尚未開始自我檢測</span>
+      </div>
+    </section>
+
+    <!-- Mode Switcher -->
+    <nav class="mode-nav" aria-label="複習模式切換">
+      <button type="button" class="mode-btn active" id="nav-classics" onclick="switchMode('classics')">
+        <span>課內古文出處</span>
+        <span class="mode-sub">語境脈絡・12篇</span>
+      </button>
+      <button type="button" class="mode-btn" id="nav-idioms" onclick="switchMode('idioms')">
+        <span>成語陷阱圖鑑</span>
+        <span class="mode-sub">錯字・詞性・詞義</span>
+      </button>
+      <button type="button" class="mode-btn" id="nav-quiz" onclick="switchMode('quiz')">
+        <span>零碎時間快刷</span>
+        <span class="mode-sub">單手四選一檢測</span>
+      </button>
+      <button type="button" class="mode-btn" id="nav-notes" onclick="switchMode('notes')">
+        <span>第1・5・7回筆記</span>
+        <span class="mode-sub" id="nav-notes-sub">個人紅字登錄</span>
+      </button>
+    </nav>
+
+    <!-- VIEW 1: Classics -->
+    <section id="panel-classics" class="view-panel active" aria-label="課內古文出處與語境連結">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">課內古文出處與語境連結</h2>
+          <p class="section-desc">從高頻引文直接回溯篇目作者、古今異義詞與核心主旨，避免斷章取義。</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="field-group">
+          <label class="field-label" for="classics-search">搜尋篇名、作者或關鍵字詞</label>
+          <input type="search" id="classics-search" class="text-input" placeholder="例如：無論、刀俎、荀子、赤壁賦" oninput="renderClassics()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="classics-era">依時代篩選</label>
+          <select id="classics-era" class="select-input" onchange="renderClassics()">
+            <option value="all">全部時代（12 篇）</option>
+            <option value="先秦">先秦</option>
+            <option value="漢魏晉">漢魏晉</option>
+            <option value="唐宋">唐宋</option>
+            <option value="明清臺灣">明清與臺灣</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="古文快速篩選">
+        <button type="button" class="filter-chip active" id="chip-classics-all" onclick="setClassicsFocus('all')">全部顯示</button>
+        <button type="button" class="filter-chip" id="chip-classics-starred" onclick="setClassicsFocus('starred')">只看紅字待強化 ★</button>
+        <button type="button" class="filter-chip" id="chip-classics-unmastered" onclick="setClassicsFocus('unmastered')">只看未熟記</button>
+      </div>
+
+      <div id="classics-grid" class="card-grid"></div>
+    </section>
+
+    <!-- VIEW 2: Idiom Traps -->
+    <section id="panel-idioms" class="view-panel" aria-label="成語陷阱圖鑑">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">成語陷阱：錯別字 × 詞性 × 詞義延伸</h2>
+          <p class="section-desc">對照常見錯別字陷阱、語法結構與褒貶詞性，避開學測改錯與文意選填地雷。</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="field-group">
+          <label class="field-label" for="idioms-search">搜尋成語、錯字或語法關鍵字</label>
+          <input type="search" id="idioms-search" class="text-input" placeholder="例如：罄、鶩、動賓、褒義、建築" oninput="renderIdioms()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="idioms-category">陷阱類型篩選</label>
+          <select id="idioms-category" class="select-input" onchange="renderIdioms()">
+            <option value="all">全部陷阱類型（14 則）</option>
+            <option value="錯別字陷阱">錯別字高頻陷阱</option>
+            <option value="望文生義">望文生義反轉</option>
+            <option value="褒貶誤用">褒貶與情緒誤用</option>
+            <option value="對象限制">使用對象限制</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="成語快速篩選">
+        <button type="button" class="filter-chip active" id="chip-idioms-all" onclick="setIdiomsFocus('all')">全部顯示</button>
+        <button type="button" class="filter-chip" id="chip-idioms-starred" onclick="setIdiomsFocus('starred')">只看紅字待強化 ★</button>
+        <button type="button" class="filter-chip" id="chip-idioms-unmastered" onclick="setIdiomsFocus('unmastered')">只看未熟記</button>
+      </div>
+
+      <div id="idioms-grid" class="card-grid"></div>
+    </section>
+
+    <!-- VIEW 3: Quick Quiz -->
+    <section id="panel-quiz" class="view-panel" aria-label="零碎時間自我檢測">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">零碎時間快刷檢測</h2>
+          <p class="section-desc">專為通勤、下課 3 分鐘設計的單手四選一測驗，每題附紅字解析與一鍵加入重點。</p>
+        </div>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="測驗範圍選擇">
+        <button type="button" class="filter-chip active" id="quiz-scope-all" onclick="startQuiz('all')">綜合快刷（全部題庫）</button>
+        <button type="button" class="filter-chip" id="quiz-scope-classics" onclick="startQuiz('classics')">專攻古文語境</button>
+        <button type="button" class="filter-chip" id="quiz-scope-idioms" onclick="startQuiz('idioms')">專攻成語陷阱</button>
+        <button type="button" class="filter-chip" id="quiz-scope-starred" onclick="startQuiz('starred')">只刷紅字重點 ★</button>
+      </div>
+
+      <div id="quiz-container" class="quiz-shell"></div>
+    </section>
+
+    <!-- VIEW 4: Round 1, 5, 7 Red-Ink Notes -->
+    <section id="panel-notes" class="view-panel" aria-label="第1、5、7回紅字筆記本">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">第 1・5・7 回試卷紅字筆記本</h2>
+          <p class="section-desc">對照手邊紙本試卷（115、113、112學測國綜），補錄您的錯題批註、錯字訂正與詞性備忘。</p>
+        </div>
+        <div class="chip-row">
+          <button type="button" class="action-btn" onclick="loadSampleNotes()">載入示範筆記格式</button>
+          <button type="button" class="action-btn primary" onclick="exportNotesTxt()">匯出筆記 (.txt)</button>
+        </div>
+      </div>
+
+      <form class="note-form-card" onsubmit="handleAddNote(event)">
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="note-round">試卷回次與學測年份</label>
+            <select id="note-round" class="select-input">
+              <option value="第1回（115學測）">第 1 回（115 學測）</option>
+              <option value="第5回（113學測）">第 5 回（113 學測）</option>
+              <option value="第7回（112學測）">第 7 回（112 學測）</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="note-type">筆記分類</label>
+            <select id="note-type" class="select-input">
+              <option value="課內古文出處">課內古文出處</option>
+              <option value="成語陷阱">成語陷阱</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="note-title">題號／詞條名稱</label>
+            <input type="text" id="note-title" class="text-input" placeholder="例如：Q14 始作俑者 / 《師說》句讀" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="note-tag">錯別字訂正／詞性標記（選填）</label>
+            <input type="text" id="note-tag" class="text-input" placeholder="例如：誤作「作勇者」・動賓貶義">
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="note-body">手寫紅字批註與詞義延伸筆記</label>
+          <textarea id="note-body" class="textarea-input" placeholder="寫下當時選錯的原因、課文原典連結或語境辨析……" required></textarea>
+        </div>
+        <div class="controls-bar">
+          <button type="submit" class="action-btn primary" style="flex: 0 0 auto;">儲存至紅字筆記本</button>
+          <span id="note-form-msg" class="inline-msg" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <div class="chip-row" role="group" aria-label="依回次篩選筆記">
+        <button type="button" class="filter-chip active" id="notes-filter-all" onclick="setNotesFilter('all')">全部回次</button>
+        <button type="button" class="filter-chip" id="notes-filter-r1" onclick="setNotesFilter('第1回（115學測）')">第 1 回（115）</button>
+        <button type="button" class="filter-chip" id="notes-filter-r5" onclick="setNotesFilter('第5回（113學測）')">第 5 回（113）</button>
+        <button type="button" class="filter-chip" id="notes-filter-r7" onclick="setNotesFilter('第7回（112學測）')">第 7 回（112）</button>
+      </div>
+
+      <div id="notes-grid" class="card-grid"></div>
+    </section>
+
+    <footer class="footer-rule">
+      <span>資料依據：108課綱高中核心古文與教育部《重編國語辭典修訂本》《成語典》校對</span>
+      <button type="button" class="filter-chip" id="reset-progress-btn" onclick="handleResetProgress(this)">重置學習紀錄</button>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const CLASSICS_DATA = [
+      {
+        id: `c1`,
+        title: `《勸學》`,
+        author: `荀子`,
+        era: `先秦`,
+        quote: `故木受繩則直，金就礪則利，君子博學而日參省乎己，則知明而行無過矣。`,
+        gloss: `「參省」為檢驗反省；「就礪」指靠近磨刀石；「知」通「智」（智慧）。另常考「假輿馬者，非利足也，而致千里」之「致」為「到達」（非招致），以及「君子生非異也」之「生」通「性」（天性）。`,
+        context: `先秦儒家荀子主張性惡，須透過「化性起偽」與不斷學習反省來修正本性，全文善用設喻對比。`
+      },
+      {
+        id: `c2`,
+        title: `《師說》`,
+        author: `韓愈`,
+        era: `唐宋`,
+        quote: `句讀之不知，惑之不解，或師焉，或不焉，小學而大遺，吾未見其明也。`,
+        gloss: `「句讀（ㄉㄡˋ）」指斷句停頓；「不」通「否（ㄈㄡˇ）」；「小學」指小的學問（句讀，非今國民小學）；「或」為代詞「有的（人）」。常並考「不齒」（不屑與之並列）。`,
+        context: `中唐古文運動核心篇目，針對當時士大夫恥於從師的風氣，提出「道之所存，師之所存」與「聞道有先後，術業有專攻」。`
+      },
+      {
+        id: `c3`,
+        title: `《出師表》`,
+        author: `諸葛亮`,
+        era: `漢魏晉`,
+        quote: `宮中府中，俱為一體，陟罰臧否，不宜異同。`,
+        gloss: `「陟（ㄓˋ）」為升遷（與「黜」相對）；「臧否（ㄗㄤ ㄆㄧˇ）」指善惡、褒貶；「異同」為偏義複詞，偏指「異」（不應有不同標準）。另留意「開張聖聽」為擴大聽取忠言。`,
+        context: `蜀漢北伐前諸葛亮上呈後主劉禪的奏表，兼有臣子忠誠與長輩叮嚀，反覆強調「親賢臣，遠小人」與賞罰一體。`
+      },
+      {
+        id: `c4`,
+        title: `《桃花源記》`,
+        author: `陶淵明`,
+        era: `漢魏晉`,
+        quote: `問今是何世，乃不知有漢，無論魏晉。`,
+        gloss: `「無論」在古文中為「更不必說」（非現代條件連詞「不管」）；同篇高頻古今異義詞另有「交通」（交錯相通）、「妻子」（妻子與兒女）、「絕境」（與世隔絕之地）。`,
+        context: `藉武陵漁人誤入世外桃源的寓言結構，反襯東晉戰亂動盪與世俗追逐名利之苦；末段「後遂無問津者」留有餘韻。`
+      },
+      {
+        id: `c5`,
+        title: `《赤壁賦》`,
+        author: `蘇軾`,
+        era: `唐宋`,
+        quote: `蓋將自其變者而觀之，則天地曾不能以一瞬；自其不變者而觀之，則物與我皆無盡也，而又何羨乎！`,
+        gloss: `「曾（ㄗㄥ）」作副詞「竟、簡直」；「無盡藏（ㄗㄤˋ）」指大自然無窮寶藏；同篇「舞幽壑之潛蛟，泣孤舟之嫠婦」之「舞」「泣」皆為使動用法（使……起舞、使……哭泣）。`,
+        context: `蘇軾貶官黃州時期藉主客問答展開哲理對話，從悲嘆人生短暫「須臾」昇華至與江月共存的曠達心境。`
+      },
+      {
+        id: `c6`,
+        title: `《晚遊六橋待月記》`,
+        author: `袁宏道`,
+        era: `明清臺灣`,
+        quote: `歌吹為風，粉汗為雨，羅紈之盛，多於隄畔之草，豔冶極矣！`,
+        gloss: `「羅紈（ㄨㄢˊ）」原指絲織華服，此處借代穿著華服的遊客；「山嵐設色」形容山霧渲染色彩。寫法先揚後抑，對比白日俗客喧囂與月夜清幽。`,
+        context: `明代公安派代表作，主張「獨抒性靈，不拘格套」，末尾「安可為俗士道哉」點出審美品味的高下之別。`
+      },
+      {
+        id: `c7`,
+        title: `《大同與小康》`,
+        author: `《禮記・禮運》`,
+        era: `先秦`,
+        quote: `貨惡其棄於地也，不必藏於己；力惡其不出於身也，不必為己。`,
+        gloss: `「惡（ㄨˋ）」為厭惡；「選賢與（ㄐㄩˇ）能」之「與」通「舉」；「矜（ㄍㄨㄢ）」通「鰥」，老而無妻者；「盜竊亂賊而不作」之「作」解為興起。`,
+        context: `闡述儒家「天下為公」的大同理想與「天下為家、以禮為紀」的小康治世，常考制度與社會風氣之對照。`
+      },
+      {
+        id: `c8`,
+        title: `《虯髯客傳》`,
+        author: `杜光庭`,
+        era: `唐宋`,
+        quote: `此世界非公世界，他方可也。勉之，勿以為念！`,
+        gloss: `「非公世界」意指中原天下已屬真命天子李世民，非虯髯客所能據；另常考紅拂女「絲蘿非獨生，願託喬木」之比喻託身。`,
+        context: `唐代豪俠傳奇壓卷之作，透過「風塵三俠」展現慧眼識英雄、豪爽傾囊與審時度勢的氣度。`
+      },
+      {
+        id: `c9`,
+        title: `《鴻門宴》`,
+        author: `司馬遷《史記》`,
+        era: `漢魏晉`,
+        quote: `如今人方為刀俎，我為魚肉，何辭為？`,
+        gloss: `「刀俎（ㄗㄨˇ）」指菜刀與砧板，喻生殺大權握於他人；「何辭為」之「為」為疑問句末語氣詞（何必告辭呢）。同篇成語另有「項莊舞劍，意在沛公」。`,
+        context: `《史記・項羽本紀》經典片段，以樊噲諫言促劉邦決斷脫身，鮮明刻畫項羽寡斷與劉邦善聽諫言之別。`
+      },
+      {
+        id: `c10`,
+        title: `《鹿港乘桴記》`,
+        author: `洪繻`,
+        era: `明清臺灣`,
+        quote: `夫昔之鹿港，猶今日之臺北也；今之鹿港，則昔日之大甲、大安也。地之盛衰，亦有時乎！`,
+        gloss: `「乘桴（ㄈㄨˊ）」意為乘坐木筏小舟，典出《論語》「乘桴浮於海」；「淤淺」指泥沙淤塞水淺。文章善用時空錯綜對比港口興衰。`,
+        context: `清末日治初期臺灣古典散文名篇，表面記遊鹿港港口凋敝之實景，實則寄託時代滄桑與遺民孤憤。`
+      },
+      {
+        id: `c11`,
+        title: `《勞山道士》`,
+        author: `蒲松齡《聊齋志異》`,
+        era: `明清臺灣`,
+        quote: `弟子數百里受業仙師，縱不能得長生術，或小有傳習，亦可慰求教之心。`,
+        gloss: `「負牆」為背靠牆壁；「薄暮」為傍晚；「縱」作連詞「即使」。王生學會穿牆術後因「心術不正、炫耀無恥」導致撞牆腫額。`,
+        context: `清代文言短篇小說代表，藉投機取巧的王生諷刺不肯腳踏實地修業卻妄圖捷徑之人。`
+      },
+      {
+        id: `c12`,
+        title: `《畫菊自序》`,
+        author: `張李德和`,
+        era: `明清臺灣`,
+        quote: `余性愛菊，尤愛畫菊……以見其傲霜雪、凌風雨之操，豈徒作觀賞已哉！`,
+        gloss: `「豈徒」為「難道只是」；「操」指節操志向；「晚香」借喻晚節芬芳。作者將菊花「不與百花爭豔」連結個人獨立人格。`,
+        context: `日治時期臺灣女詩人與畫家代表作，為「託物言志」典範，展現文人女子於時代變動中的藝文志節。`
+      }
+    ];
+
+    const IDIOMS_DATA = [
+      {
+        id: `i1`,
+        idiom: `罄竹難書`,
+        category: `錯別字陷阱`,
+        wrongForm: `誤作「磬竹難書」「罄竹難數」`,
+        rightForm: `「罄」為缶部（用盡），非石部「磬」`,
+        pos: `主謂式・謂語（多貶義）`,
+        extension: `原指用盡南山竹簡也寫不完罪狀。⚠️ 絕不可用來讚美恩情深重、政績卓越或功勞極大（貶詞褒用大忌）！`
+      },
+      {
+        id: `i2`,
+        idiom: `差強人意`,
+        category: `望文生義`,
+        wrongForm: `誤作「差強人義」`,
+        rightForm: `「差（ㄔㄚ）」副詞「尚、略微」；「強」＝振奮`,
+        pos: `動賓式・謂語／定語（中性偏褒）`,
+        extension: `原典指「大體上還算能令人滿意」。⚠️ 學測極常誤用成「非常不滿意」！若表不滿意應改用「不盡如人意」。`
+      },
+      {
+        id: `i3`,
+        idiom: `空穴來風`,
+        category: `望文生義`,
+        wrongForm: `常與「捕風捉影」混淆語義`,
+        rightForm: `「空穴」為孔洞，「來風」為引風吹入`,
+        pos: `偏正式・賓語／謂語（中性）`,
+        extension: `本義指「消息傳聞並非毫無根據，事出有因」。⚠️ 若句意想表達「憑空捏造、毫無根據」，應用「無稽之談」或「捕風捉影」。`
+      },
+      {
+        id: `i4`,
+        idiom: `不刊之論`,
+        category: `望文生義`,
+        wrongForm: `誤作「不勘之論」「不堪之論」`,
+        rightForm: `「刊」古義為削除、修改竹簡誤字`,
+        pos: `偏正式・賓語（褒義・名詞性短語）`,
+        extension: `指不可磨滅、無須改動的精闢見解。⚠️ 切勿望文生義以為「不能刊登的文章或荒謬言論」。`
+      },
+      {
+        id: `i5`,
+        idiom: `首當其衝`,
+        category: `望文生義`,
+        wrongForm: `誤作「首當其充」`,
+        rightForm: `「當」＝面對承受；「衝」＝交通要衝`,
+        pos: `動賓式・謂語（中性偏負，承受壓力）`,
+        extension: `指最先面臨攻擊、衝擊或災難。⚠️ 不可誤用作「第一個衝鋒陷陣（主動出擊）」或「首屈一指（最優秀）」。`
+      },
+      {
+        id: `i6`,
+        idiom: `炙手可熱`,
+        category: `錯別字陷阱`,
+        wrongForm: `誤作「灸手可熱」`,
+        rightForm: `「炙（ㄓˋ）」火上烤肉，非「灸（ㄐㄧㄡˇ）」`,
+        pos: `連謂式・謂語／定語（原含貶義）`,
+        extension: `出自杜甫〈麗人行〉，指權貴氣燄極盛、使人不敢親近。⚠️ 學測規範中常檢核「炙／灸」字形及「諷刺權勢」之語境。`
+      },
+      {
+        id: `i7`,
+        idiom: `趨之若鶩`,
+        category: `錯別字陷阱`,
+        wrongForm: `誤作「趨之若驚」「趨之若騖」`,
+        rightForm: `「鶩（ㄇㄨˋ）」鳥部（野鴨），非馬部「騖」`,
+        pos: `補語式・謂語（多貶義・盲從追逐）`,
+        extension: `形容眾人像成群野鴨般爭相追逐（多指名利或潮流）。⚠️ 對照「好高騖遠」用馬部「騖」；正面敬仰良師益友勿用此詞。`
+      },
+      {
+        id: `i8`,
+        idiom: `美輪美奐`,
+        category: `對象限制`,
+        wrongForm: `誤作「美倫美奐」「美輪美煥」`,
+        rightForm: `「輪」車部（高大）；「奐」大部（眾多華美）`,
+        pos: `聯合式・謂語／定語（褒義）`,
+        extension: `典出《禮記》，專指房屋建築高大壯麗。⚠️ 不可用來形容自然風景、美食菜餚、服飾或文章！`
+      },
+      {
+        id: `i9`,
+        idiom: `側目而視`,
+        category: `褒貶誤用`,
+        wrongForm: `誤作「測目而視」`,
+        rightForm: `「側目」＝斜眼偷看，不敢正視`,
+        pos: `偏正式・謂語（貶義・畏懼憤怒）`,
+        extension: `形容心懷畏懼、戒備或怨怒而不敢正面相看。⚠️ 絕不可誤用作「引人注目、讓人刮目相看」！`
+      },
+      {
+        id: `i10`,
+        idiom: `目無全牛`,
+        category: `褒貶誤用`,
+        wrongForm: `常誤判為「見樹不見林」之貶義`,
+        rightForm: `典出《莊子・養生主》庖丁解牛`,
+        pos: `主謂式・謂語／定語（極度褒義）`,
+        extension: `眼中已不見整頭牛，只見筋骨脈絡空隙。比喻「技藝純熟、爐火純青」。⚠️ 切勿誤解為「目光短淺、忽略全貌」。`
+      },
+      {
+        id: `i11`,
+        idiom: `口誅筆伐`,
+        category: `錯別字陷阱`,
+        wrongForm: `誤作「口珠筆伐」「口誅筆罰」`,
+        rightForm: `「誅」言部（言語譴責）；「伐」人部（聲討）`,
+        pos: `聯合式・謂語／賓語（嚴正譴責）`,
+        extension: `指以言論與文章共同聲討、揭發不義之舉。語氣莊重嚴厲，常見於評論社會不公與罪行。`
+      },
+      {
+        id: `i12`,
+        idiom: `既往不咎`,
+        category: `錯別字陷阱`,
+        wrongForm: `誤作「既往不究」「即往不咎」`,
+        rightForm: `「既」日部（已經）；「咎」＝責備怪罪`,
+        pos: `主謂式・謂語／定語（寬容義）`,
+        extension: `典出《論語・八佾》，指對過去已犯過錯不再責備追究。⚠️ 考試最常將「咎」置換為「究」。`
+      },
+      {
+        id: `i13`,
+        idiom: `再接再厲`,
+        category: `錯別字陷阱`,
+        wrongForm: `誤作「再接再勵」`,
+        rightForm: `「厲」厂部（通「礪」，磨利），非「勵」`,
+        pos: `聯合式・謂語／狀語（褒義）`,
+        extension: `原指鬥雞相鬥後再磨利嘴喙繼續迎戰，比喻一次又一次不懈努力。⚠️ 學測改錯題超常出現「勵」字陷阱。`
+      },
+      {
+        id: `i14`,
+        idiom: `按部就班`,
+        category: `錯別字陷阱`,
+        wrongForm: `誤作「按步就班」`,
+        rightForm: `「部」邑部（門類次序），非「步」`,
+        pos: `聯合式・謂語／狀語（中性偏褒）`,
+        extension: `出自陸機〈文賦〉，指寫作或做事依照門類與次序循序漸進。⚠️ 切忌受「一步步」聯想影響而寫成「步」。`
+      }
+    ];
+
+    const QUIZ_BANK = [
+      {
+        id: `q1`,
+        type: `classics`,
+        refId: `c4`,
+        stem: `《桃花源記》：「問今是何世，乃不知有漢，無論魏晉。」句中「無論」一詞的用法與下列何者最相近？`,
+        options: [
+          `更不必說，連魏晉兩代都不知道`,
+          `不管魏晉如何更迭，他們都不在乎`,
+          `無法議論魏晉朝政的得失`,
+          `不論何種條件，都能安居於此`
+        ],
+        answer: 0,
+        explanation: `【古文語境辨析】古漢語「無論」解為「更不必說、不用說」，與現代「不管、不論」之條件連詞不同。`
+      },
+      {
+        id: `q2`,
+        type: `classics`,
+        refId: `c3`,
+        stem: `《出師表》：「宮中府中，俱為一體，陟罰臧否，不宜異同。」關於句中詞義，下列敘述何者正確？`,
+        options: [
+          `「異同」為偏義複詞，偏指「異」`,
+          `「陟罰」皆指懲罰犯錯官員`,
+          `「臧否」指宮廷中的藏書是否齊備`,
+          `「俱為一體」意指後主應將政權交予外戚`
+        ],
+        answer: 0,
+        explanation: `【語法與字義】「異同」偏指「異」（不該有不同標準）；「陟」為升遷，「臧否（ㄗㄤ ㄆㄧˇ）」為褒貶善惡。`
+      },
+      {
+        id: `q3`,
+        type: `classics`,
+        refId: `c2`,
+        stem: `《師說》：「句讀之不知，惑之不解，或師焉，或不焉，小學而大遺。」句中「小學」一詞所指為何？`,
+        options: [
+          `文字學（訓詁聲韻）的專門學科`,
+          `學習斷句停頓等基礎小節`,
+          `漢代設立的初等官學機構`,
+          `韓愈對自身古文成就的自謙之詞`
+        ],
+        answer: 1,
+        explanation: `【古今異義】在《師說》脈絡中，「小學」對舉「大遺」，指「句讀」等較小的枝微知識，「大遺」則指遺漏「惑之不解」的道理根本。`
+      },
+      {
+        id: `q4`,
+        type: `classics`,
+        refId: `c5`,
+        stem: `《赤壁賦》：「舞幽壑之潛蛟，泣孤舟之嫠婦。」句中「舞」與「泣」的詞性用法為下列何者？`,
+        options: [
+          `名詞轉品為副詞，形容簫聲悠長`,
+          `形容詞轉為名詞，指舞者與哀泣之人`,
+          `使動用法，意指「使潛蛟起舞、使嫠婦哭泣」`,
+          `被動用法，指簫聲受到蛟龍干擾`
+        ],
+        answer: 2,
+        explanation: `【詞類活用】此處極寫客吹洞簫之感染力：「使深谷中潛藏的蛟龍起舞，使孤舟上的寡婦哭泣」。`
+      },
+      {
+        id: `q5`,
+        type: `classics`,
+        refId: `c9`,
+        stem: `《鴻門宴》中樊噲勸劉邦盡早離席時說：「如今人方為刀俎，我為魚肉，何辭為？」其中「何辭為」的語氣與意思為何？`,
+        options: [
+          `為什麼要替自己辯解呢`,
+          `怎麼能用言辭去得罪項羽呢`,
+          `有什麼值得告辭的呢（何必告辭）`,
+          `應該留下來陪項羽到最後`
+        ],
+        answer: 2,
+        explanation: `【文言虛詞與語境】「為」位於句末作疑問語氣詞，意同「呢」；「辭」為告辭、辭別。`
+      },
+      {
+        id: `q6`,
+        type: `classics`,
+        refId: `c1`,
+        stem: `《勸學》：「假輿馬者，非利足也，而致千里。」句中「假」與「致」的釋義配對，何者正確？`,
+        options: [
+          `假：虛偽不實／致：招致禍患`,
+          `假：憑藉、利用／致：到達`,
+          `假：如果、假設／致：極致`,
+          `假：休假／致：贈送`
+        ],
+        answer: 1,
+        explanation: `【核心字義】荀子以「假輿馬」「假舟楫」喻君子善用外物學習，「假」為憑藉，「致」為到達。`
+      },
+      {
+        id: `q7`,
+        type: `classics`,
+        refId: `c10`,
+        stem: `洪繻〈鹿港乘桴記〉：「夫昔之鹿港，猶今日之臺北也；今之鹿港，則昔日之大甲、大安也。」此段旨在凸顯什麼主旨？`,
+        options: [
+          `鹿港因海運便利即將超越臺北`,
+          `對比港市淤塞興衰，寄託時代變遷之感`,
+          `說明大甲與大安自古以來皆為首善之區`,
+          `批評臺灣南部完全不適合發展商貿`
+        ],
+        answer: 1,
+        explanation: `【課文脈絡】作者親睹昔日「一府二鹿三艋舺」之繁華消逝，藉時空對比寫出「地之盛衰，亦有時乎」的滄桑。`
+      },
+      {
+        id: `q8`,
+        type: `idioms`,
+        refId: `i1`,
+        stem: `下列成語字形與用法皆「完全正確」的選項是？`,
+        options: [
+          `這座新建圖書館設計精巧，內部藏書更是美輪美煥`,
+          `老師對我們的照顧罄竹難書，令人終身難忘`,
+          `面對失敗不要氣餒，只要再接再勵定能成功`,
+          `做學問必須按部就班，不可好高騖遠`
+        ],
+        answer: 3,
+        explanation: `【錯字與褒貶總檢】A 應為「美輪美奐」且專指建築不指藏書；B「罄竹難書」為貶義（罪行多）；C 應為「再接再厲」；D「按部就班」「好高騖遠」皆正確！`
+      },
+      {
+        id: `q9`,
+        type: `idioms`,
+        refId: `i2`,
+        stem: `「這次模擬考題目極難，但全班平均成績仍能『差強人意』。」句中「差強人意」使用是否恰當？原因為何？`,
+        options: [
+          `不恰當，因該詞意指「令人非常失望」`,
+          `恰當，因「差」為略微，意指「大體上尚能令人滿意」`,
+          `不恰當，因「差強人意」只能用於貶斥品德敗壞`,
+          `恰當，因該詞專指「成績比預期差很多」`
+        ],
+        answer: 1,
+        explanation: `【望文生義陷阱】「差（ㄔㄚ）」指尚、略微，原典漢光武帝用以稱讚吳漢「大體還算振奮人心」，屬於中性偏褒。`
+      },
+      {
+        id: `q10`,
+        type: `idioms`,
+        refId: `i10`,
+        stem: `下列哪一個成語最適合用來稱讚外科醫師「手術技術純熟，下刀精準俐落」？`,
+        options: [
+          `目無全牛`,
+          `側目而視`,
+          `首當其衝`,
+          `趨之若鶩`
+        ],
+        answer: 0,
+        explanation: `【褒貶詞義辨析】「目無全牛」出自《莊子》庖丁解牛，讚美技藝出神入化；其餘三者多含負面或承受衝擊之意。`
+      },
+      {
+        id: `q11`,
+        type: `idioms`,
+        refId: `i8`,
+        stem: `下列文句中，「美輪美奐」一詞的使用何者「最為合宜」？`,
+        options: [
+          `這道法式甜點擺盤精緻，口感真是美輪美奐`,
+          `主講人引經據典，整場演說內容美輪美奐`,
+          `這座古典歌劇院雕樑畫棟，外觀極為美輪美奐`,
+          `秋日山林紅葉遍野，風景可謂美輪美奐`
+        ],
+        answer: 2,
+        explanation: `【對象限制】《禮記・檀弓》「美哉輪焉，美哉奐焉」專指「房屋建築」高大華美，不可用於食物、文章或自然風景。`
+      },
+      {
+        id: `q12`,
+        type: `idioms`,
+        refId: `i4`,
+        stem: `「這段分析直指問題核心，實乃『不刊之論』。」句中「刊」字的本義為何？`,
+        options: [
+          `刊登印刷`,
+          `削除、修改`,
+          `勘誤校對`,
+          `不堪閱讀`
+        ],
+        answer: 1,
+        explanation: `【詞源與錯字】古代用竹簡記事，有誤字則以刀削去，「不刊」即不可刪改、不可磨滅之意。`
+      },
+      {
+        id: `q13`,
+        type: `idioms`,
+        refId: `i7`,
+        stem: `關於「趨之若鶩」與「好高騖遠」的字形與詞義，下列敘述何者正確？`,
+        options: [
+          `兩者皆從「馬」部，意為快速奔馳`,
+          `「趨之若鶩」從「鳥」部指野鴨，「好高騖遠」從「馬」部指奔馳追求`,
+          `「趨之若鶩」適合用來形容學生熱烈仰慕儒家先賢`,
+          `「趨之若鶩」可寫作「趨之若驚」，指受驚嚇而逃跑`
+        ],
+        answer: 1,
+        explanation: `【形近字精辨】「鶩（ㄇㄨˋ）」為野鴨，「騖（ㄨˋ）」為奔馳。兩詞在傳統語境中多帶貶義或警惕盲從意味。`
+      },
+      {
+        id: `q14`,
+        type: `idioms`,
+        refId: `i5`,
+        stem: `「颱風從東部登陸時，花蓮沿海地區往往『首當其衝』。」此處成語用法是否正確？`,
+        options: [
+          `正確，指最先面對、承受災難衝擊`,
+          `錯誤，應改為第一個主動出擊之意`,
+          `錯誤，「首當其衝」應寫作「首當其充」`,
+          `錯誤，該詞只能用來形容運動競賽奪冠`
+        ],
+        answer: 0,
+        explanation: `【語境適用】「當」為面對、承受，「衝」為交通要衝（受力點），主詞為最先承受壓力或災害的一方，此句完全正確。`
+      },
+      {
+        id: `q15`,
+        type: `idioms`,
+        refId: `i12`,
+        stem: `下列成語皆含高頻錯別字考點，請問哪一組「兩者皆無錯字」？`,
+        options: [
+          `既往不究 ／ 口珠筆伐`,
+          `既往不咎 ／ 炙手可熱`,
+          `再接再勵 ／ 灸手可熱`,
+          `按步就班 ／ 側目而視`
+        ],
+        answer: 1,
+        explanation: `【錯別字訂正】A 應為「咎」「誅」；C 應為「厲」「炙」；D 應為「部」。唯有 B 兩詞字形完全正確。`
+      },
+      {
+        id: `q16`,
+        type: `idioms`,
+        refId: `i3`,
+        stem: `依據《教育部成語典》傳統本義，下列關於「空穴來風」的敘述何者正確？`,
+        options: [
+          `本義指「消息傳聞必有所本、事出有因」，非指憑空捏造`,
+          `本義指「完全沒有根據的謠言」，與「捕風捉影」同義`,
+          `專指「建築通風良好」，屬於空間描寫成語`,
+          `「穴」應寫為「血」，原指戰爭流血事件`
+        ],
+        answer: 0,
+        explanation: `【詞義延伸辨析】出自宋玉〈風賦〉「枳句來巢，空穴來風」，原指事出必有因；若要表達「毫無根據」，應使用「無稽之談」或「捕風捉影」。`
+      }
+    ];
+
+    const APP_STATE = {
+      activeTab: `classics`,
+      classicsFocus: `all`,
+      idiomsFocus: `all`,
+      notesFilter: `all`,
+      masteredIds: [],
+      starredIds: [],
+      quizStats: { answered: 0, correct: 0 },
+      customNotes: [],
+      quizSession: {
+        scope: `all`,
+        questions: [],
+        index: 0,
+        sessionCorrect: 0,
+        answeredCurrent: false,
+        chosenIndex: -1
+      }
+    };
+
+    function getAllCardIds() {
+      return CLASSICS_DATA.map(c => c.id).concat(IDIOMS_DATA.map(i => i.id));
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeTab: APP_STATE.activeTab,
+            masteredIds: APP_STATE.masteredIds,
+            starredIds: APP_STATE.starredIds,
+            quizStats: APP_STATE.quizStats,
+            customNotes: APP_STATE.customNotes
+          });
+        } catch (err) {
+          /* Non-blocking persistence guard */
+        }
+      }
+    }
+
+    function updateKPIs() {
+      const totalBuiltIn = CLASSICS_DATA.length + IDIOMS_DATA.length;
+      const masteredEl = document.getElementById('kpi-mastered');
+      const masteredNoteEl = document.getElementById('kpi-mastered-note');
+      const starredEl = document.getElementById('kpi-starred');
+      const accEl = document.getElementById('kpi-accuracy');
+      const accNoteEl = document.getElementById('kpi-accuracy-note');
+      const notesSubEl = document.getElementById('nav-notes-sub');
+
+      if (masteredEl) {
+        masteredEl.textContent = `${APP_STATE.masteredIds.length} / ${totalBuiltIn}`;
+      }
+      if (masteredNoteEl) {
+        const pct = Math.round((APP_STATE.masteredIds.length / totalBuiltIn) * 100);
+        masteredNoteEl.textContent = APP_STATE.masteredIds.length === 0
+          ? `點擊卡片下方「已熟記」追蹤進度`
+          : `核心資料庫完成度 ${pct}%`;
+      }
+      if (starredEl) {
+        starredEl.textContent = `${APP_STATE.starredIds.length} 則`;
+      }
+      if (accEl && accNoteEl) {
+        if (APP_STATE.quizStats.answered === 0) {
+          accEl.textContent = `—`;
+          accNoteEl.textContent = `尚未開始自我檢測`;
+        } else {
+          const rate = Math.round((APP_STATE.quizStats.correct / APP_STATE.quizStats.answered) * 100);
+          accEl.textContent = `${rate}%`;
+          accNoteEl.textContent = `累積答對 ${APP_STATE.quizStats.correct} / ${APP_STATE.quizStats.answered} 題`;
+        }
+      }
+      if (notesSubEl) {
+        notesSubEl.textContent = APP_STATE.customNotes.length > 0
+          ? `已登錄 ${APP_STATE.customNotes.length} 筆`
+          : `個人紅字登錄`;
+      }
+    }
+
+    function switchMode(mode) {
+      APP_STATE.activeTab = mode;
+      const modes = [`classics`, `idioms`, `quiz`, `notes`];
+      modes.forEach(m => {
+        const btn = document.getElementById(`nav-${m}`);
+        const panel = document.getElementById(`panel-${m}`);
+        if (btn) btn.classList.toggle('active', m === mode);
+        if (panel) panel.classList.toggle('active', m === mode);
+      });
+      if (mode === `quiz` && APP_STATE.quizSession.questions.length === 0) {
+        startQuiz(`all`);
+      }
+      persistState();
+    }
+
+    function toggleStar(cardId) {
+      const idx = APP_STATE.starredIds.indexOf(cardId);
+      if (idx === -1) {
+        APP_STATE.starredIds.push(cardId);
+      } else {
+        APP_STATE.starredIds.splice(idx, 1);
+      }
+      updateKPIs();
+      renderClassics();
+      renderIdioms();
+      if (APP_STATE.activeTab === `quiz`) renderCurrentQuizCard();
+      persistState();
+    }
+
+    function toggleMastered(cardId) {
+      const idx = APP_STATE.masteredIds.indexOf(cardId);
+      if (idx === -1) {
+        APP_STATE.masteredIds.push(cardId);
+      } else {
+        APP_STATE.masteredIds.splice(idx, 1);
+      }
+      updateKPIs();
+      renderClassics();
+      renderIdioms();
+      persistState();
+    }
+
+    function setClassicsFocus(focus) {
+      APP_STATE.classicsFocus = focus;
+      [`all`, `starred`, `unmastered`].forEach(f => {
+        const chip = document.getElementById(`chip-classics-${f}`);
+        if (chip) chip.classList.toggle('active', f === focus);
+      });
+      renderClassics();
+    }
+
+    function setIdiomsFocus(focus) {
+      APP_STATE.idiomsFocus = focus;
+      [`all`, `starred`, `unmastered`].forEach(f => {
+        const chip = document.getElementById(`chip-idioms-${f}`);
+        if (chip) chip.classList.toggle('active', f === focus);
+      });
+      renderIdioms();
+    }
+
+    function renderClassics() {
+      const grid = document.getElementById('classics-grid');
+      if (!grid) return;
+
+      const searchEl = document.getElementById('classics-search');
+      const eraEl = document.getElementById('classics-era');
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const era = eraEl ? eraEl.value : `all`;
+
+      const filtered = CLASSICS_DATA.filter(item => {
+        if (era !== `all` && item.era !== era) return false;
+        if (APP_STATE.classicsFocus === `starred` && !APP_STATE.starredIds.includes(item.id)) return false;
+        if (APP_STATE.classicsFocus === `unmastered` && APP_STATE.masteredIds.includes(item.id)) return false;
+        if (query) {
+          const hay = `${item.title} ${item.author} ${item.quote} ${item.gloss} ${item.context}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <p>找不到符合條件的課內古文卡片。</p>
+            <button type="button" class="action-btn" style="flex:0 0 auto;" onclick="resetClassicsFilter()">重設篩選條件</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isStarred = APP_STATE.starredIds.includes(item.id);
+        const isMastered = APP_STATE.masteredIds.includes(item.id);
+        return `
+          <div class="card-wrapper">
+            <article class="specimen-card ${isStarred ? 'is-starred' : ''} ${isMastered ? 'is-mastered' : ''}">
+              <div class="card-top">
+                <div>
+                  <div class="card-meta-row">
+                    <span class="tag-badge">${item.era}</span>
+                    <span class="tag-badge">${item.author}</span>
+                  </div>
+                  <h3 class="card-title" style="margin-top: var(--space-xs);">${item.title}</h3>
+                </div>
+                ${isStarred ? `<span class="tag-badge cinnabar">紅字強化</span>` : ``}
+              </div>
+
+              <blockquote class="quote-block">${item.quote}</blockquote>
+
+              <div class="red-note-box">
+                <span class="red-note-label">紅字批註｜關鍵字詞與出處考點</span>
+                <span>${item.gloss}</span>
+              </div>
+
+              <p class="context-detail"><strong>課文語境連結：</strong>${item.context}</p>
+
+              <div class="card-actions">
+                <button type="button" class="action-btn ${isStarred ? 'is-active-star' : ''}" onclick="toggleStar('${item.id}')">
+                  ${isStarred ? `★ 已加入待強化` : `☆ 加入紅字強化`}
+                </button>
+                <button type="button" class="action-btn ${isMastered ? 'is-active-master' : ''}" onclick="toggleMastered('${item.id}')">
+                  ${isMastered ? `✓ 已熟記` : `標記為已熟記`}
+                </button>
+              </div>
+            </article>
+          </div>`;
+      }).join('');
+    }
+
+    function resetClassicsFilter() {
+      const searchEl = document.getElementById('classics-search');
+      const eraEl = document.getElementById('classics-era');
+      if (searchEl) searchEl.value = ``;
+      if (eraEl) eraEl.value = `all`;
+      setClassicsFocus(`all`);
+    }
+
+    function renderIdioms() {
+      const grid = document.getElementById('idioms-grid');
+      if (!grid) return;
+
+      const searchEl = document.getElementById('idioms-search');
+      const catEl = document.getElementById('idioms-category');
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const cat = catEl ? catEl.value : `all`;
+
+      const filtered = IDIOMS_DATA.filter(item => {
+        if (cat !== `all` && item.category !== cat) return false;
+        if (APP_STATE.idiomsFocus === `starred` && !APP_STATE.starredIds.includes(item.id)) return false;
+        if (APP_STATE.idiomsFocus === `unmastered` && APP_STATE.masteredIds.includes(item.id)) return false;
+        if (query) {
+          const hay = `${item.idiom} ${item.category} ${item.wrongForm} ${item.rightForm} ${item.pos} ${item.extension}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <p>找不到符合條件的成語陷阱卡片。</p>
+            <button type="button" class="action-btn" style="flex:0 0 auto;" onclick="resetIdiomsFilter()">重設篩選條件</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isStarred = APP_STATE.starredIds.includes(item.id);
+        const isMastered = APP_STATE.masteredIds.includes(item.id);
+        return `
+          <div class="card-wrapper">
+            <article class="specimen-card ${isStarred ? 'is-starred' : ''} ${isMastered ? 'is-mastered' : ''}">
+              <div class="card-top">
+                <div>
+                  <div class="card-meta-row">
+                    <span class="tag-badge cinnabar">${item.category}</span>
+                    <span class="tag-badge pos">${item.pos}</span>
+                  </div>
+                  <h3 class="card-title" style="margin-top: var(--space-xs);">${item.idiom}</h3>
+                </div>
+              </div>
+
+              <div class="typo-compare">
+                <div class="typo-wrong">✕ ${item.wrongForm}</div>
+                <div class="typo-right">✓ ${item.rightForm}</div>
+              </div>
+
+              <div class="red-note-box">
+                <span class="red-note-label">紅字批註｜詞義延伸與試卷地雷</span>
+                <span>${item.extension}</span>
+              </div>
+
+              <div class="card-actions">
+                <button type="button" class="action-btn ${isStarred ? 'is-active-star' : ''}" onclick="toggleStar('${item.id}')">
+                  ${isStarred ? `★ 已加入待強化` : `☆ 加入紅字強化`}
+                </button>
+                <button type="button" class="action-btn ${isMastered ? 'is-active-master' : ''}" onclick="toggleMastered('${item.id}')">
+                  ${isMastered ? `✓ 已熟記` : `標記為已熟記`}
+                </button>
+              </div>
+            </article>
+          </div>`;
+      }).join('');
+    }
+
+    function resetIdiomsFilter() {
+      const searchEl = document.getElementById('idioms-search');
+      const catEl = document.getElementById('idioms-category');
+      if (searchEl) searchEl.value = ``;
+      if (catEl) catEl.value = `all`;
+      setIdiomsFocus(`all`);
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function startQuiz(scope) {
+      APP_STATE.quizSession.scope = scope;
+      [`all`, `classics`, `idioms`, `starred`].forEach(s => {
+        const btn = document.getElementById(`quiz-scope-${s}`);
+        if (btn) btn.classList.toggle('active', s === scope);
+      });
+
+      let pool = [];
+      if (scope === `all`) {
+        pool = QUIZ_BANK;
+      } else if (scope === `classics`) {
+        pool = QUIZ_BANK.filter(q => q.type === `classics`);
+      } else if (scope === `idioms`) {
+        pool = QUIZ_BANK.filter(q => q.type === `idioms`);
+      } else if (scope === `starred`) {
+        pool = QUIZ_BANK.filter(q => APP_STATE.starredIds.includes(q.refId));
+      }
+
+      APP_STATE.quizSession.questions = shuffleArray(pool).slice(0, 10);
+      APP_STATE.quizSession.index = 0;
+      APP_STATE.quizSession.sessionCorrect = 0;
+      APP_STATE.quizSession.answeredCurrent = false;
+      APP_STATE.quizSession.chosenIndex = -1;
+
+      renderCurrentQuizCard();
+    }
+
+    function renderCurrentQuizCard() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      const qs = APP_STATE.quizSession.questions;
+      if (qs.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p>目前「紅字待強化清單」尚未收錄對應測驗題目。</p>
+            <p>請先於「課內古文」或「成語陷阱」卡片點擊 <strong>「☆ 加入紅字強化」</strong>，或切換為綜合快刷！</p>
+            <button type="button" class="action-btn primary" style="flex:0 0 auto;" onclick="startQuiz('all')">改用綜合快刷開始測驗</button>
+          </div>`;
+        return;
+      }
+
+      if (APP_STATE.quizSession.index >= qs.length) {
+        const total = qs.length;
+        const score = APP_STATE.quizSession.sessionCorrect;
+        const pct = Math.round((score / total) * 100);
+        container.innerHTML = `
+          <div class="empty-state" style="border: none; padding: var(--space-lg) 0;">
+            <span class="tag-badge cinnabar">本回合檢測完成</span>
+            <h3 class="card-title" style="font-size: 1.5rem;">答對 ${score} / ${total} 題（${pct}%）</h3>
+            <p>錯題或陌生語境可直接標記為「紅字強化」，考前再精準複習一次。</p>
+            <div class="chip-row" style="justify-content: center; margin-top: var(--space-sm);">
+              <button type="button" class="action-btn primary" onclick="startQuiz('${APP_STATE.quizSession.scope}')">再測一輪</button>
+              <button type="button" class="action-btn" onclick="switchMode('idioms')">複習成語陷阱圖鑑</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const q = qs[APP_STATE.quizSession.index];
+      const num = APP_STATE.quizSession.index + 1;
+      const total = qs.length;
+      const pct = Math.round(((num - (APP_STATE.quizSession.answeredCurrent ? 0 : 1)) / total) * 100);
+      const letters = [`A`, `B`, `C`, `D`];
+      const isStarred = APP_STATE.starredIds.includes(q.refId);
+      const isAnswered = APP_STATE.quizSession.answeredCurrent;
+
+      container.innerHTML = `
+        <div class="card-top">
+          <div class="card-meta-row">
+            <span class="tag-badge">${q.type === 'classics' ? '課內古文語境' : '成語陷阱辨析'}</span>
+            <span class="tag-badge cinnabar">第 ${num} / ${total} 題</span>
+          </div>
+          <span class="kpi-label" style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant);">
+            本回已對 ${APP_STATE.quizSession.sessionCorrect} 題
+          </span>
+        </div>
+
+        <div class="quiz-progress-bar" aria-hidden="true">
+          <div class="quiz-progress-fill" style="width: ${pct}%;"></div>
+        </div>
+
+        <p class="quiz-stem">${q.stem}</p>
+
+        <div class="quiz-options">
+          ${q.options.map((opt, idx) => {
+            let cls = `quiz-option-btn`;
+            if (isAnswered) {
+              if (idx === q.answer) cls += ` correct`;
+              else if (idx === APP_STATE.quizSession.chosenIndex) cls += ` wrong`;
+            }
+            return `
+              <button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQuiz(${idx})">
+                <span class="opt-letter">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>`;
+          }).join('')}
+        </div>
+
+        <div class="quiz-feedback ${isAnswered ? 'visible' : ''}" aria-live="polite">
+          <strong style="color: ${APP_STATE.quizSession.chosenIndex === q.answer ? 'var(--positive)' : 'var(--tertiary)'};">
+            ${APP_STATE.quizSession.chosenIndex === q.answer ? '✓ 答對了！' : `✕ 本題正解為 (${letters[q.answer]})`}
+          </strong>
+          <p style="margin: 0; font-size: 0.925rem;">${q.explanation}</p>
+          <div class="card-actions" style="border-top: none; padding-top: var(--space-xs);">
+            <button type="button" class="action-btn ${isStarred ? 'is-active-star' : ''}" onclick="toggleStar('${q.refId}')">
+              ${isStarred ? '★ 已列入紅字強化' : '☆ 將對應考點加入紅字強化'}
+            </button>
+            <button type="button" class="action-btn primary" onclick="nextQuizQuestion()">
+              ${num < total ? '下一題 →' : '查看本回成績'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerQuiz(chosenIdx) {
+      if (APP_STATE.quizSession.answeredCurrent) return;
+      const q = APP_STATE.quizSession.questions[APP_STATE.quizSession.index];
+      if (!q) return;
+
+      APP_STATE.quizSession.answeredCurrent = true;
+      APP_STATE.quizSession.chosenIndex = chosenIdx;
+      APP_STATE.quizStats.answered += 1;
+
+      if (chosenIdx === q.answer) {
+        APP_STATE.quizSession.sessionCorrect += 1;
+        APP_STATE.quizStats.correct += 1;
+      }
+
+      updateKPIs();
+      renderCurrentQuizCard();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      APP_STATE.quizSession.index += 1;
+      APP_STATE.quizSession.answeredCurrent = false;
+      APP_STATE.quizSession.chosenIndex = -1;
+      renderCurrentQuizCard();
+    }
+
+    function setNotesFilter(roundFilter) {
+      APP_STATE.notesFilter = roundFilter;
+      const map = {
+        'all': 'notes-filter-all',
+        '第1回（115學測）': 'notes-filter-r1',
+        '第5回（113學測）': 'notes-filter-r5',
+        '第7回（112學測）': 'notes-filter-r7'
+      };
+      Object.keys(map).forEach(k => {
+        const el = document.getElementById(map[k]);
+        if (el) el.classList.toggle('active', k === roundFilter);
+      });
+      renderNotes();
+    }
+
+    function handleAddNote(event) {
+      event.preventDefault();
+      const roundEl = document.getElementById('note-round');
+      const typeEl = document.getElementById('note-type');
+      const titleEl = document.getElementById('note-title');
+      const tagEl = document.getElementById('note-tag');
+      const bodyEl = document.getElementById('note-body');
+      const msgEl = document.getElementById('note-form-msg');
+
+      if (!roundEl || !typeEl || !titleEl || !bodyEl) return;
+
+      const title = titleEl.value.trim();
+      const body = bodyEl.value.trim();
+      if (!title || !body) {
+        if (msgEl) msgEl.textContent = `請填寫題號／詞條與紅字批註內容。`;
+        return;
+      }
+
+      const newNote = {
+        id: `n-${Date.now()}`,
+        round: roundEl.value,
+        type: typeEl.value,
+        title: title,
+        tag: tagEl ? tagEl.value.trim() : ``,
+        body: body,
+        createdAt: new Date().toLocaleDateString('zh-TW')
+      };
+
+      APP_STATE.customNotes.unshift(newNote);
+      titleEl.value = ``;
+      if (tagEl) tagEl.value = ``;
+      bodyEl.value = ``;
+      if (msgEl) msgEl.textContent = `已新增「${newNote.title}」並自動保存。`;
+
+      updateKPIs();
+      renderNotes();
+      persistState();
+    }
+
+    function deleteNote(noteId, btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再次點擊確認刪除`;
+        return;
+      }
+      APP_STATE.customNotes = APP_STATE.customNotes.filter(n => n.id !== noteId);
+      updateKPIs();
+      renderNotes();
+      persistState();
+    }
+
+    function loadSampleNotes() {
+      const msgEl = document.getElementById('note-form-msg');
+      const exists = APP_STATE.customNotes.some(n => n.id === `sample-1`);
+      if (exists) {
+        if (msgEl) msgEl.textContent = `示範格式已存在於下方筆記區。`;
+        return;
+      }
+      APP_STATE.customNotes.unshift(
+        {
+          id: `sample-1`,
+          round: `第1回（115學測）`,
+          type: `成語陷阱`,
+          title: `（示範格式）始作俑者`,
+          tag: `動賓式名詞組・貶義`,
+          body: `此為版面示範條目，非原卷自動擷取：可記錄如「多用於負面惡例開端，不可誤用於正面開創先河；留意俑（人部）字形」。`
+        },
+        {
+          id: `sample-2`,
+          round: `第5回（113學測）`,
+          type: `課內古文出處`,
+          title: `（示範格式）《諫逐客書》・移風易俗`,
+          tag: `李斯・秦代奏議`,
+          body: `此為版面示範條目，非原卷自動擷取：可記「泰山不讓土壤，故能成其大；河海不擇細流，故能就其深」對應之包容納才主旨。`
+        }
+      );
+      if (msgEl) msgEl.textContent = `已載入 2 筆示範格式條目（可自由修改或刪除）。`;
+      updateKPIs();
+      renderNotes();
+      persistState();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderNotes() {
+      const grid = document.getElementById('notes-grid');
+      if (!grid) return;
+
+      const filtered = APP_STATE.customNotes.filter(n => {
+        if (APP_STATE.notesFilter !== `all` && n.round !== APP_STATE.notesFilter) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <p>目前尚無第 1・5・7 回個人手寫紅字筆記。</p>
+            <p>您可以直接填寫上方表單補錄紙本錯題，或點擊「載入示範筆記格式」查看編排方式。</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(note => `
+        <div class="card-wrapper">
+          <article class="specimen-card is-starred">
+            <div class="card-top">
+              <div>
+                <div class="card-meta-row">
+                  <span class="tag-badge cinnabar">${escapeHtml(note.round)}</span>
+                  <span class="tag-badge">${escapeHtml(note.type)}</span>
+                  ${note.tag ? `<span class="tag-badge pos">${escapeHtml(note.tag)}</span>` : ``}
+                </div>
+                <h3 class="card-title" style="margin-top: var(--space-xs);">${escapeHtml(note.title)}</h3>
+              </div>
+            </div>
+            <div class="red-note-box">
+              <span class="red-note-label">紅字批註與錯題延伸</span>
+              <span>${escapeHtml(note.body)}</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="action-btn" onclick="deleteNote('${escapeHtml(note.id)}', this)">刪除此筆記</button>
+            </div>
+          </article>
+        </div>
+      `).join('');
+    }
+
+    function exportNotesTxt() {
+      const msgEl = document.getElementById('note-form-msg');
+      const lines = [`=== 高三學測國綜｜第1・5・7回紅字筆記與待強化清單 ===`, ``];
+
+      if (APP_STATE.customNotes.length > 0) {
+        lines.push(`【一、個人補錄紅字筆記】`);
+        APP_STATE.customNotes.forEach((n, idx) => {
+          lines.push(`${idx + 1}. [${n.round}｜${n.type}] ${n.title}`);
+          if (n.tag) lines.push(`   標記：${n.tag}`);
+          lines.push(`   批註：${n.body}`);
+          lines.push(``);
+        });
+      }
+
+      if (APP_STATE.starredIds.length > 0) {
+        lines.push(`【二、已標記紅字強化考點】`);
+        APP_STATE.starredIds.forEach(id => {
+          const c = CLASSICS_DATA.find(x => x.id === id);
+          if (c) lines.push(`- [古文] ${c.title}（${c.author}）：${c.gloss}`);
+          const im = IDIOMS_DATA.find(x => x.id === id);
+          if (im) lines.push(`- [成語] ${im.idiom}（${im.pos}｜${im.wrongForm}）：${im.extension}`);
+        });
+      }
+
+      if (APP_STATE.customNotes.length === 0 && APP_STATE.starredIds.length === 0) {
+        if (msgEl) msgEl.textContent = `目前尚無個人筆記或紅字強化標記可匯出。`;
+        return;
+      }
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: '學測國綜_紅字錯題複習筆記.txt'
+        });
+        if (msgEl) msgEl.textContent = `已匯出純文字複習筆記。`;
+      } else {
+        if (msgEl) msgEl.textContent = `目前預覽環境未提供檔案下載介面，筆記已儲存於工作區。`;
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再次點擊確認重置全部進度`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `重置學習紀錄`;
+      APP_STATE.masteredIds = [];
+      APP_STATE.starredIds = [];
+      APP_STATE.quizStats = { answered: 0, correct: 0 };
+      APP_STATE.customNotes = [];
+      updateKPIs();
+      renderClassics();
+      renderIdioms();
+      renderNotes();
+      if (APP_STATE.activeTab === `quiz`) startQuiz(`all`);
+      persistState();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.masteredIds)) APP_STATE.masteredIds = saved.masteredIds;
+            if (Array.isArray(saved.starredIds)) APP_STATE.starredIds = saved.starredIds;
+            if (saved.quizStats && typeof saved.quizStats.answered === 'number') {
+              APP_STATE.quizStats = saved.quizStats;
+            }
+            if (Array.isArray(saved.customNotes)) APP_STATE.customNotes = saved.customNotes;
+            if (saved.activeTab && [`classics`, `idioms`, `quiz`, `notes`].includes(saved.activeTab)) {
+              APP_STATE.activeTab = saved.activeTab;
+            }
+          }
+        } catch (err) {
+          /* Fallback cleanly to fresh state */
+        }
+      }
+
+      updateKPIs();
+      renderClassics();
+      renderIdioms();
+      renderNotes();
+      switchMode(APP_STATE.activeTab);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
